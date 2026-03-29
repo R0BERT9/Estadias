@@ -1,0 +1,175 @@
+﻿@model EstadiasUTTN.Models.Seguimiento
+
+@{
+    ViewBag.Title = "Delete";
+}
+
+<hr />
+
+
+<h2>¿Desea eliminar este registro?</h2>
+
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Eliminar</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <strong>¿Esta seguro de eliminar este registro?</strong>
+            </div>
+            <div class="modal-footer">
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+
+                    <div class="form-actions no-color">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                        <input type="submit" value="Eliminar" class="btn btn-danger" />
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div>
+    <h4>Seguimiento</h4>
+    <hr />
+    <dl class="dl-horizontal">
+
+        <dt>
+            @Html.DisplayNameFor(model => model.IdUsuario)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.IdUsuario)
+        </dd>
+
+        <br />
+        <dt>
+            @Html.DisplayNameFor(model => model.Nombre)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Nombre)
+        </dd>
+
+        @*<br />
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Asesor)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Asesor.Nombre)
+        </dd>*@
+        
+
+        <br />
+        @*<dt>
+            @Html.DisplayNameFor(model => model.CorreoElectronicoAsesor)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CorreoElectronicoAsesor)
+        </dd>
+        <hr />
+        <dt>
+            @Html.DisplayNameFor(model => model.TelefonoAsesor)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TelefonoAsesor)
+        </dd>*@
+
+        <dt>
+            @Html.DisplayNameFor(model => model.FechaRegistro)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.FechaRegistro)
+        </dd>
+
+        @*<br />
+        <dt>
+            @Html.DisplayNameFor(model => model.AsesorEmpresarial)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.AsesorEmpresarial)
+        </dd>*@
+
+        @*<dt>
+            @Html.DisplayNameFor(model => model.CorreoElectronicoEmpresario)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CorreoElectronicoEmpresario)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.TelefonoEmpresario)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TelefonoEmpresario)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Proyecto)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Proyecto)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Objetivo)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Objetivo)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Descripcion)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Descripcion)
+        </dd>*@
+
+    </dl>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <button type="button" value="Eliminar Asesor" class="btn btn-danger" data-toggle="modal" data-target="#exampleModal">
+                <span class="glyphicon glyphicon-remove-sign"></span> Eliminar
+            </button>
+
+            @*<button type="submit" value="Guardar" class="btn btn-default btn-sm">
+                    <span class="glyphicon glyphicon-circle-arrow-left"></span> @Html.ActionLink("Regresar atras", "Index")
+                </button>
+
+
+                <button type="submit" value="Guardar" class="btn btn-default btn-sm">
+                    <span class="glyphicon glyphicon-circle-arrow-left"></span> @Html.ActionLink("Regresar", "Index")
+                </button>*@
+
+            <a value="Regresar">
+                @Html.ActionLink("Regresar", "Registro", new { id = Model.IdSeguimiento }, new { @class = "btn btn-primary btn-md" })
+            </a>
+
+        </div>
+    }
+</div>

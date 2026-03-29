@@ -1,0 +1,306 @@
+﻿.table-container {
+    margin: 20px auto;
+    max-width: 95%;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background-color: #f4f4f4;
+    color: #333;
+    text-align: left;
+    padding: 10px;
+    font-size: 16px;
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+table th, table td {
+    text-align: center !important;
+    vertical-align: middle !important;
+}
+
+tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.etapas {
+    display: flex;
+    width: 100%;
+    font-size: 0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.etapa {
+    flex: 1;
+    padding: 8px 5px;
+    font-size: 14px;
+    font-weight: bold;
+    border: 2px solid;
+    border-left: none;
+    text-align: center;
+    color: white;
+    background-color: transparent;
+    white-space: nowrap;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+    .etapa:first-child {
+        border-left: 2px solid;
+        border-top-left-radius: 20px;
+        border-bottom-left-radius: 20px;
+    }
+
+    .etapa[data-stage="Anteproyecto"] {
+        border-color: #1ab192;
+        color: #1ab192;
+    }
+
+    .etapa[data-stage="25"] {
+        border-color: #e74c3c;
+        color: #e74c3c;
+    }
+
+    .etapa[data-stage="50"] {
+        border-color: #3498db;
+        color: #3498db;
+    }
+
+    .etapa[data-stage="75"] {
+        border-color: #f39c12;
+        color: #f39c12;
+    }
+
+    .etapa[data-stage="100"] {
+        border-color: #7f8c8d;
+        color: #7f8c8d;
+    }
+
+    .etapa.active[data-stage="Anteproyecto"] {
+        background-color: #1ab192;
+        color: white;
+    }
+
+    .etapa.active[data-stage="25"] {
+        background-color: #e74c3c;
+        color: white;
+    }
+
+    .etapa.active[data-stage="50"] {
+        background-color: #3498db;
+        color: white;
+    }
+
+    .etapa.active[data-stage="75"] {
+        background-color: #f39c12;
+        color: white;
+    }
+
+    .etapa.active[data-stage="100"] {
+        background-color: #7f8c8d;
+        color: white;
+    }
+
+    .etapa:last-child {
+        border-top-right-radius: 20px;
+        border-bottom-right-radius: 20px;
+    }
+
+.hora-etapa {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #555;
+    text-align: center;
+}
+
+.progress-container {
+    padding: 15px;
+}
+
+@media (max-width: 767px) {
+    .table > thead {
+        display: none;
+    }
+
+    .table > tbody > tr {
+        display: block;
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 10px;
+    }
+
+        .table > tbody > tr > td {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-align: left !important;
+            padding: 8px 10px;
+            font-size: 14px;
+            border: none;
+            border-bottom: 1px solid #eee;
+        }
+
+            .table > tbody > tr > td:last-child {
+                border-bottom: none;
+            }
+
+            .table > tbody > tr > td::before {
+                content: attr(data-label);
+                font-weight: bold;
+                width: 45%;
+                flex-shrink: 0;
+            }
+
+    .etapas {
+        flex-wrap: wrap;
+    }
+
+    .etapa {
+        flex: 1 0 100%;
+        border-left: 2px solid !important;
+        border-radius: 0 !important;
+    }
+
+        .etapa:first-child {
+            border-top-left-radius: 20px !important;
+            border-top-right-radius: 20px !important;
+        }
+
+        .etapa:last-child {
+            border-bottom-left-radius: 20px !important;
+            border-bottom-right-radius: 20px !important;
+        }
+}
+
+.fechas-etapas {
+    display: flex;
+    width: 100%;
+    margin-top: 8px;
+    justify-content: space-between;
+}
+
+.fecha-etapa {
+    flex: 1;
+    font-size: 11px;
+    color: #555;
+    text-align: center;
+    padding: 0 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.hora-etapa {
+    margin-top: 5px;
+    font-size: 11px;
+    color: #777;
+    text-align: center;
+}
+
+@media (max-width: 767px) {
+    .fechas-etapas {
+        flex-wrap: wrap;
+        margin-top: 5px;
+    }
+
+    .fecha-etapa {
+        flex: 1 0 100%;
+        margin-bottom: 5px;
+        text-align: left;
+        padding-left: 15px;
+        position: relative;
+    }
+
+        .fecha-etapa::before {
+            content: attr(data-etapa) ": ";
+            font-weight: bold;
+            color: #333;
+        }
+}
+
+@media (max-width: 767px) {
+    .anteproyecto-table {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        overflow: hidden;
+        width: 100%;
+    }
+
+        .anteproyecto-table tr {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 0;
+            background: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .anteproyecto-table td {
+            display: flex;
+            flex-direction: column;
+            text-align: left !important;
+            padding: 12px 15px;
+            font-size: 15px;
+            border: none;
+            border-bottom: 1px solid #eee;
+            word-break: break-word;
+            white-space: normal;
+            line-height: 1.6;
+        }
+
+            .anteproyecto-table td:last-child {
+                border-bottom: none;
+            }
+
+            .anteproyecto-table td::before {
+                content: attr(data-label);
+                font-weight: bold;
+                display: block;
+                margin-bottom: 8px;
+                color: #1ab192;
+                width: 100%;
+                font-size: 16px;
+            }
+
+        .anteproyecto-table .btn {
+            width: 100%;
+            margin-top: 10px;
+            padding: 10px;
+            font-size: 15px;
+        }
+
+        .anteproyecto-table td[data-label="Nombre del proyecto"] {
+            padding: 15px;
+            line-height: 1.7;
+            font-size: 16px;
+            background-color: #f8f9fa;
+            border-left: 4px solid #1ab192;
+            order: -1; /* Lo movemos arriba de todo */
+            margin-top: 0;
+        }
+
+        .anteproyecto-table td {
+            margin-bottom: 0;
+        }
+
+    .long-text-container {
+        max-height: none;
+        overflow: visible;
+        padding: 0;
+    }
+}

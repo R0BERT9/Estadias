@@ -1,0 +1,47 @@
+﻿@model IEnumerable<EstadiasUTTNCore.Models.Turno>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Turnos</h2>
+
+<p class="btn btn-default">
+    @Html.ActionLink("Crear nuevo turno", "Create")
+</p>
+<p></p>
+<table class="table table-striped table-hover">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.IdTurno)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.turno)
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdTurno)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.turno)
+            </td>
+            <td>
+                <p class="btn btn-default">
+                    @Html.ActionLink("Editar", "Edit", new { id = item.IdTurno })
+                </p>
+                <p class="btn btn-default">
+                    @Html.ActionLink("Visualizar", "Details", new { id = item.IdTurno })
+                </p>
+                <p class="btn btn-default">
+                    @Html.ActionLink("Eliminar", "Delete", new { id = item.IdTurno })
+                </p>
+            </td>
+        </tr>
+    }
+
+</table>

@@ -1,0 +1,904 @@
+﻿@model IEnumerable<EstadiasUTTN.Models.SeguimientoAdministrativo>
+<link rel="stylesheet" href="~/ViewStyles/SeguimientoAdmistrativo/seguimiento-tabla.css">
+
+@{
+    ViewBag.Title = "Seguimiento Administrativo (Master)";
+    Func<string, string> GetEstadoClase = estado =>
+    {
+        if (string.IsNullOrEmpty(estado)) return "btn btn-secondary";
+        switch (estado.Trim().ToUpper())
+        {
+            case "ACEPTADO": return "btn btn-success";
+            case "EN ESPERA": return "btn btn-warning";
+            case "PENDIENTE": return "btn btn-secondary";
+            case "RECHAZADO": return "btn btn-danger";
+            case "SIN ESTADO": return "btn btn-secondary";
+            case "NO APLICA": return "btn btn-info";
+            case "REVISANDO": return "btn btn-primary";
+            default: return "btn btn-secondary";
+        }
+    };
+}
+
+<div class="header-controls-container">
+    <div class="table-header">
+        <h2>Seguimiento Administrativo (Master)</h2>
+        <p class="subtitle">Control y seguimiento de documentos de estadías</p>
+    </div>
+
+    <div class="filtros-container">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h4 class="panel-title">
+                    <a data-toggle="collapse" href="#filtrosCollapse">
+                        <i class="fa fa-filter"></i> Filtros
+                    </a>
+                </h4>
+            </div>
+            <div id="filtrosCollapse" class="panel-collapse collapse">
+                <div class="panel-body">
+                    @using (Html.BeginForm("FiltrarSeguimientoMaster", "SeguimientoAdministrativoMaster", FormMethod.Post, new { @class = "form-inline", @id = "filtrosForm" }))
+                    {
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group" style="margin-right: 15px;">
+                                    <label for="busqueda" class="sr-only">Buscar</label>
+                                    <div class="input-group">
+                                        <span class="input-group-addon">
+                                            <i class="fa fa-search"></i>
+                                        </span>
+                                        <input type="text" name="busqueda" id="busqueda" class="form-control"
+                                               placeholder="Buscar por matrícula, nombre..."
+                                               value="@ViewBag.SearchText" style="width: 200px;">
+                                    </div>
+                                </div>
+                                <!-- Filtro de Carrera (siempre habilitado) -->
+                                <div class="form-group" style="margin-right: 15px;">
+                                    <label for="idCarrera">Carrera:</label>
+                                    <div class="input-group">
+                                        @Html.DropDownList("idCarrera", new SelectList(ViewBag.Carreras, "IdArea", "Area", ViewBag.SelectedCarrera),
+                                                           "Todas las carreras", new { @class = "form-control", @id = "idCarrera", style = "width: 140px;" })
+                                    </div>
+                                </div>
+                                <!-- Filtro de Especialidad -->
+                                <div class="form-group" style="margin-right: 15px;">
+                                    <label for="idArea">Especialidad:</label>
+                                    <div class="input-group">
+                                        @Html.DropDownList("idArea", new SelectList(ViewBag.Areas, "IdArea", "nombre", ViewBag.SelectedArea),
+                                                           "Todas", new { @class = "form-control", @id = "idArea", style = "width: 120px;" })
+                                        <span class="input-group-addon">
+                                            <i class="fa fa-caret-down"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                                <!-- Filtro de Grupo -->
+                                <div class="form-group" style="margin-right: 15px;">
+                                    <label for="idGrupo">Grupo:</label>
+                                    <div class="input-group">
+                                        @Html.DropDownList("idGrupo", new SelectList(ViewBag.Grupos, "IdGrupo", "grupo", ViewBag.SelectedGrupo),
+                                                           "Todos", new { @class = "form-control", @id = "idGrupo", style = "width: 100px;" })
+                                        <span class="input-group-addon">
+                                            <i class="fa fa-caret-down"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fa fa-search"></i> Buscar
+                                </button>
+                                <button type="button" class="btn btn-default" onclick="limpiarFiltros()">
+                                    <i class="fa fa-eraser"></i> Limpiar
+                                </button>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="export-buttons-container">
+        <div id="dataTableButtons"></div>
+    </div>
+</div>
+
+<div class="table-data-container">
+    <div class="search-container">
+        <div id="dataTableSearch"></div>
+    </div>
+    <div class="table-scroll-container">
+        <table class="table" id="tblSegAdmin">
+            <thead>
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.Grado)</th>
+                    <th>@Html.DisplayNameFor(model => model.Grupo)</th>
+                    <th>@Html.DisplayNameFor(model => model.Turno)</th>
+                    <th>@Html.DisplayNameFor(model => model.Username)</th>
+                    <th>@Html.DisplayNameFor(model => model.Paterno)</th>
+                    <th>@Html.DisplayNameFor(model => model.Materno)</th>
+                    <th>@Html.DisplayNameFor(model => model.NombreAlumno)</th>
+                    <!-- Orden de documentos -->
+                    <th>@Html.DisplayNameFor(model => model.cv)</th>    <!-- 1 CV -->
+                    <th>@Html.DisplayNameFor(model => model.cvIG)</th>  <!-- 2 CV I -->
+                    <th>@Html.DisplayNameFor(model => model.sf)</th>    <!-- 3 CSF -->
+                    <th>@Html.DisplayNameFor(model => model.cpa)</th>   <!-- 4 CART PRE -->
+                    <th>@Html.DisplayNameFor(model => model.caa)</th>   <!-- 5 CART ACEP -->
+                    <th>@Html.DisplayNameFor(model => model.cta)</th>   <!-- 6 CAR TER -->
+                    <th>@Html.DisplayNameFor(model => model.dic)</th>   <!-- 7 DICA 17 -->
+                    <th>@Html.DisplayNameFor(model => model.prot)</th>  <!-- 8 DICA 18 -->
+                    <th>@Html.DisplayNameFor(model => model.re)</th>    <!-- 9 DICA 19 -->
+                    <th>@Html.DisplayNameFor(model => model.rp)</th>    <!-- 10 REPORTE DE PROYECTO -->
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => item.Grado)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Grupo)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Turno)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Username)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Paterno)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Materno)</td>
+                        <td>@Html.DisplayFor(modelItem => item.NombreAlumno)</td>
+
+                        <!-- 1) CV -->
+                        <td>
+                            <button type="button"
+                                    class="@GetEstadoClase(item.cv_estado) documento-btn"
+                                    data-id="@item.Id_SegimientoAdmin"
+                                    data-matricula="@item.Username"
+                                    data-campo="cv"
+                                    data-estado="@((string.IsNullOrEmpty(item.cv_estado) || item.cv_estado.Trim().ToUpper() == "SIN ESTADO") ? "PENDIENTE" : item.cv_estado.ToUpper())">
+                                @((string.IsNullOrEmpty(item.cv_estado) || item.cv_estado.Trim().ToUpper() == "SIN ESTADO") ? "PENDIENTE" : item.cv_estado.ToUpper())
+                            </button>
+                            @if (item.cv_estado?.Trim().ToUpper() == "ACEPTADO" && item.cv_fecha != DateTime.MinValue)
+                            {
+                                <br /><p>@item.cv_fecha.ToString("dd/MM/yyyy HH:mm")</p>
+                            }
+                        </td>
+
+                        <!-- 2) CV INGLÉS -->
+                        <td>
+                            <button type="button"
+                                    class="@GetEstadoClase(item.cvIG_ESTADO) documento-btn"
+                                    data-id="@item.Id_SegimientoAdmin"
+                                    data-matricula="@item.Username"
+                                    data-campo="cvIG"
+                                    data-estado="@((string.IsNullOrEmpty(item.cvIG_ESTADO) || item.cvIG_ESTADO.Trim().ToUpper() == "SIN ESTADO") ? "PENDIENTE" : item.cvIG_ESTADO.ToUpper())"
+                                    @(item.cvIG_ESTADO?.Trim().ToUpper() == "PENDIENTE" ? "disabled" : "")>
+                                @((string.IsNullOrEmpty(item.cvIG_ESTADO) || item.cvIG_ESTADO.Trim().ToUpper() == "SIN ESTADO") ? "PENDIENTE" : item.cvIG_ESTADO.ToUpper())
+                            </button>
+                            @if (item.cvIG_ESTADO?.Trim().ToUpper() == "ACEPTADO" && item.cvIG_fecha != DateTime.MinValue)
+                            {
+                                <br /><p>@item.cvIG_fecha.ToString("dd/MM/yyyy HH:mm")</p>
+                            }
+                        </td>
+
+                        <!-- 3) CSF (Seguro Facultativo) -->
+                        <td>
+                            <button type="button"
+                                    class="@GetEstadoClase(item.sf_estado) documento-btn"
+                                    data-id="@item.Id_SegimientoAdmin"
+                                    data-matricula="@item.Username"
+                                    data-campo="sf"
+                                    data-estado="@((string.IsNullOrEmpty(item.sf_estado) || item.sf_estado.Trim().ToUpper() == "SIN ESTADO") ? "PENDIENTE" : item.sf_estado.ToUpper())"
+                                    @(item.sf_estado?.Trim().ToUpper() == "PENDIENTE" ? "disabled" : "")>
+                                @((string.IsNullOrEmpty(item.sf_estado) || item.sf_estado.Trim().ToUpper() == "SIN ESTADO") ? "PENDIENTE" : item.sf_estado.ToUpper())
+                            </button>
+                            @if (item.sf_estado?.Trim().ToUpper() == "ACEPTADO" && item.sf_fecha != DateTime.MinValue)
+                            {
+                                <br /><p>@item.sf_fecha.ToString("dd/MM/yyyy HH:mm")</p>
+                            }
+                        </td>
+
+                        <!-- 4) CART PRE (Carta de Presentación) -->
+                        <td>
+                            <button type="button"
+                                    class="@GetEstadoClase(item.cpa_estado) documento-btn"
+                                    data-id="@item.Id_SegimientoAdmin"
+                                    data-matricula="@item.Username"
+                                    data-campo="cpa"
+                                    data-estado="@((string.IsNullOrEmpty(item.cpa_estado) || item.cpa_estado.Trim().ToUpper() == "SIN ESTADO") ? "PENDIENTE" : item.cpa_estado.ToUpper())"
+                                    @(item.cpa_estado?.Trim().ToUpper() == "PENDIENTE" ? "disabled" : "")>
+                                @((string.IsNullOrEmpty(item.cpa_estado) || item.cpa_estado.Trim().ToUpper() == "SIN ESTADO") ? "PENDIENTE" : item.cpa_estado.ToUpper())
+                            </button>
+                            @if (item.cpa_estado?.Trim().ToUpper() == "ACEPTADO" && item.cpa_fecha != DateTime.MinValue)
+                            {
+                                <br /><p>@item.cpa_fecha.ToString("dd/MM/yyyy HH:mm")</p>
+                            }
+                        </td>
+
+                        <!-- 5) CART ACEP (Carta de Aceptación) -->
+                        <td>
+                            <button type="button"
+                                    class="@GetEstadoClase(item.caa_estado) documento-btn"
+                                    data-id="@item.Id_SegimientoAdmin"
+                                    data-matricula="@item.Username"
+                                    data-campo="caa"
+                                    data-estado="@((string.IsNullOrEmpty(item.caa_estado) || item.caa_estado.Trim().ToUpper() == "SIN ESTADO") ? "PENDIENTE" : item.caa_estado.ToUpper())"
+                                    @(item.caa_estado?.Trim().ToUpper() == "PENDIENTE" ? "disabled" : "")>
+                                @((string.IsNullOrEmpty(item.caa_estado) || item.caa_estado.Trim().ToUpper() == "SIN ESTADO") ? "PENDIENTE" : item.caa_estado.ToUpper())
+                            </button>
+                            @if (item.caa_estado?.Trim().ToUpper() == "ACEPTADO" && item.caa_fecha != DateTime.MinValue)
+                            {
+                                <br /><p>@item.caa_fecha.ToString("dd/MM/yyyy HH:mm")</p>
+                            }
+                        </td>
+
+                        <!-- 6) CAR TER (Carta de Terminación) -->
+                        <td>
+                            <button type="button"
+                                    class="@GetEstadoClase(item.cta_estado) documento-btn"
+                                    data-id="@item.Id_SegimientoAdmin"
+                                    data-matricula="@item.Username"
+                                    data-campo="cta"
+                                    data-estado="@((string.IsNullOrEmpty(item.cta_estado) || item.cta_estado.Trim().ToUpper() == "SIN ESTADO") ? "PENDIENTE" : item.cta_estado.ToUpper())"
+                                    @(item.cta_estado?.Trim().ToUpper() == "PENDIENTE" ? "disabled" : "")>
+                                @((string.IsNullOrEmpty(item.cta_estado) || item.cta_estado.Trim().ToUpper() == "SIN ESTADO") ? "PENDIENTE" : item.cta_estado.ToUpper())
+                            </button>
+                            @if (item.cta_estado?.Trim().ToUpper() == "ACEPTADO" && item.cta_fecha != DateTime.MinValue)
+                            {
+                                <br /><p>@item.cta_fecha.ToString("dd/MM/yyyy HH:mm")</p>
+                            }
+                        </td>
+
+                        <!-- 7) DICA 17 (Dictamen) -->
+                        <td>
+                            <button type="button"
+                                    class="@GetEstadoClase(item.dic_estado) documento-btn"
+                                    data-id="@item.Id_SegimientoAdmin"
+                                    data-matricula="@item.Username"
+                                    data-campo="dic"
+                                    data-estado="@((string.IsNullOrEmpty(item.dic_estado) || item.dic_estado.Trim().ToUpper() == "SIN ESTADO") ? "PENDIENTE" : item.dic_estado.ToUpper())"
+                                    @(item.dic_estado?.Trim().ToUpper() == "PENDIENTE" ? "disabled" : "")>
+                                @((string.IsNullOrEmpty(item.dic_estado) || item.dic_estado.Trim().ToUpper() == "SIN ESTADO") ? "PENDIENTE" : item.dic_estado.ToUpper())
+                            </button>
+                            @if (item.dic_estado?.Trim().ToUpper() == "ACEPTADO" && item.dic_fecha != DateTime.MinValue)
+                            {
+                                <br /><p>@item.dic_fecha.ToString("dd/MM/yyyy HH:mm")</p>
+                            }
+                        </td>
+
+                        <!-- 8) DICA 18 (Protesta de Ley) -->
+                        <td>
+                            <button type="button"
+                                    class="@GetEstadoClase(item.prot_estado) documento-btn"
+                                    data-id="@item.Id_SegimientoAdmin"
+                                    data-matricula="@item.Username"
+                                    data-campo="prot"
+                                    data-estado="@((string.IsNullOrEmpty(item.prot_estado) || item.prot_estado.Trim().ToUpper() == "SIN ESTADO") ? "PENDIENTE" : item.prot_estado.ToUpper())"
+                                    @(item.prot_estado?.Trim().ToUpper() == "PENDIENTE" ? "disabled" : "")>
+                                @((string.IsNullOrEmpty(item.prot_estado) || item.prot_estado.Trim().ToUpper() == "SIN ESTADO") ? "PENDIENTE" : item.prot_estado.ToUpper())
+                            </button>
+                            @if (item.prot_estado?.Trim().ToUpper() == "ACEPTADO" && item.prot_fecha != DateTime.MinValue)
+                            {
+                                <br /><p>@item.prot_fecha.ToString("dd/MM/yyyy HH:mm")</p>
+                            }
+                        </td>
+
+                        <!-- 9) DICA 19 (Rúbrica de Evaluación) -->
+                        <td>
+                            <button type="button"
+                                    class="@GetEstadoClase(item.re_estado) documento-btn"
+                                    data-id="@item.Id_SegimientoAdmin"
+                                    data-matricula="@item.Username"
+                                    data-campo="re"
+                                    data-estado="@((string.IsNullOrEmpty(item.re_estado) || item.re_estado.Trim().ToUpper() == "SIN ESTADO") ? "PENDIENTE" : item.re_estado.ToUpper())"
+                                    @(item.re_estado?.Trim().ToUpper() == "PENDIENTE" ? "disabled" : "")>
+                                @((string.IsNullOrEmpty(item.re_estado) || item.re_estado.Trim().ToUpper() == "SIN ESTADO") ? "PENDIENTE" : item.re_estado.ToUpper())
+                            </button>
+                            @if (item.re_estado?.Trim().ToUpper() == "ACEPTADO" && item.re_fecha != DateTime.MinValue)
+                            {
+                                <br /><p>@item.re_fecha.ToString("dd/MM/yyyy HH:mm")</p>
+                            }
+                        </td>
+
+                        <!-- 10) REPORTE DE PROYECTO -->
+                        <td>
+                            <button type="button"
+                                    class="@GetEstadoClase(item.rp_estado) documento-btn"
+                                    data-id="@item.Id_SegimientoAdmin"
+                                    data-matricula="@item.Username"
+                                    data-campo="rp"
+                                    data-estado="@((string.IsNullOrEmpty(item.rp_estado) || item.rp_estado.Trim().ToUpper() == "SIN ESTADO") ? "PENDIENTE" : item.rp_estado.ToUpper())"
+                                    @(item.rp_estado?.Trim().ToUpper() == "PENDIENTE" ? "disabled" : "")>
+                                @((string.IsNullOrEmpty(item.rp_estado) || item.rp_estado.Trim().ToUpper() == "SIN ESTADO") ? "PENDIENTE" : item.rp_estado.ToUpper())
+                            </button>
+                            @if (item.rp_estado?.Trim().ToUpper() == "ACEPTADO" && item.rp_fecha != DateTime.MinValue)
+                            {
+                                <br /><p>@item.rp_fecha.ToString("dd/MM/yyyy HH:mm")</p>
+                            }
+                        </td>
+
+                        <td>
+                            <button type="button"
+                                    class="btn btn-primary btn-sm descargar-archivos-btn"
+                                    data-matricula="@item.Username"
+                                    title="Descargar todos los documentos">
+                                <i class="fa fa-download"></i> Descargar
+                            </button>
+                            <button type="button"
+                                    class="btn btn-danger btn-sm eliminar-registro-btn"
+                                    data-id="@item.Id_SegimientoAdmin"
+                                    data-matricula="@item.Username"
+                                    style="margin-left:8px;"
+                                    title="Eliminar registro y carta de presentación">
+                                <i class="fa fa-trash"></i> Eliminar
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="pagination-container">
+        <div id="dataTableInfo"></div>
+        <div id="dataTablePagination"></div>
+    </div>
+    <div class="alert alert-info font-weight-bold my-3" role="alert">
+        Total de registros: <span id="totalRegistros">@Model.Count()</span>
+    </div>
+</div>
+
+<!-- ✅ MODAL PARA VER DOCUMENTOS -->
+<div class="modal fade" id="modalPDF" tabindex="-1" role="dialog" aria-labelledby="modalPDFLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalPDFLabel">Revisar Documento</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center mb-3">
+                    <iframe id="pdfViewer" src="" style="width: 100%; height: 500px;" frameborder="0"></iframe>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-info" id="btnDescargar">
+                    <i class="fa fa-download"></i> Descargar
+                </button>
+                <button type="button" class="btn btn-danger" id="btnRechazar">Rechazar</button>
+                <button type="button" class="btn btn-success" id="btnAceptar">Aceptar</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ✅ MODAL DE CONFIRMACIÓN PARA RECHAZAR DOCUMENTO -->
+<div class="modal fade" id="modalConfirmarRechazo" tabindex="-1" role="dialog" aria-labelledby="modalConfirmarRechazoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title" id="modalConfirmarRechazoLabel">Confirmar rechazo</h5>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Cerrar">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                ¿Seguro que deseas rechazar este documento?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-danger" id="btnConfirmarRechazo">Rechazar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ✅ MODAL DE CONFIRMACIÓN PARA ELIMINAR REGISTRO Y CARTA DE PRESENTACIÓN -->
+<div class="modal fade" id="modalConfirmarEliminar" tabindex="-1" role="dialog" aria-labelledby="modalConfirmarEliminarLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title" id="modalConfirmarEliminarLabel">Confirmar eliminación</h5>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Cerrar">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                ¿Seguro que deseas eliminar este registro? <br>
+                <strong>Se eliminará tanto el Seguimiento Administrativo como la carta de presentación (CPA1) del alumno.</strong>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-danger" id="btnConfirmarEliminar">Eliminar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function ($) {
+    'use strict';
+
+    var currentButton = null;
+    var currentData = null;
+    var eliminarData = null;
+
+    // =========================
+    // Alertas personalizadas (toast) - mismas que en SeguimientoAdministrativo
+    // =========================
+    function showCustomAlert(type, title, message, duration = 5000) {
+        // Remover alertas anteriores
+        const existingAlerts = document.querySelectorAll('.alert-custom');
+        existingAlerts.forEach(alert => alert.remove());
+
+        // Crear la alerta
+        const alertDiv = document.createElement('div');
+        alertDiv.className = `alert-custom alert-${type}-custom`;
+
+        const icons = {
+            info: 'fa-info-circle',
+            success: 'fa-check-circle',
+            warning: 'fa-exclamation-triangle',
+            error: 'fa-times-circle'
+        };
+
+        alertDiv.innerHTML = `
+            <div class="alert-header">
+                <i class="fa ${icons[type]} alert-icon"></i>
+                <h4 class="alert-title">${title || ''}</h4>
+            </div>
+            <p class="alert-message">${message || ''}</p>
+            <button class="alert-close" onclick="closeCustomAlert(this)">×</button>
+        `;
+
+        document.body.appendChild(alertDiv);
+
+        if (duration > 0) {
+            setTimeout(() => {
+                closeCustomAlert(alertDiv.querySelector('.alert-close'));
+            }, duration);
+        }
+    }
+
+    function closeCustomAlert(closeBtn) {
+        const alert = closeBtn.closest('.alert-custom');
+        if (!alert) return;
+        alert.classList.add('fade-out');
+        setTimeout(() => alert.remove(), 300);
+    }
+
+    // =========================
+    // Utilidades
+    // =========================
+    function getEstadoTextoExcel(data, tipoDocumento) {
+        try {
+            var $cell = $(data);
+            var estado = $cell.find('button').data('estado');
+            if (!estado) return tipoDocumento + ": Sin Estado";
+            return tipoDocumento + ": " + estado;
+        } catch (e) {
+            return tipoDocumento + ": Sin Estado";
+        }
+    }
+
+    function limpiarFiltros() {
+        $('#busqueda').val('');
+        $('#idCarrera').val('');
+        $('#idArea').val('');
+        $('#idGrupo').val('');
+        window.location.href = '@Url.Action("Index", "SeguimientoAdministrativoMaster")';
+    }
+
+    function actualizarEspecialidades(carreraId) {
+        $.ajax({
+            url: '@Url.Action("GetEspecialidadesByCarrera", "SeguimientoAdministrativoMaster")',
+            type: 'GET',
+            data: { idCarrera: carreraId },
+            success: function (data) {
+                var especialidadSelect = $('#idArea');
+                var valorSeleccionado = '@ViewBag.SelectedArea';
+                especialidadSelect.empty();
+                especialidadSelect.append('<option value="">Todas</option>');
+                $.each(data, function (index, item) {
+                    var selected = (valorSeleccionado == item.Value) ? 'selected' : '';
+                    especialidadSelect.append('<option value="' + item.Value + '" ' + selected + '>' + item.Text + '</option>');
+                });
+            },
+            error: function () { console.error('Error al cargar especialidades'); }
+        });
+    }
+
+    function actualizarGrupos(carreraId, especialidadId) {
+        $.ajax({
+            url: '@Url.Action("GetGruposByCarreraAndEspecialidad", "SeguimientoAdministrativoMaster")',
+            type: 'GET',
+            data: { idCarrera: carreraId, idEspecialidad: especialidadId },
+            success: function (data) {
+                var grupoSelect = $('#idGrupo');
+                var valorSeleccionado = '@ViewBag.SelectedGrupo';
+                var currentValue = grupoSelect.val();
+                grupoSelect.empty();
+                grupoSelect.append('<option value="">Todos</option>');
+                $.each(data, function (index, item) {
+                    var selected = (valorSeleccionado == item.Value || currentValue == item.Value) ? 'selected' : '';
+                    grupoSelect.append('<option value="' + item.Value + '" ' + selected + '>' + item.Text + '</option>');
+                });
+            },
+            error: function () { console.error('Error al cargar grupos'); }
+        });
+    }
+
+    function abrirModalPDF(button, campo) {
+        try {
+            var $button = $(button);
+            var idSeguimiento = $button.data('id');
+            var matricula = $button.data('matricula');
+
+            currentButton = button;
+            currentData = {
+                idSeguimientoAdministrativo: idSeguimiento,
+                matricula: matricula,
+                campo: campo
+            };
+
+            var pdfUrl = '@Url.Action("VerDocumento", "SeguimientoAdministrativoMaster")'
+                + '?matricula=' + encodeURIComponent(matricula)
+                + '&tipo=' + encodeURIComponent(campo);
+
+            document.getElementById('pdfViewer').src = pdfUrl;
+            $('#modalPDF').modal('show');
+        } catch (error) {
+            console.error('Error en abrirModalPDF:', error);
+            showCustomAlert('error', 'Error', 'Error al abrir el documento: ' + error.message);
+        }
+    }
+
+    function descargarDocumento(data) {
+        var downloadUrl = '@Url.Action("DescargarDocumento", "SeguimientoAdministrativoMaster")'
+            + '?matricula=' + data.matricula
+            + '&tipo=' + data.campo;
+        window.open(downloadUrl, '_blank');
+    }
+
+    function aceptarDocumento(data) {
+        fetch('@Url.Action("AceptarDocumento", "SeguimientoAdministrativoMaster")', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+            body: JSON.stringify(data)
+        })
+        .then(function (res) { return res.json(); })
+        .then(function (res) {
+            if (res.success) {
+                var $button = $(currentButton);
+                $button.removeClass('btn-warning').addClass('btn-success');
+                $button.text('ACEPTADO');
+                $button.data('estado', 'ACEPTADO');
+                var existingP = $button.parent().find('p');
+                var existingBr = $button.parent().find('br');
+                existingP.remove();
+                existingBr.remove();
+                if (res.fecha) {
+                    $button.after('<br><p>' + res.fecha + '</p>');
+                }
+                $('#modalPDF').modal('hide');
+                currentButton = null;
+                currentData = null;
+
+                showCustomAlert('success', 'Éxito', 'Documento aceptado correctamente.');
+            } else {
+                showCustomAlert('error', 'Error', 'Error al aceptar el documento: ' + (res.message || ''));
+            }
+        })
+        .catch(function () {
+            showCustomAlert('error', 'Error', 'Error al procesar la solicitud');
+        });
+    }
+
+    function rechazarDocumento(data) {
+        fetch('@Url.Action("RechazarDocumento", "SeguimientoAdministrativoMaster")', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+            body: JSON.stringify(data)
+        })
+        .then(function (res) { return res.json(); })
+        .then(function (res) {
+            if (res.success) {
+                var $button = $(currentButton);
+                $button.removeClass('btn-warning btn-success').addClass('btn-danger');
+                $button.text('RECHAZADO');
+                $button.data('estado', 'RECHAZADO');
+                $button.prop('disabled', true);
+                var existingP = $button.parent().find('p');
+                var existingBr = $button.parent().find('br');
+                existingP.remove();
+                existingBr.remove();
+
+                $('#modalPDF').modal('hide');
+                currentButton = null;
+                currentData = null;
+
+                showCustomAlert('warning', 'Documento Rechazado', 'El documento ha sido rechazado y marcado como rechazado.');
+            } else {
+                showCustomAlert('error', 'Error', 'Error al rechazar el documento: ' + (res.message || ''));
+            }
+        })
+        .catch(function () {
+            showCustomAlert('error', 'Error', 'Error al procesar la solicitud');
+        });
+    }
+
+    // =========================
+    // Filtros dinámicos (agregado para evitar ReferenceError)
+    // =========================
+    function setupFiltrosDinamicos() {
+        $('#idCarrera').off('change').on('change', function () {
+            var carreraId = $(this).val();
+            if (carreraId && carreraId !== '') {
+                $('#idArea').val('');
+                $('#idGrupo').val('');
+                actualizarEspecialidades(carreraId);
+                actualizarGrupos(carreraId, null);
+            } else {
+                window.location.href = '@Url.Action("Index", "SeguimientoAdministrativoMaster")';
+            }
+        });
+        $('#idArea').off('change').on('change', function () {
+            var carreraId = $('#idCarrera').val();
+            var especialidadId = $(this).val();
+            $('#idGrupo').val('');
+            actualizarGrupos(carreraId, especialidadId);
+        });
+        $('#idGrupo').off('change').on('change', function () {
+            var grupoId = $(this).val();
+            // Puedes agregar lógica adicional aquí si es necesario
+        });
+    }
+
+    // =========================
+    // Inicialización
+    // =========================
+    $(function () {
+        // Delegación: abrir modal de documento
+        $(document).off('click.sa', '.documento-btn:not(:disabled)')
+            .on('click.sa', '.documento-btn:not(:disabled)', function (e) {
+                e.preventDefault(); e.stopPropagation();
+                var button = $(this);
+                var estado = (button.data('estado') || '').toString().trim().toUpperCase();
+                if (estado === 'EN ESPERA' || estado === 'ACEPTADO') {
+                    abrirModalPDF(button[0], button.data('campo'));
+                }
+            });
+
+        // Delegación: descargar todos los archivos
+        $(document).off('click.sa', '.descargar-archivos-btn')
+            .on('click.sa', '.descargar-archivos-btn', function (e) {
+                e.preventDefault(); e.stopPropagation();
+                var button = $(this);
+                var matricula = button.data('matricula');
+
+                button.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Verificando...');
+
+                $.ajax({
+                    url: '@Url.Action("VerificarArchivos", "SeguimientoAdministrativoMaster")',
+                    type: 'GET',
+                    data: { matricula: matricula },
+                    success: function (response) {
+                        if (response.hayArchivos) {
+                            var downloadUrl = '@Url.Action("DescargarArchivos", "SeguimientoAdministrativoMaster")' + '?matricula=' + encodeURIComponent(matricula);
+                            window.location.href = downloadUrl;
+                        } else {
+                            showCustomAlert('info', 'Información', response.mensaje);
+                        }
+                    },
+                    error: function () {
+                        showCustomAlert('error', 'Error', 'Ocurrió un error al verificar los archivos. Por favor, inténtalo de nuevo.');
+                    },
+                    complete: function () {
+                        button.prop('disabled', false).html('<i class="fa fa-download"></i> Descargar');
+                    }
+                });
+            });
+
+        // DataTable (inicialización segura)
+        var dtSelector = '#tblSegAdmin';
+        if ($.fn.DataTable.isDataTable(dtSelector)) {
+            $(dtSelector).DataTable().destroy();
+        }
+
+        var table = $(dtSelector).DataTable({
+            order: [[0, 'desc'], [1, 'asc'], [4, 'asc'], [5, 'asc'], [6, 'asc']],
+            columns: [
+                null, null, null, null, null, null, null,
+                { render: function (data, type) { return type === 'myexport' ? getEstadoTextoExcel(data, 'Curriculum Vitae') : data; } }, // cv
+                { render: function (data, type) { return type === 'myexport' ? getEstadoTextoExcel(data, 'Curriculum Vitae Inglés') : data; } }, // cvIG
+                { render: function (data, type) { return type === 'myexport' ? getEstadoTextoExcel(data, 'Seguro Facultativo') : data; } }, // sf
+                { render: function (data, type) { return type === 'myexport' ? getEstadoTextoExcel(data, 'Carta de Presentación') : data; } }, // cpa
+                { render: function (data, type) { return type === 'myexport' ? getEstadoTextoExcel(data, 'Carta de Aceptación') : data; } }, // caa
+                { render: function (data, type) { return type === 'myexport' ? getEstadoTextoExcel(data, 'Carta de Terminación') : data; } }, // cta
+                { render: function (data, type) { return type === 'myexport' ? getEstadoTextoExcel(data, 'F-PSE-DICA-17 DICTAMEN') : data; } }, // dic
+                { render: function (data, type) { return type === 'myexport' ? getEstadoTextoExcel(data, 'F-PSE-DICA-18 PROTESTA de LEY') : data; } }, // prot
+                { render: function (data, type) { return type === 'myexport' ? getEstadoTextoExcel(data, 'F-PSE-DICA-19 RÚBRICA DE EVALUACIÓN') : data; } }, // re
+                { render: function (data, type) { return type === 'myexport' ? getEstadoTextoExcel(data, 'Reporte de Proyecto') : data; } }, // rp
+                null
+            ],
+            dom: 'frtip',
+            buttons: [
+                {
+                    extend: 'excelHtml5',
+                    text: '<i class="fa fa-file-excel-o"></i> Excel',
+                    title: 'Desarrollo Tecnológico Estancias y Estadias',
+                    titleAttr: 'Exportar a Excel',
+                    className: 'btn btn-success export excel',
+                    exportOptions: { columns: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16], orthogonal: 'myexport' },
+                    customize: function (xlsx) {
+                        try {
+                            var sheet = xlsx.xl.worksheets['sheet1.xml'];
+                            for (var i = 3; i <= sheet.documentElement.children[1].children.length; i++) {
+                                var colH='c[r=H'+i+']', colI='c[r=I'+i+']', colJ='c[r=J'+i+']', colK='c[r=K'+i+']', colL='c[r=L'+i+']';
+                                var colM='c[r=M'+i+']', colN='c[r=N'+i+']', colO='c[r=O'+i+']', colP='c[r=P'+i+']', colQ='c[r=Q'+i+']';
+                                var hText=$(colH+' t',sheet).text(), iText=$(colI+' t',sheet).text(), jText=$(colJ+' t',sheet).text();
+                                var kText=$(colK+' t',sheet).text(), lText=$(colL+' t',sheet).text(), mText=$(colM+' t',sheet).text();
+                                var nText=$(colN+' t',sheet).text(), oText=$(colO+' t',sheet).text(), pText=$(colP+' t',sheet).text(), qText=$(colQ+' t',sheet).text();
+
+                                if (hText.indexOf('Aceptado')>-1) $(colH,sheet).attr('s','15');
+                                if (iText.indexOf('Aceptado')>-1) $(colI,sheet).attr('s','15');
+                                if (jText.indexOf('Aceptado')>-1) $(colJ,sheet).attr('s','15');
+                                if (kText.indexOf('Aceptado')>-1) $(colK,sheet).attr('s','15');
+                                if (lText.indexOf('Aceptado')>-1) $(colL,sheet).attr('s','15');
+                                if (mText.indexOf('Aceptado')>-1) $(colM,sheet).attr('s','15');
+                                if (nText.indexOf('Aceptado')>-1) $(colN,sheet).attr('s','15');
+                                if (oText.indexOf('Aceptado')>-1) $(colO,sheet).attr('s','15');
+                                if (pText.indexOf('Aceptado')>-1) $(colP,sheet).attr('s','15');
+                                if (qText.indexOf('Aceptado')>-1) $(colQ,sheet).attr('s','15');
+
+                                if (hText.indexOf('En Espera')>-1) $(colH,sheet).attr('s','20');
+                                if (iText.indexOf('En Espera')>-1) $(colI,sheet).attr('s','20');
+                                if (jText.indexOf('En Espera')>-1) $(colJ,sheet).attr('s','20');
+                                if (kText.indexOf('En Espera')>-1) $(colK,sheet).attr('s','20');
+                                if (lText.indexOf('En Espera')>-1) $(colL,sheet).attr('s','20');
+                                if (mText.indexOf('En Espera')>-1) $(colM,sheet).attr('s','20');
+                                if (nText.indexOf('En Espera')>-1) $(colN,sheet).attr('s','20');
+                                if (oText.indexOf('En Espera')>-1) $(colO,sheet).attr('s','20');
+                                if (pText.indexOf('En Espera')>-1) $(colP,sheet).attr('s','20');
+                                if (qText.indexOf('En Espera')>-1) $(colQ,sheet).attr('s','20');
+
+                                if (hText.indexOf('Pendiente')>-1) $(colH,sheet).attr('s','10');
+                                if (iText.indexOf('Pendiente')>-1) $(colI,sheet).attr('s','10');
+                                if (jText.indexOf('Pendiente')>-1) $(colJ,sheet).attr('s','10');
+                                if (kText.indexOf('Pendiente')>-1) $(colK,sheet).attr('s','10');
+                                if (lText.indexOf('Pendiente')>-1) $(colL,sheet).attr('s','10');
+                                if (mText.indexOf('Pendiente')>-1) $(colM,sheet).attr('s','10');
+                                if (nText.indexOf('Pendiente')>-1) $(colN,sheet).attr('s','10');
+                                if (oText.indexOf('Pendiente')>-1) $(colO,sheet).attr('s','10');
+                                if (pText.indexOf('Pendiente')>-1) $(colP,sheet).attr('s','10');
+                                if (qText.indexOf('Pendiente')>-1) $(colQ,sheet).attr('s','10');
+
+                                if (hText.indexOf('No Aplica')>-1) $(colH,sheet).attr('s','25');
+                                if (iText.indexOf('No Aplica')>-1) $(colI,sheet).attr('s','25');
+                                if (jText.indexOf('No Aplica')>-1) $(colJ,sheet).attr('s','25');
+                                if (kText.indexOf('No Aplica')>-1) $(colK,sheet).attr('s','25');
+                                if (lText.indexOf('No Aplica')>-1) $(colL,sheet).attr('s','25');
+                                if (mText.indexOf('No Aplica')>-1) $(colM,sheet).attr('s','25');
+                                if (nText.indexOf('No Aplica')>-1) $(colN,sheet).attr('s','25');
+                                if (oText.indexOf('No Aplica')>-1) $(colO,sheet).attr('s','25');
+                                if (pText.indexOf('No Aplica')>-1) $(colP,sheet).attr('s','25');
+                                if (qText.indexOf('No Aplica')>-1) $(colQ,sheet).attr('s','25');
+
+                                if (hText.indexOf('Revisando')>-1) $(colH,sheet).attr('s','30');
+                                if (iText.indexOf('Revisando')>-1) $(colI,sheet).attr('s','30');
+                                if (jText.indexOf('Revisando')>-1) $(colJ,sheet).attr('s','30');
+                                if (kText.indexOf('Revisando')>-1) $(colK,sheet).attr('s','30');
+                                if (lText.indexOf('Revisando')>-1) $(colL,sheet).attr('s','30');
+                                if (mText.indexOf('Revisando')>-1) $(colM,sheet).attr('s','30');
+                                if (nText.indexOf('Revisando')>-1) $(colN,sheet).attr('s','30');
+                                if (oText.indexOf('Revisando')>-1) $(colO,sheet).attr('s','30');
+                                if (pText.indexOf('Revisando')>-1) $(colP,sheet).attr('s','30');
+                                if (qText.indexOf('Revisando')>-1) $(colQ,sheet).attr('s','30');
+
+                                if (hText.indexOf('Sin Estado')>-1) $(colH,sheet).attr('s','35');
+                                if (iText.indexOf('Sin Estado')>-1) $(colI,sheet).attr('s','35');
+                                if (jText.indexOf('Sin Estado')>-1) $(colJ,sheet).attr('s','35');
+                                if (kText.indexOf('Sin Estado')>-1) $(colK,sheet).attr('s','35');
+                                if (lText.indexOf('Sin Estado')>-1) $(colL,sheet).attr('s','35');
+                                if (mText.indexOf('Sin Estado')>-1) $(colM,sheet).attr('s','35');
+                                if (nText.indexOf('Sin Estado')>-1) $(colN,sheet).attr('s','35');
+                                if (oText.indexOf('Sin Estado')>-1) $(colO,sheet).attr('s','35');
+                                if (pText.indexOf('Sin Estado')>-1) $(colP,sheet).attr('s','35');
+                                if (qText.indexOf('Sin Estado')>-1) $(colQ,sheet).attr('s','35');
+                            }
+                        } catch (ex) {
+                            console.warn('No se pudo personalizar el Excel:', ex);
+                        }
+                    }
+                },
+                {
+                    extend: 'print',
+                    text: '<i class="fa fa-print"></i> Imprimir',
+                    title: 'Desarrollo Tecnológico Estancias y Estadias',
+                    titleAttr: 'Imprimir',
+                    className: 'btn btn-primary export barras',
+                    exportOptions: { columns: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16] }
+                }
+            ]
+        });
+
+        // Controles de DataTable a contenedores
+        new $.fn.dataTable.Buttons(table, { buttons: table.settings()[0].oInit.buttons });
+        table.buttons().container().appendTo('#dataTableButtons');
+        $(table.table().container()).find('.dataTables_info').appendTo('#dataTableInfo');
+        $(table.table().container()).find('.dataTables_paginate').appendTo('#dataTablePagination');
+        $(table.table().container()).find('.dataTables_filter').appendTo('#dataTableSearch');
+
+        setupFiltrosDinamicos();
+
+        // Botones del modal
+        $('#btnAceptar').off('click.sa').on('click.sa', function () {
+            if (currentData) aceptarDocumento(currentData);
+        });
+        // MODIFICADO: El botón de rechazar ahora abre el modal de confirmación
+        $('#btnRechazar').off('click.sa').on('click.sa', function () {
+            $('#modalPDF').modal('hide');
+            setTimeout(function() {
+                $('#modalConfirmarRechazo').modal('show');
+            }, 400);
+        });
+        // Nuevo: El botón de confirmar rechazo ejecuta la acción y cierra el modal
+        $('#btnConfirmarRechazo').off('click.sa').on('click.sa', function () {
+            if (currentData) {
+                rechazarDocumento(currentData);
+            }
+            $('#modalConfirmarRechazo').modal('hide');
+        });
+        $('#btnDescargar').off('click.sa').on('click.sa', function () {
+            if (currentData) descargarDocumento(currentData);
+        });
+
+        // Mostrar filtros al cargar si hay filtros aplicados
+        @if (ViewBag.SelectedCarrera != null || ViewBag.SelectedArea != null || ViewBag.SelectedGrupo != null || !string.IsNullOrEmpty(ViewBag.SearchText))
+        {
+            <text>$('#filtrosCollapse').addClass('in');</text>
+        }
+
+        // Inicializar especialidades si hay carrera seleccionada
+        var carreraInicialValue = $('#idCarrera').val();
+        if (carreraInicialValue && carreraInicialValue !== '') {
+            setTimeout(function () { actualizarEspecialidades(carreraInicialValue); }, 100);
+        }
+
+        // Delegación: eliminar registro (sin off ni namespace, igual que en la vista que sí funciona)
+        $(document).on('click', '.eliminar-registro-btn', function(e) {
+            e.preventDefault();
+            var button = $(this);
+            eliminarData = {
+                idSeguimientoAdministrativo: button.data('id'),
+                matricula: button.data('matricula'),
+                row: button.closest('tr')
+            };
+            $('#modalConfirmarEliminar').modal('show');
+        });
+        $('#btnConfirmarEliminar').click(function () {
+            if (eliminarData) {
+                $.ajax({
+                    url: '@Url.Action("EliminarSeguimientoYCPA", "SeguimientoAdministrativoMaster")',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({
+                        idSeguimientoAdministrativo: eliminarData.idSeguimientoAdministrativo,
+                        matricula: eliminarData.matricula
+                    }),
+                    success: function (response) {
+                        if (response.success) {
+                            showCustomAlert('success', 'Eliminado', response.message);
+                            if (eliminarData.row) {
+                                eliminarData.row.remove();
+                            }
+                        } else {
+                            showCustomAlert('error', 'Error', response.message || 'No se pudo eliminar el registro.');
+                        }
+                    },
+                    error: function () {
+                        showCustomAlert('error', 'Error', 'Ocurrió un error al intentar eliminar el registro.');
+                    }
+                });
+                $('#modalConfirmarEliminar').modal('hide');
+            }
+        });
+    });
+})(jQuery);
+</script>

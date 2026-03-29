@@ -1,0 +1,175 @@
+@model List<EstadiasUTTN.Models.Solicitud>
+@{
+    ViewBag.Title = "Reporte de Solicitudes - PDF";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Reporte de Solicitudes de Estadías</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            margin: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 15px;
+        }
+        
+        .header h1 {
+            color: #2c5aa0;
+            margin: 0;
+            font-size: 18px;
+        }
+        
+        .header h2 {
+            color: #666;
+            margin: 5px 0;
+            font-size: 14px;
+        }
+        
+        .info-section {
+            margin: 20px 0;
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-left: 4px solid #2c5aa0;
+        }
+        
+        .info-section p {
+            margin: 5px 0;
+            font-size: 11px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 10px;
+        }
+        
+        th {
+            background-color: #2c5aa0;
+            color: white;
+            padding: 8px 4px;
+            text-align: left;
+            border: 1px solid #ddd;
+            font-weight: bold;
+        }
+        
+        td {
+            padding: 6px 4px;
+            border: 1px solid #ddd;
+            vertical-align: top;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 10px;
+            color: #666;
+            border-top: 1px solid #ddd;
+            padding-top: 10px;
+        }
+        
+        .page-break {
+            page-break-before: always;
+        }
+        
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        
+        .estado-activo { color: #28a745; font-weight: bold; }
+        .estado-inactivo { color: #dc3545; font-weight: bold; }
+        .estado-pendiente { color: #ffc107; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Universidad Tecnológica de Tula - Hidalgo</h1>
+        <h2>Reporte de Solicitudes de Estadías</h2>
+    </div>
+
+    <div class="info-section">
+        @if (ViewBag.IncluirFecha)
+        {
+            <p><strong>Fecha de generación:</strong> @ViewBag.FechaGeneracion.ToString("dd/MM/yyyy HH:mm:ss")</p>
+        }
+        <p><strong>Total de registros:</strong> @ViewBag.TotalRegistros</p>
+        <p><strong>Generado por:</strong> Sistema de Estadías UTTN</p>
+    </div>
+
+    @if (Model != null && Model.Count > 0)
+    {
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 8%;">Usuario</th>
+                    <th style="width: 15%;">Nombre Completo</th>
+                    <th style="width: 8%;">Nivel</th>
+                    <th style="width: 6%;">Grado</th>
+                    <th style="width: 6%;">Grupo</th>
+                    <th style="width: 10%;">Estado</th>
+                    <th style="width: 10%;">Teléfono</th>
+                    <th style="width: 10%;">Celular</th>
+                    <th style="width: 12%;">Ubicación</th>
+                    <th style="width: 8%;">Fecha</th>
+                    <th style="width: 7%;">Requiere Apoyo</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var solicitud in Model)
+                {
+                    <tr>
+                        <td>@(solicitud.Username ?? "N/A")</td>
+                        <td>@solicitud.Nombre @solicitud.Paterno @solicitud.Materno</td>
+                        <td>@(solicitud.NombreNivel ?? "N/A")</td>
+                        <td>@(solicitud.NombreGrado ?? "N/A")</td>
+                        <td>@(solicitud.NombreGrupo ?? "N/A")</td>
+                        <td>
+                            <span class="@(solicitud.NombreEstado == "Activo" ? "estado-activo" : 
+                                          solicitud.NombreEstado == "Inactivo" ? "estado-inactivo" : "estado-pendiente")">
+                                @(solicitud.NombreEstado ?? "N/A")
+                            </span>
+                        </td>
+                        <td>@(solicitud.Telefono ?? "N/A")</td>
+                        <td>@(solicitud.Celular ?? "N/A")</td>
+                        <td>@(solicitud.NombreColonia ?? "N/A"), @(solicitud.NombreCiudad ?? "N/A")</td>
+                        <td>@solicitud.Fecha.ToString("dd/MM/yyyy")</td>
+                        <td class="text-center">@(solicitud.RequiereAyuda == 1 ? "Sí" : "No")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div style="text-align: center; margin: 50px 0; color: #666;">
+            <h3>No se encontraron registros para mostrar</h3>
+            <p>No hay solicitudes que coincidan con los criterios especificados.</p>
+        </div>
+    }
+
+    <div class="footer">
+        <p>Universidad Tecnológica de Tula - Hidalgo | Sistema de Estadías</p>
+        @if (ViewBag.IncluirFecha)
+        {
+            <p>Documento generado el @ViewBag.FechaGeneracion.ToString("dd 'de' MMMM 'de' yyyy 'a las' HH:mm:ss")</p>
+        }
+    </div>
+</body>
+</html>

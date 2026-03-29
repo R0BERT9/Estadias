@@ -1,0 +1,68 @@
+﻿@model EstadiasUTTNCore.Models.Seguimiento
+
+@{
+    ViewBag.Title = "Detalles";
+}
+<link href="~/Content/details_indexasesoralumno.css" rel="stylesheet" />
+
+<h2>Detalles del estudiante</h2>
+<hr />
+<div class="row col-xs-12 detail-section" style="background-color:#f2f2f2;">
+    <div class="col-sm-4 detail-item">
+        <h4 class="titulo-seccion"><b>Asesor Acádemico</b></h4>
+        <p>
+            @Html.DisplayFor(model => model.Asesor.Nombre)
+            @Html.DisplayFor(model => model.Asesor.Paterno)
+            @Html.DisplayFor(model => model.Asesor.Materno)
+        </p>
+    </div>
+
+    <div class="col-sm-4 detail-item">
+        <h4 class="titulo-seccion"><b>@Html.DisplayNameFor(model => model.CorreoElectronicoAsesor)</b></h4>
+        <p>@Html.DisplayFor(model => model.CorreoElectronicoAsesor)</p>
+    </div>
+
+    <div class="col-sm-4 detail-item">
+        <h4 class="titulo-seccion"><b>@Html.DisplayNameFor(model => model.TelefonoAsesor)</b></h4>
+        <p>@Html.DisplayFor(model => model.TelefonoAsesor)</p>
+    </div>
+</div>
+
+<div class="row col-xs-12 detail-section" style="background-color:#f2f2f2;">
+    <div class="col-sm-4 detail-item">
+        <h4 class="titulo-seccion"><b>Asesor Empresarial</b></h4>
+        <p>@Html.DisplayFor(model => model.AsesorEmpresarial)</p>
+    </div>
+
+    <div class="col-sm-4 detail-item">
+        <h4 class="titulo-seccion"><b>@Html.DisplayNameFor(model => model.CorreoElectronicoEmpresario)</b></h4>
+        <p>@Html.DisplayFor(model => model.CorreoElectronicoEmpresario)</p>
+    </div>
+
+    <div class="col-sm-4 detail-item">
+        <h4 class="titulo-seccion"><b>@Html.DisplayNameFor(model => model.TelefonoEmpresario)</b></h4>
+        <p>@Html.DisplayFor(model => model.TelefonoEmpresario)</p>
+    </div>
+</div>
+<div class="row col-xs-12 detail-section" style="background-color:#f2f2f2;">
+
+    <div class="col-sm-4 detail-item">
+        <h4 class="titulo-seccion"><b>@Html.DisplayNameFor(model => model.Proyecto)</b></h4>
+        <p>@Html.DisplayFor(model => model.Proyecto)</p>
+    </div>
+
+    <div class="col-sm-4 detail-item">
+        <h4 class="titulo-seccion"><b>@Html.DisplayNameFor(model => model.Objetivo)</b></h4>
+        <p>@Html.DisplayFor(model => model.Objetivo)</p>
+    </div>
+
+    <div class="col-sm-4 detail-item">
+        <h4 class="titulo-seccion"><b>@Html.DisplayNameFor(model => model.Descripcion)</b></h4>
+        <p>@Html.DisplayFor(model => model.Descripcion)</p>
+    </div>
+</div>
+<div class="back-circle">
+    <a href="javascript:void(0)" onclick="history.go(-1)" class="btn btn-primary btn-md back-button">
+        <span class="back-arrow"></span>
+    </a>
+</div>

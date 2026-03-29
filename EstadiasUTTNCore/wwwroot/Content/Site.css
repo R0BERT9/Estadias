@@ -1,0 +1,51 @@
+﻿body {
+    padding-top: 50px;
+    padding-bottom: 20px;
+}
+
+/* Set padding to keep content from hitting the edges */
+.body-content {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* Override the default bootstrap behavior where horizontal description lists 
+   will truncate terms that are too long to fit in the left column 
+*/
+.dl-horizontal dt {
+    white-space: normal;
+}
+
+/* Set width on the form input elements since they're 100% wide by default */
+input,
+select,
+textarea {
+    max-width: 0px;
+}
+
+@keyframes colorChange {
+    0% {
+        border-color: #72faff;
+    }
+
+    ; 25% {
+        border-color: #ffffff00;
+    }
+
+    50% {
+        border-color: #ffffff00;
+    }
+
+    70% {
+        border-color: #ffffff00;
+    }
+
+    100% {
+        border-color: #72faff;
+    }
+}
+
+.selected {
+    border: 5px solid #72faff; /* Initial border color */
+    animation: colorChange 3s infinite; /* 5s animation duration, infinite loop */
+}

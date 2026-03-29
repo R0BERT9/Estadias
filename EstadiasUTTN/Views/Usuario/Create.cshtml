@@ -1,0 +1,186 @@
+﻿@model EstadiasUTTN.Models.Usuario
+
+@{
+    ViewBag.Title = "Crear Nuevo Usuario";
+}
+
+<h2>Crear Nuevo Usuario</h2>
+
+@if (!string.IsNullOrEmpty(TempData["ErrorMessage"] as string))
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<div class="panel panel-info">
+    <div class="panel-heading">
+        <h3 class="panel-title">Paso 1: Buscar Alumno por Matrícula (Opcional)</h3>
+    </div>
+    <div class="panel-body">
+        <p>Si el usuario es un alumno que ya existe en Gestión de Usuarios, ingrese su matrícula para cargar sus datos automáticamente.</p>
+        <div class="form-inline">
+            <div class="form-group">
+                <label for="matriculaBusqueda">Matrícula:</label>
+                <input type="text" class="form-control" id="matriculaBusqueda" placeholder="Ingrese matrícula">
+            </div>
+            <button type="button" id="btnBuscarAlumno" class="btn btn-primary">
+                <span class="glyphicon glyphicon-search"></span> Buscar y Cargar
+            </button>
+        </div>
+        <div id="busqueda-status" style="margin-top: 15px;"></div>
+    </div>
+</div>
+
+<hr />
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <h4>Paso 2: Completar Datos y Guardar</h4>
+        <hr />
+
+        @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.IdPerfil, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.IdPerfil,
+                ViewBag.Perfil != null ? new SelectList(ViewBag.Perfil, "IdPerfil", "perfil") : new SelectList(new List<object>()),
+                "-- Selecciona un perfil --",
+                new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.IdPerfil, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Nombre, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Nombre, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Nombre, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Paterno, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Paterno, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Paterno, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Materno, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Materno, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Materno, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Username, "Matrícula", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Username, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Username, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.CorreoElectronico, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.CorreoElectronico, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.CorreoElectronico, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.IdArea, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.IdArea,
+                ViewBag.Carreras != null ? new SelectList(ViewBag.Carreras, "IdArea", "Area") : new SelectList(new List<object>()),
+                "-- Selecciona un área --",
+                new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.IdArea, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        @Html.HiddenFor(model => model.MicrosoftIdentifier)
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Contraseña, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.PasswordFor(model => model.Contraseña, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Contraseña, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.confContraseña, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.PasswordFor(model => model.confContraseña, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.confContraseña, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Crear Usuario" class="btn btn-success" />
+            </div>
+        </div>
+    </div>
+}
+
+<div>
+    @Html.ActionLink("Regresar a la lista", "Index")
+</div>
+
+@section Scripts {
+    <script>
+    $(document).ready(function () {
+        $('#btnBuscarAlumno').on('click', function () {
+            var matricula = $('#matriculaBusqueda').val();
+            var button = $(this);
+            var statusDiv = $('#busqueda-status');
+
+            if (!matricula) {
+                statusDiv.html('<div class="alert alert-warning">Por favor, ingrese una matrícula.</div>');
+                return;
+            }
+
+            button.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Buscando...');
+            statusDiv.html('');
+
+            $.ajax({
+                url: '@Url.Action("BuscarAlumnoEnGestion", "Usuario")',
+                type: 'POST',
+                data: { matricula: matricula },
+                success: function (response) {
+                    if (response.success) {
+                        // Rellenamos el formulario con los datos encontrados
+                        $('#Username').val(matricula);
+                        $('#Nombre').val(response.data.Nombre);
+                        $('#Paterno').val(response.data.ApellidoPaterno);
+                        $('#Materno').val(response.data.ApellidoMaterno);
+                        $('#CorreoElectronico').val(response.data.CorreoElectronico);
+                        $('#MicrosoftIdentifier').val(response.data.MicrosoftIdentifier);
+
+                        // Seleccionamos los valores en los dropdowns
+                        $('#IdPerfil').val(2); // Selecciona "Alumno" por defecto
+                        $('#IdArea').val(response.data.IdCarrera); // Selecciona el Área/Carrera correcta
+
+                        statusDiv.html('<div class="alert alert-success">Datos del alumno cargados. Por favor, asigne una contraseña y guarde.</div>');
+                    } else {
+                        statusDiv.html('<div class="alert alert-danger"><strong>Error:</strong> ' + response.message + '</div>');
+                    }
+                },
+                error: function () {
+                    statusDiv.html('<div class="alert alert-danger"><strong>Error:</strong> No se pudo conectar con el servidor.</div>');
+                },
+                complete: function () {
+                    button.prop('disabled', false).html('<span class="glyphicon glyphicon-search"></span> Buscar y Cargar');
+                }
+            });
+        });
+    });
+    </script>
+}

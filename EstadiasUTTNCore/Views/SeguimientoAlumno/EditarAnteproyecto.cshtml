@@ -1,0 +1,123 @@
+﻿@model EstadiasUTTNCore.Models.Seguimiento
+
+@{
+    ViewBag.Title = "EditarAnteproyecto";
+}
+
+<link href="~/Content/editar_anteproyecto.css" rel="stylesheet" />
+
+<div class="container body-content">
+    <h2>Editar Anteproyecto</h2>
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        @Html.HiddenFor(model => model.IdSeguimiento)
+        @Html.HiddenFor(model => model.IdUsuario)
+        @Html.HiddenFor(model => model.Nombre)
+        @Html.HiddenFor(model => model.FechaRegistro)
+
+        <div class="form-horizontal">
+            <hr />
+            <h4><strong style="color:#1ab192">Edita la siguiente información sobre tu Asesor Académico. </strong></h4>
+            <br />
+            <div class="row">
+                <div class="col-md-4">
+                    <label class="control-label">Nombre Completo</label>
+                    <select id="IdAsesor" name="IdAsesor" class="form-control">
+                        <option value="">Selecciona tu asesor académico</option>
+                        @foreach (var p in ViewBag.Asesores)
+                        {
+                            @* SOLUCIÓN: Usamos una expresión booleana directa en el atributo selected *@
+                            <option value="@p.IdAsesor"
+                                    data-telefono="@p.Telefono"
+                                    data-correo="@p.CorreoElectronico"
+                                    selected="@(Model.IdAsesor == p.IdAsesor)">
+                                @p.Nombre @p.Paterno @p.Materno
+                            </option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="control-label">Correo Electrónico</label>
+                    @Html.EditorFor(model => model.CorreoElectronicoAsesor, new { htmlAttributes = new { @class = "form-control", @placeholder = "Enter email", @id = "CorreoElectronicoAsesor" } })
+                    @Html.ValidationMessageFor(model => model.CorreoElectronicoAsesor, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-4">
+                    <label class="control-label">Teléfono Celular</label>
+                    @Html.EditorFor(model => model.TelefonoAsesor, new { htmlAttributes = new { @class = "form-control", @placeholder = "Max. 10 Digitos", @id = "TelefonoAsesor" } })
+                    @Html.ValidationMessageFor(model => model.TelefonoAsesor, "", new { @class = "text-danger" })
+                    <h6 style="color:#a94442;"><i>10 digitos ejemplo 8991002030</i></h6>
+                </div>
+            </div>
+            <br />
+            <h4><strong style="color:#1ab192">Edita la siguiente información sobre tu Asesor Empresarial. </strong></h4>
+            <br />
+            <div class="row">
+                <div class="col-md-4">
+                    <label>@Html.LabelFor(model => model.AsesorEmpresarial, htmlAttributes: new { @class = "control-label" })</label>
+                    @Html.EditorFor(model => model.AsesorEmpresarial, new { htmlAttributes = new { @class = "form-control", @style = "text-transform:uppercase" } })
+                    @Html.ValidationMessageFor(model => model.AsesorEmpresarial, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-4">
+                    <label>@Html.LabelFor(model => model.CorreoElectronicoEmpresario, htmlAttributes: new { @class = "control-label" })</label>
+                    @Html.EditorFor(model => model.CorreoElectronicoEmpresario, new { htmlAttributes = new { @class = "form-control", @placeholder = "Enter Email" } })
+                    @Html.ValidationMessageFor(model => model.CorreoElectronicoEmpresario, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-4">
+                    <label>@Html.LabelFor(model => model.TelefonoEmpresario, htmlAttributes: new { @class = "control-label" })</label>
+                    @Html.EditorFor(model => model.TelefonoEmpresario, new { htmlAttributes = new { @class = "form-control", @placeholder = "Max. 10 Digitos" } })
+                    @Html.ValidationMessageFor(model => model.TelefonoEmpresario, "", new { @class = "text-danger" })
+                    <h6 style="color:#a94442;"><i>10 digitos ejemplo 8991002030</i></h6>
+                </div>
+            </div>
+            <div class="project-card">
+                <div style="display:flex; align-items:center; gap:7px; margin-bottom:18px; margin-left:0;">
+                    <span style="color:#1ab192; font-weight:700; font-size:15px; letter-spacing:0.2px; line-height:1;">Edita la siguiente información sobre tu proyecto</span>
+                </div>
+                <div class="row" style="gap:18px;">
+                    <div class="col-xs-12" style="margin-bottom:18px;">
+                        <label for="Proyecto">Nombre del proyecto</label>
+                        @Html.TextAreaFor(model => model.Proyecto, 2, 100, new { @class = "form-control project-textarea", placeholder = "Escribe el nombre del proyecto aquí..." })
+                        @Html.ValidationMessageFor(model => model.Proyecto, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-xs-12" style="margin-bottom:18px;">
+                        <label for="Objetivo">Objetivo</label>
+                        @Html.TextAreaFor(model => model.Objetivo, 4, 100, new { @class = "form-control project-textarea", placeholder = "Describe el objetivo aquí..." })
+                        @Html.ValidationMessageFor(model => model.Objetivo, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-xs-12" style="margin-bottom:18px;">
+                        <label for="Descripcion">Descripción</label>
+                        @Html.TextAreaFor(model => model.Descripcion, 5, 100, new { @class = "form-control project-textarea", placeholder = "Agrega una descripción detallada..." })
+                        @Html.ValidationMessageFor(model => model.Descripcion, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-xs-12" style="text-align:left;">
+                        <button type="submit" class="btn btn-guardar">Guardar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    <div class="back-circle">
+        <a href="@Url.Action("Registro", "SeguimientoAlumno")">
+            <span class="back-arrow"></span>
+        </a>
+    </div>
+</div>
+
+@section Scripts {
+    @* Reemplazo de @Scripts.Render por rutas estándar de Core *@
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $('#IdAsesor').change(function () {
+                var telefono = $('#IdAsesor option:selected').data('telefono');
+                $('#TelefonoAsesor').val(telefono);
+                var correo = $('#IdAsesor option:selected').data('correo');
+                $('#CorreoElectronicoAsesor').val(correo);
+            });
+        });
+    </script>
+}

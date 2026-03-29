@@ -1,0 +1,25 @@
+﻿
+@using EstadiasUTTN.Models
+
+<ul class="nav navbar-nav navbar-right">
+    @if (Session["Usuario"] == null)
+    {
+        <li clas> @Html.ActionLink("REGISTRARSE", "Crear", "Home") </li>
+        <li class="nav-item">
+            @Html.ActionLink("INICIAR SESIÓN", "Index", "Login")
+        </li>
+    }
+    else
+    {
+                Usuario user = Session["Usuario"] as Usuario;
+        <li class="dropdown">
+            <a href="#" class="dropdown-toggle" data-toggle="dropdown">@user.Nombre.Split(' ')[0] @user.Paterno<b class="caret"></b></a>
+            <ul class="dropdown-menu">
+                <li><a href="#">BIENVENIDO @user.Nombre.Split(' ')[0] @user.Paterno </a></li>
+                <li>
+                    @Html.ActionLink("CERRAR SESIÓN", "Logout", "Login")
+                </li>
+            </ul>
+        </li>
+    }
+</ul>

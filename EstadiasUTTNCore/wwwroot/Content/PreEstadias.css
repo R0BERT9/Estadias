@@ -1,0 +1,281 @@
+﻿/* Contenedor general */
+.preestadias {
+    padding-top: 5px;
+}
+
+    /* Título */
+    .preestadias .pre-title {
+        font-weight: 700;
+        margin: 10px 0 15px;
+        color: #1a1a1a;
+    }
+
+    /* Filtros */
+    .preestadias .pre-filters {
+        background: #ffffff;
+        border: 1px solid #e6e6e6;
+        border-radius: 6px;
+        padding: 12px 12px 2px;
+        margin-bottom: 16px;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+
+        .preestadias .pre-filters .form-group {
+            margin-bottom: 12px;
+        }
+
+        .preestadias .pre-filters label {
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 6px;
+        }
+
+        .preestadias .pre-filters .form-control {
+            border-color: #dcdcdc;
+            box-shadow: none;
+        }
+
+            .preestadias .pre-filters .form-control:focus {
+                border-color: #1ab192;
+                box-shadow: 0 0 0 2px rgba(26,177,146,0.12);
+            }
+
+        .preestadias .pre-filters .pre-submit {
+            margin-top: 24px;
+        }
+
+    .preestadias select[disabled] {
+        cursor: not-allowed;
+        background-color: #f9f9f9;
+    }
+
+    /* Tabla */
+    .preestadias .pre-table .table-container {
+        max-height: 70vh;
+        overflow: auto;
+        border: 1px solid #e6e6e6;
+        border-radius: 6px;
+        background: #fff;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+
+    .preestadias .pre-table table {
+        margin-bottom: 0;
+    }
+
+    .preestadias .pre-table thead th {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: #f6f8fa;
+        color: #333;
+        border-bottom: 1px solid #e1e4e8;
+        font-weight: 600;
+    }
+
+    .preestadias .pre-table tbody tr:hover {
+        background-color: #fcfcfc;
+    }
+
+    .preestadias .pre-table td,
+    .preestadias .pre-table th {
+        vertical-align: middle !important;
+    }
+
+    /* Estados vacíos */
+    .preestadias .text-muted {
+        color: #999;
+        font-style: italic;
+    }
+
+    /* Centrar contenido de las celdas de documentos y acciones */
+    .preestadias .pre-table td.doc-cell,
+    .preestadias .pre-table td:last-child {
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    /* Grupo de botones compacto y centrado */
+    .preestadias .doc-cell .btn-group {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+    }
+
+    /* Fallback si gap no aplica */
+    .preestadias .doc-cell .btn + .btn {
+        margin-left: 6px;
+    }
+
+    /* Tamaño pequeño y uniforme para todos los botones */
+    .preestadias .pre-table .table .btn,
+    .preestadias .doc-cell .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 28px;
+        padding: 0 10px;
+        line-height: 1 !important;
+        font-size: 12px;
+        font-weight: 600;
+        border-radius: 8px !important;
+        vertical-align: middle;
+        white-space: nowrap;
+    }
+
+    /* Igualar anchos: Ver/Descargar y Eliminar */
+    .preestadias .doc-cell .btn {
+        width: 92px;
+        min-width: 92px;
+    }
+
+    .preestadias td .btn-danger {
+        width: 92px;
+        min-width: 92px;
+    }
+
+    /* Asegurar tamaño también con btn-group-xs */
+    .preestadias .btn-group-xs > .btn {
+        height: 28px;
+        padding: 0 10px;
+        font-size: 12px;
+        line-height: 1 !important;
+        border-radius: 8px !important;
+    }
+
+    /* Paleta y bordes coherentes (sin romper Bootstrap global) */
+    .preestadias .table .btn-default {
+        background: #ffffff;
+        color: #34495e;
+        border-color: #d0d7de;
+    }
+
+        .preestadias .table .btn-default:hover,
+        .preestadias .table .btn-default:focus {
+            background: #f7f9fb;
+            border-color: #c6ccd2;
+        }
+
+    /* Descargar (info) */
+    .preestadias .table .btn-info {
+        background-color: #27b1d6;
+        border-color: #22a3c6;
+        color: #fff;
+    }
+
+        .preestadias .table .btn-info:hover,
+        .preestadias .table .btn-info:focus {
+            background-color: #199ec2;
+            border-color: #168fb1;
+        }
+
+    /* Eliminar (danger) */
+    .preestadias .table .btn-danger {
+        background-color: #dc3545 !important;
+        border-color: #c82333 !important;
+        color: #fff !important;
+    }
+
+        .preestadias .table .btn-danger:hover,
+        .preestadias .table .btn-danger:focus {
+            background-color: #cc3f3e;
+            border-color: #b93837;
+        }
+
+    .preestadias .table .btn:focus {
+        box-shadow: 0 0 0 3px rgba(26, 177, 146, 0.18);
+        outline: 0;
+    }
+
+/* Estados de botones de documento */
+.btn-estado-aceptado {
+    background-color: #28a745 !important;
+    border-color: #218838 !important;
+    color: #fff !important;
+}
+
+    .btn-estado-aceptado:hover,
+    .btn-estado-aceptado:focus {
+        background-color: #218838 !important;
+        border-color: #1e7e34 !important;
+    }
+
+.btn-estado-rechazado {
+    background-color: #dc3545 !important;
+    border-color: #c82333 !important;
+    color: #fff !important;
+}
+
+    .btn-estado-rechazado:hover,
+    .btn-estado-rechazado:focus {
+        background-color: #c82333 !important;
+        border-color: #bd2130 !important;
+    }
+
+.btn-estado-espera {
+    background-color: #6c757d !important;
+    border-color: #5a6268 !important;
+    color: #fff !important;
+}
+
+    .btn-estado-espera:hover,
+    .btn-estado-espera:focus {
+        background-color: #5a6268 !important;
+        border-color: #545b62 !important;
+    }
+
+.pagination-info-bar .dataTables_paginate .paginate_button {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%) !important;
+    color: #495057 !important;
+    border: 2px solid #dee2e6 !important;
+    border-radius: 8px !important;
+    padding: 8px 12px !important;
+    margin: 0 2px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    transition: all 0.3s ease !important;
+    min-width: 40px !important;
+    text-align: center !important;
+    cursor: pointer !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05) !important;
+}
+
+    .pagination-info-bar .dataTables_paginate .paginate_button:hover {
+        background: linear-gradient(135deg, #1ab192 0%, #16967a 100%) !important;
+        color: white !important;
+        border-color: #1ab192 !important;
+        transform: translateY(-1px) !important;
+        box-shadow: 0 4px 8px rgba(26, 177, 146, 0.2) !important;
+    }
+
+    .pagination-info-bar .dataTables_paginate .paginate_button.current {
+        background: linear-gradient(135deg, #1ab192 0%, #16967a 100%) !important;
+        color: white !important;
+        border-color: #1ab192 !important;
+        box-shadow: 0 3px 8px rgba(26, 177, 146, 0.3) !important;
+    }
+
+    .pagination-info-bar .dataTables_paginate .paginate_button.disabled {
+        background: #f8f9fa !important;
+        color: #adb5bd !important;
+        border-color: #dee2e6 !important;
+        cursor: not-allowed !important;
+        opacity: 0.6 !important;
+    }
+
+@media (max-width: 991px) {
+    .preestadias .pre-filters .pre-submit {
+        margin-top: 6px;
+    }
+
+    .preestadias .doc-cell .btn,
+    .preestadias td .btn-danger {
+        width: 84px;
+        min-width: 84px;
+        height: 26px;
+        padding: 0 8px;
+        font-size: 11px;
+        border-radius: 7px !important;
+    }
+}

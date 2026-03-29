@@ -1,0 +1,129 @@
+﻿@model EstadiasUTTNCore.Models.Asesor
+<hr />
+
+
+<h2>¿Desea eliminar este asesor acádemico?</h2>
+
+
+<br />
+    <!-- Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Eliminar</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <strong>¿Esta seguro de eliminar este registro?</strong>
+                </div>
+                <div class="modal-footer">
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <div class="form-actions no-color">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                            <input type="submit" value="Eliminar" class="btn btn-danger" />
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+<div>
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Nombre)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Nombre)
+        </dd>
+        <hr />
+        <dt>
+            @Html.DisplayNameFor(model => model.Paterno)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Paterno)
+        </dd>
+
+        <hr />
+        <dt>
+            @Html.DisplayNameFor(model => model.Materno)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Materno)
+        </dd>
+
+        <hr />
+        <dt>
+            @Html.DisplayNameFor(model => model.CorreoElectronico)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CorreoElectronico)
+        </dd>
+
+        <hr />
+        <dt>
+            @Html.DisplayNameFor(model => model.Telefono)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Telefono)
+        </dd>
+
+
+        @*<dt>
+            @Html.DisplayNameFor(model => model.Username)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Username)
+        </dd>*@
+
+
+        @*<dt>
+            @Html.DisplayNameFor(model => model.Password1)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Password1)
+        </dd>*@
+
+        <hr />
+
+    </dl>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <button type="button" value="Eliminar Asesor" class="btn btn-danger" data-toggle="modal" data-target="#exampleModal">
+                <span class="glyphicon glyphicon-remove-sign"></span> Eliminar
+            </button>
+
+            @*<button type="submit" value="Guardar" class="btn btn-default btn-sm">
+                <span class="glyphicon glyphicon-circle-arrow-left"></span> @Html.ActionLink("Regresar atras", "Index")
+            </button>
+
+            
+            <button type="submit" value="Guardar" class="btn btn-default btn-sm">
+                <span class="glyphicon glyphicon-circle-arrow-left"></span> @Html.ActionLink("Regresar", "Index")
+            </button>*@
+
+            <a  value="Regresar">
+            @Html.ActionLink("Regresar", "Index", new { id = Model.IdAsesor }, new { @class = "btn btn-primary btn-md" })
+            </a>
+
+         </div>
+
+        
+    }
+</div>

@@ -1,0 +1,299 @@
+﻿@model IEnumerable<EstadiasUTTN.ViewModel.IndexSeguimiento>
+
+@{
+    ViewBag.Title = "Registro";
+    bool esAdmin = false;
+    if (Session["IdPerfil"] != null)
+    {
+        esAdmin = Convert.ToInt32(Session["IdPerfil"]) == 1;
+    }
+    var carrerasParaFiltro = ViewBag.Carreras as List<EstadiasUTTN.Models.Area> ?? new List<EstadiasUTTN.Models.Area>();
+}
+
+<link href="~/Content/seg_coord_registro.css" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<div class="container-fluid">
+    <h2>Seguimiento Anteproyecto</h2>
+
+    <h4>Filtrar por:</h4>
+
+    <div class="filter-bar-responsive filter-bar-flex">
+        <div class="filter-item search-item">
+            <label for="nombre">Buscar:</label>
+            <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Nombre o matrícula" value="@Request.QueryString["nombre"]" />
+        </div>
+        @if (esAdmin)
+        {
+            <div class="filter-item">
+                <label for="idCarrera">Carrera:</label>
+                <select name="idCarrera" class="form-control" id="idCarrera">
+                    <option value="">Todas</option>
+                    @foreach (var carrera in carrerasParaFiltro)
+                    {
+                        <option value="@carrera.IdArea" @(Request.QueryString["idCarrera"] == carrera.IdArea.ToString() ? "selected" : "")>
+                            @carrera.nombre
+                        </option>
+                    }
+                </select>
+            </div>
+        }
+        <div class="filter-item">
+            <label for="grado">Grado:</label>
+            <select name="grado" class="form-control" id="grado">
+                <option value="">Todos</option>
+                @foreach (var g in ViewBag.Grados as List<string>)
+                {
+                    <option value="@g" @(Request.QueryString["grado"] == g ? "selected" : "")>@g</option>
+                }
+            </select>
+        </div>
+        <div class="filter-item">
+            <label for="grupo">Grupo:</label>
+            <select name="grupo" class="form-control" id="grupo">
+                <option value="">Todos</option>
+                @{
+                    var gruposOrdenados = (ViewBag.Grupos as List<string>)?
+                        .OrderBy(x => x)
+                        .ToList() ?? new List<string>();
+                }
+                @foreach (var g in gruposOrdenados)
+                {
+                    <option value="@g" @(Request.QueryString["grupo"] == g ? "selected" : "")>@g</option>
+                }
+            </select>
+        </div>
+        <button type="button" id="btnFiltrar" class="custom-icon-button" title="Buscar">
+            <i class="fas fa-search"></i>
+        </button>
+        @if (!esAdmin)
+        {
+            <a href="@Url.Action("RegistroIMG")" class="custom-icon-button" title="Vista de imagenes">
+                <i class="fas fa-image"></i>
+            </a>
+        }
+    </div>
+    <div class="export-bar-responsive">
+        <button id="btnExcel" class="btn btn-secondary buttons-excel buttons-html5 btn-success export excel">Exportar a Excel</button>
+        <button id="btnPDF" class="btn btn-secondary buttons-print btn-primary export barras excel">Exportar en PDF</button>
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner-border text-primary" role="status">
+            <span class="sr-only">Cargando...</span>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover" id="tblSegAntePro">
+            <thead>
+                <tr>
+                    <th>Matrícula</th>
+                    <th>Nombre</th>
+                    <th>Grado</th>
+                    <th>Grupo</th>
+                    <th>Carrera</th>
+                    <th>Asesor Acádemico</th>
+                    <th>Asesor Empresarial</th>
+                    <th>Fecha Registro</th>
+                    <th class="text-center">Estado</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tablaRegistros">
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- DataTables core -->
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+
+<!-- Botones para exportar -->
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+<link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.dataTables.min.css" />
+
+<!-- Exportar a Excel -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
+
+<!-- Exportar a PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
+
+<script>
+    var dataTable;
+
+    $(document).ready(function () {
+        dataTable = $('#tblSegAntePro').DataTable({
+            order: [[1, "asc"]],
+            columns: [
+                null, // IdUsuario
+                null, // Nombre
+                null, // Grado
+                null, // Grupo
+                null, // Carrera
+                null, // Asesor Académico
+                null, // Asesor Empresarial
+                null, // Fecha Registro
+                null, // Estado (ahora ordenable)
+                { orderable: false, searchable: false }  // Acciones
+            ],
+            language: {
+                decimal: "",
+                emptyTable: "No hay información disponible.",
+                info: "Mostrando _START_ a _END_ de _TOTAL_ registros",
+                infoEmpty: "Mostrando 0 a 0 de 0 registros",
+                infoFiltered: "(filtrado de _MAX_ total de registros)",
+                thousands: ",",
+                lengthMenu: "Mostrar _MENU_ registros",
+                loadingRecords: "Cargando...",
+                processing: "Procesando...",
+                search: "Buscar:",
+                zeroRecords: "Sin registros correspondientes",
+                paginate: {
+                    first: "Primero",
+                    last: "Último",
+                    next: "Siguiente",
+                    previous: "Previo"
+                }
+            },
+            dom: '<"top"l>rt<"bottom"ip>',
+            deferRender: true,
+            processing: true
+        });
+
+        cargarDatos();
+
+        $('#btnFiltrar').on('click', function() {
+            cargarDatos();
+        });
+
+        $('#grado, #grupo, #idCarrera').on('change', function() {
+            cargarDatos();
+        });
+
+        $('#btnExcel').on('click', function () {
+            var buttons = new $.fn.dataTable.Buttons(dataTable, {
+                buttons: [{
+                    extend: 'excelHtml5',
+                    title: 'Desarrollo Tecnológico Estancias y Estadías',
+                    exportOptions: { columns: [0, 1, 2, 3, 4, 5, 6, 7] }
+                }]
+            });
+            buttons.container().appendTo('body');
+            $('.buttons-excel').click();
+            buttons.container().remove();
+        });
+
+        $('#btnPDF').on('click', function () {
+            var buttons = new $.fn.dataTable.Buttons(dataTable, {
+                buttons: [{
+                    extend: 'pdfHtml5',
+                    title: 'Desarrollo Tecnológico Estancias y Estadías',
+                    exportOptions: { columns: [0, 1, 2, 3, 4, 5, 6, 7] }
+                }]
+            });
+            buttons.container().appendTo('body');
+            $('.buttons-pdf').click();
+            buttons.container().remove();
+        });
+
+        // Solo filtra los datos ya cargados en la tabla
+        $('#nombre').on('input', function() {
+            dataTable.search($(this).val()).draw();
+        });
+    });
+
+    function cargarDatos() {
+        var idCarrera = $('#idCarrera').val() || '';
+        var grado = $('#grado').val() || '';
+        var grupo = $('#grupo').val() || '';
+        var nombre = $('#nombre').val() || '';
+
+        $('#loadingOverlay').show();
+
+        $.ajax({
+            url: '@Url.Action("ObtenerDatosRegistro", "SeguimientoCoordinador")',
+            type: 'GET',
+            dataType: 'json',
+            data: {
+                nombre: nombre,
+                grado: grado,
+                grupo: grupo,
+                idCarrera: idCarrera
+            },
+            success: function(data) {
+                // Limpiar la tabla actual
+                dataTable.clear();
+
+                $.each(data, function(i, item) {
+                    var iconHtml = item.Etapa
+                        ? '<span style="display:none">ACEPTADO</span><div class="text-success text-center"><span class="glyphicon glyphicon-ok"></span></div>'
+                        : '<span style="display:none">PENDIENTE</span><div class="text-info text-center"><span class="glyphicon glyphicon-edit"></span></div>';
+                    dataTable.row.add([
+                        item.IdUsuario,
+                        item.Nombre,
+                        item.Grado,
+                        item.Grupo,
+                        item.Carrera,
+                        item.AsesorAcademico + ' ' + item.Paterno + ' ' + item.Materno,
+                        item.AsesorEmpresarial,
+                        formatDate(item.FechaRegistro),
+                        iconHtml,
+                        '<div class="btn-group d-flex flex-wrap justify-content-center" role="group">' +
+                        '<a href="@Url.Action("Details", "SeguimientoCoordinador")/' + item.Id + '" class="btn custom-icon-button btn-view glyphicon glyphicon-eye-open mb-1" title="Visualizar"></a>' +
+                        '<a href="@Url.Action("Delete", "SeguimientoCoordinador")/' + item.Id + '" class="btn custom-icon-button btn-delete glyphicon glyphicon-trash mb-1" title="Eliminar"></a>' +
+                        '</div>'
+                    ]);
+                });
+
+                // Redibujar la tabla con los nuevos datos
+                dataTable.draw();
+                $('#loadingOverlay').hide();
+            },
+            error: function(xhr, status, error) {
+                console.error('Error al cargar datos:', error);
+                $('#loadingOverlay').hide();
+                alert('Hubo un error al cargar los datos. Por favor, inténtelo de nuevo.');
+            }
+        });
+    }
+
+function formatDate(dateString) {
+    if (!dateString) return '';
+
+    // Verificar si es formato Microsoft JSON Date: /Date(timestamp)/
+    if (typeof dateString === 'string' && dateString.indexOf('/Date(') === 0) {
+        // Extraer el timestamp
+        var timestamp = parseInt(dateString.replace(/\/Date\((\d+)\)\//, '$1'));
+
+        // Crear objeto Date con el timestamp
+        var date = new Date(timestamp);
+
+        // Formatear la fecha como DD/MM/YYYY
+        return date.getDate().toString().padStart(2, '0') + '/' +
+               (date.getMonth() + 1).toString().padStart(2, '0') + '/' +
+               date.getFullYear();
+    }
+
+    // Para otros formatos de fecha, usar el método original
+    var date = new Date(dateString);
+    if (!isNaN(date.getTime())) {
+        return date.toLocaleDateString('es-MX');
+    }
+
+    // Si todo falla, devolver la cadena original
+    return dateString;
+}
+</script>
+<style>
+    .dataTables_filter {
+        display: none !important;
+    }
+</style>

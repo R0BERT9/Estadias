@@ -1,0 +1,77 @@
+﻿.project-card {
+    max-width: 750px;
+    margin: 0 0 30px 0;
+    border-radius: 18px;
+    padding: 32px 28px 24px 28px;
+    position: relative;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(26,177,146,0.07);
+}
+
+    .project-card label {
+        font-weight: 600;
+        color: #0C6A57;
+        margin-bottom: 7px;
+        display: block;
+        font-size: 16px;
+    }
+
+.project-textarea {
+    resize: vertical;
+    border-radius: 10px;
+    min-height: 28px;
+    background: #f4f8f7;
+    border: 1.5px solid #1ab192;
+    font-size: 15px;
+    padding: 10px 12px;
+    transition: box-shadow 0.2s;
+    box-shadow: 0 1px 4px rgba(26,177,146,0.07);
+}
+
+.btn-guardar {
+    background-color: #1ab192;
+    color: white;
+    border: 1.5px solid #1ab192;
+    font-weight: 600;
+    font-size: 13px;
+    border-radius: 6px;
+    padding: 4px 18px;
+    min-width: 90px;
+    box-shadow: 0 2px 8px rgba(26,177,146,0.10);
+    transition: background 0.2s;
+}
+
+    .btn-guardar:hover {
+        background-color: #15997a;
+    }
+
+.back-circle {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    width: 50px;
+    height: 50px;
+    background-color: #1ab192;
+    border-radius: 50%;
+    color: white;
+    text-align: center;
+    line-height: 50px;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.back-arrow {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border-left: 3px solid white;
+    border-bottom: 3px solid white;
+    transform: rotate(45deg);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin-top: -10px;
+    margin-left: -8px;
+}

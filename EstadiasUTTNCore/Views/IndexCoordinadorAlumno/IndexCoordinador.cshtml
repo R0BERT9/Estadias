@@ -1,0 +1,382 @@
+﻿@model IEnumerable<EstadiasUTTNCore.ViewModel.IndexAsesorAlumno>
+
+@{
+    ViewBag.Title = "Seguimiento Al Avance";
+}
+<link href="~/Content/seg_avance.css" rel="stylesheet" />
+<link href="~/Content/seg_coord_registro.css" rel=" stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+<div style="width: 100%;">
+    <h2>Seguimiento Al Avance</h2>
+
+    <h4>Filtrar por:</h4>
+
+    <div class="form-inline" style="margin-bottom: 15px;">
+
+        <label for="gradoFilter" style="margin-right: 10px;">Grado:</label>
+        <select id="gradoFilter" class="form-control" style="margin-right: 20px;">
+            <option value="">Todos</option>
+            @foreach (var grado in Model.Select(x => x.Grado).Distinct())
+            {
+                <option value="@grado">@grado</option>
+            }
+        </select>
+
+        <label for="grupoFilter" style="margin-right: 10px;">Grupo:</label>
+        <select id="grupoFilter" class="form-control" style="margin-right: 20px;">
+            <option value="">Todos</option>
+            @foreach (var grupo in Model.Select(x => x.Grupo).Distinct())
+            {
+                <option value="@grupo">@grupo</option>
+            }
+        </select>
+
+        @if (ViewBag.EsAdmin == true)
+        {
+            <label for="areaFilter" style="margin: 0 10px 0 20px;">Área:</label>
+            <select id="areaFilter" class="form-control" style="margin-right: 20px; min-width: 240px;">
+                <option value="">Todas</option>
+                @if (ViewBag.ListaAreas != null)
+                {
+                    foreach (string area in (IEnumerable<string>)ViewBag.ListaAreas)
+                    {
+                        <option value="@area">@area</option>
+                    }
+                }
+            </select>
+        }
+
+        <button id="resetFilters" type="button" class="custom-icon-button" title="Limpiar filtros">
+            <i class="fas fa-eraser"></i>
+        </button>
+
+        <a href="@Url.Action("IndexCoordinadorIMG", "IndexCoordinadorAlumno")" class="custom-icon-button pull-right" title="Ver en modo imagen">
+            <i class="fas fa-image"></i>
+        </a>
+
+        <a href="@Url.Action("ExportarAlumnosExcel", "IndexCoordinadorAlumno")" class="btn btn-success export excel" target="_blank">
+            Exportar a Excel
+        </a>
+        <button id="btnPDF" class="btn btn-secondary buttons-print btn-primary export barras excel">Exportar en PDF</button>
+    </div>
+    <br />
+
+
+    <div class="table-responsive" style="overflow-x:auto;">
+        <table class="table table-striped table-hover @(ViewBag.EsAdmin == true ? "admin-view" : "")" id="tblSegAlumnos" >
+            <thead>
+                <tr>
+                    <th>Matrícula</th>
+                    <th>@Html.DisplayNameFor(model => model.Nombre)</th>
+                    @if (ViewBag.EsAdmin == true)
+                    {
+                        <th>Área</th>
+                    }
+                    <th>@Html.DisplayNameFor(model => model.Grado)</th>
+                    <th>@Html.DisplayNameFor(model => model.Grupo)</th>
+                    <th>@Html.DisplayNameFor(model => model.Turno)</th>
+                    <th>@Html.DisplayNameFor(model => model.NombreAsesor)</th>
+                    <th @(ViewBag.EsAdmin == true ? "col-validacion" : "") style="width:350px; min-width:350px; max-width:350px;">Validación</th>
+                    <th>Validar Etapa Final</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => item.IdUsuario)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Nombre)</td>
+                        @if (ViewBag.EsAdmin == true)
+                        {
+                            <td>@(ViewBag.CarreraPorUsuario?[item.IdUsuario] ?? "Sin carrera")</td>
+                        }
+                        <td>@Html.DisplayFor(modelItem => item.Grado)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Grupo)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Turno)</td>
+                        <td>
+                            @($"{item.NombreAsesor} {item.Paterno} {item.Materno}")
+                        </td>
+                        @{
+                            // Porcentaje de avance para ordenar
+                            int pct = 0;
+                            if (item.Etapa != null)
+                            {
+                                if (item.Etapa.Progreso >= 5) { pct = 100; }
+                                else if (item.Etapa.Progreso >= 4) { pct = 75; }
+                                else if (item.Etapa.Progreso >= 3) { pct = 50; }
+                                else if (item.Etapa.Progreso >= 2) { pct = 25; }
+                                else if (item.Etapa.Progreso >= 1) { pct = 10; }
+                            }
+                        }
+                        <td data-order="@pct" @(ViewBag.EsAdmin == true ? "class=\"col-validacion\"" : "") style="width:350px; min-width:350px; max-width:350px; text-align:center;">
+
+                            <div class="etapas" style="justify-content:center; align-items:center;">
+                                <span class="etapa @(item.Etapa != null && item.Etapa.Progreso >= 1 ? "active" : "no-validado-bg")" data-stage="Anteproyecto" title="Anteproyecto">
+                                    @(item.Etapa != null && item.Etapa.Progreso >= 1 ? "Anteproyecto" : "No Validado")
+                                    @if (item.Etapa != null && item.Etapa.Progreso >= 1)
+                                    {
+                                        <br /><small>@item.Etapa.Etapa1Fecha.ToShortDateString()</small>
+
+                                    }
+                                </span>
+                                <span class="etapa @(item.Etapa != null && item.Etapa.Progreso >= 2 ? "active" : "no-validado-bg")" data-stage="25" title="25%">
+                                    @(item.Etapa != null && item.Etapa.Progreso >= 2 ? "25%" : "No Validado")
+                                    @if (item.Etapa != null && item.Etapa.Progreso >= 2)
+                                    {
+                                        <br /><small>@item.Etapa.Etapa2Fecha.ToShortDateString()</small>
+                                    }
+                                </span>
+                                <span class="etapa @(item.Etapa != null && item.Etapa.Progreso >= 3 ? "active" : "no-validado-bg")" data-stage="50" title="50%">
+                                    @(item.Etapa != null && item.Etapa.Progreso >= 3 ? "50%" : "No Validado")
+                                    @if (item.Etapa != null && item.Etapa.Progreso >= 3)
+                                    {
+                                        <br /><small>@item.Etapa.Etapa3Fecha.ToShortDateString()</small>
+                                    }
+                                </span>
+                                <span class="etapa @(item.Etapa != null && item.Etapa.Progreso >= 4 ? "active" : "no-validado-bg")" data-stage="75" title="75%">
+                                    @(item.Etapa != null && item.Etapa.Progreso >= 4 ? "75%" : "No Validado")
+                                    @if (item.Etapa != null && item.Etapa.Progreso >= 4)
+                                    {
+                                        <br /><small>@item.Etapa.Etapa4Fecha.ToShortDateString()</small>
+                                    }
+                                </span>
+                                <span class="etapa @(item.Etapa != null && item.Etapa.Progreso >= 5 ? "active" : "no-validado-bg")" data-stage="100" title="100%">
+                                    @(item.Etapa != null && item.Etapa.Progreso >= 5 ? "100%" : "No Validado")
+                                    @if (item.Etapa != null && item.Etapa.Progreso >= 5)
+                                    {
+                                        <br /><small>@item.Etapa.Etapa5Fecha.ToShortDateString()</small>
+                                    }
+                                </span>
+                            </div>
+                        </td>
+                        <td>
+                            @using (Html.BeginForm())
+                            {
+                                <input type="hidden" id="IdIndex6" name="IdIndex" value="@item.IdIndex" />
+                                <input type="hidden" id="Etapa6" name="Etapa" value="6" />
+
+                                if (item.Etapa.Progreso >= 6)
+                                {
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-success dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                            Revisión Ortográfica <span class="caret"></span>
+                                        </button>
+                                        <ul class="dropdown-menu">
+                                            <li><a href="#" class="eliminar-revision" data-id="@item.IdIndex">Eliminar validación</a></li>
+                                        </ul>
+                                    </div>
+                                }
+                                else if (item.Etapa.Etapa5)
+                                {
+                                    <button id="validado100" type="submit" title="Validar Revisión Ortográfica" class="btn btn-ortografia">Revisión Ortográfica</button>
+                                }
+                                else
+                                {
+                                    <span class="btn btn-default" title="Validar Revisión Ortográfica">Revisión Ortográfica</span>
+                                }
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- DataTables core -->
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+
+<!-- Botones para exportar -->
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+<link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.dataTables.min.css" />
+
+<!-- Exportar a Excel -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
+
+<!-- Exportar a PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        var isAdmin = @( (ViewBag.EsAdmin == true) ? "true" : "false" );
+
+        var idxCarrera     = isAdmin ? 2 : null;
+        var idxGrado       = isAdmin ? 3 : 2;
+        var idxGrupo       = isAdmin ? 4 : 3;
+        var idxValidacion  = isAdmin ? 7 : 6;
+        var idxFinal       = isAdmin ? 8 : 7;
+
+        var colsConfig = isAdmin
+            ? [ null, null, { orderable:true, searchable:true }, null, null, null, null, { orderable:true, searchable:false }, { orderable:false, searchable:false } ]
+            : [ null, null, null, null, null, null, { orderable:true, searchable:false }, { orderable:false, searchable:false } ];
+        var columnDefsConfig = [];
+        if (isAdmin) {
+            columnDefsConfig.push({
+                targets: idxValidacion,
+                className: 'col-validacion',   
+                width: 600                     
+            });
+        }
+
+        if (typeof idxValidacion === 'number') {
+            columnDefsConfig.push({ targets: idxValidacion, type: 'num', width: 600 });
+        }
+        var table = $('#tblSegAlumnos').DataTable({
+            order: [[1, "asc"]],
+            columns: colsConfig,
+            autoWidth: false,        
+            responsive: true,       
+            deferRender: true,
+            columnDefs: columnDefsConfig,
+            scrollX: true,           
+            language: {
+                decimal: "",
+                emptyTable: "No hay información disponible.",
+                info: "Mostrando _START_ a _END_ de _TOTAL_ registros",
+                infoEmpty: "Mostrando 0 a 0 de 0 registros",
+                infoFiltered: "(filtrado de _MAX_ total de registros)",
+                thousands: ",",
+                lengthMenu: "Mostrar _MENU_ registros",
+                loadingRecords: "Cargando...",
+                processing: "Procesando...",
+                search: "Buscar:",
+                zeroRecords: "Sin registros correspondientes",
+                paginate: { first: "Primero", last: "Último", next: "Siguiente", previous: "Previo" }
+            },
+            dom: '<"top"lf>rt<"bottom"ip>'
+        });
+
+        if (isAdmin) {
+            table.columns.adjust().draw(false);
+            setTimeout(() => table.columns.adjust().draw(false), 200);
+        }
+
+        $('#gradoFilter, #grupoFilter').on('change', function () {
+            var grado = $('#gradoFilter').val();
+            var grupo = $('#grupoFilter').val();
+            table.column(idxGrado).search(grado).column(idxGrupo).search(grupo).draw();
+        });
+
+        if (isAdmin) {
+            $('#areaFilter').on('change', function () {
+                var area = $('#areaFilter').val();
+                table.column(idxCarrera).search(area).draw();
+            });
+        }
+
+
+        $('#resetFilters').on('click', function () {
+            $('#gradoFilter, #grupoFilter').val('');
+            table.column(idxGrado).search('').column(idxGrupo).search('').draw();
+            if (isAdmin) {
+                $('#areaFilter').val('');
+                table.column(idxCarrera).search('').draw();
+            }
+        });
+
+        var exportCols = [];
+        if (isAdmin) {
+            exportCols = [0,1,2,3,4,5,6,7];
+        } else {
+            exportCols = [0,1,2,3,4,5,6];
+        }
+
+        var buttons = new $.fn.dataTable.Buttons(table, {
+            buttons: [
+                {
+                    extend: 'excelHtml5',
+                    className: 'buttons-excel',
+                    title: 'Seguimiento al Avance',
+                    exportOptions: {
+                        columns: exportCols,
+                        format: {
+                            header: function (data, columnIdx) {
+                                if (columnIdx === idxValidacion) return 'Anteproyecto';
+                                return data;
+                            },
+                            body: function (data, row, column, node) {
+                                if (column === idxValidacion) {
+                                    var etapas = ['Anteproyecto', '25%', '50%', '75%', '100%', 'Revisión Ortográfica'];
+                                    var result = [];
+                                    etapas.forEach(function(etapa) {
+                                        var match = (data || '').match(new RegExp(etapa + '[\\s\\S]*?<small>(.*?)<\\/small>', 'i'));
+                                        result.push(match ? match[1].replace(/<.*?>/g, '').trim() : '');
+                                    });
+                                    return result.join('\t');
+                                }
+                                return (typeof data === 'string') ? data.replace(/<.*?>/g, '').trim() : data;
+                            }
+                        }
+                    },
+                    customizeData: function (data) {
+                        for (var i = 0; i < data.body.length; i++) {
+                            var val = data.body[i][idxValidacion];
+                            if (val && val.indexOf('\t') !== -1) {
+                                var partes = val.split('\t'); 
+                                data.body[i].splice(idxValidacion, 1, ...partes);
+                            } else {
+                                data.body[i].splice(idxValidacion, 1, '', '', '', '', '', '');
+                            }
+                        }
+
+                        var heads = ['Anteproyecto', "'25%", "'50%", "'75%", "'100%", 'Revisión Ortográfica'];
+                        data.header.splice(idxValidacion, 1, ...heads);
+                    }
+                },
+                {
+                    extend: 'pdfHtml5',
+                    className: 'buttons-pdf',
+                    title: 'Seguimiento al Avance',
+                    exportOptions: { columns: ':visible' }
+                }
+            ]
+        }).container().appendTo('body');
+
+        $('#btnExcel').on('click', function () {
+            if ($.fn.dataTable.Buttons) {
+                $('.buttons-excel').click();
+            }
+        });
+
+        $('#btnPDF').on('click', function () {
+            table.button('.buttons-pdf').trigger();
+        });
+
+        $('button#validado100.btn-success').on('click', function (e) {
+            e.preventDefault();
+            if (confirm('¿Estás seguro que deseas eliminar la validación de Revisión Ortográfica para este alumno?')) {
+                $(this).closest('form').submit();
+            }
+        });
+
+        $('button#validado100.btn-danger').on('click', function (e) {
+            e.preventDefault();
+            if (confirm('¿Estás seguro que deseas validar la Revisión Ortográfica para este alumno?')) {
+                $(this).closest('form').submit();
+            }
+        });
+
+        $('.btn-default[title="Validar Revision Ortográfica"]').on('click', function () {
+            alert('El asesor debe validar las etapas anteriores antes de poder validar la Revisión Ortográfica.');
+        });
+
+        $(document).on('click', '.eliminar-revision', function(e) {
+            e.preventDefault();
+            var idAlumno = $(this).data('id');
+            if (confirm('¿Estás seguro que deseas eliminar la validación de Revisión Ortográfica para este alumno?')) {
+                var form = $('<form></form>').attr({ method:'post', action:'@Url.Action("EliminarRevisionOrtografica")' });
+                form.append($('<input>', { type:'hidden', name:'IdIndex', value:idAlumno }));
+                $('body').append(form);
+                form.submit();
+            }
+        });
+    });
+</script>

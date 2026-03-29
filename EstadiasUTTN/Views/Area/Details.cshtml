@@ -1,0 +1,44 @@
+﻿@model EstadiasUTTN.Models.Area
+
+@{
+    ViewBag.Title = "Detalles del Área";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-info text-white">
+            <h4><i class="fa fa-info-circle me-2"></i>Detalles del Área</h4>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.IdArea)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.IdArea)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.nombre)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.nombre)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Descripcion)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Descripcion)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Descripcion2)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Descripcion2)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Director)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Director)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.DirectorCarrera)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.DirectorCarrera)</dd>
+            </dl>
+        </div>
+        <div class="card-footer">
+            <div class="btn-group">
+                <a href="@Url.Action("Edit", new { id = Model.IdArea })" class="btn btn-primary">
+                    <i class="fa fa-edit me-2"></i>Editar
+                </a>
+                <a href="@Url.Action("Index")" class="btn btn-secondary">
+                    <i class="fa fa-arrow-left me-2"></i>Regresar
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

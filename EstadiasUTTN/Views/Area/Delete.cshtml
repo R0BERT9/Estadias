@@ -1,0 +1,45 @@
+﻿@model EstadiasUTTN.Models.Area
+
+@{
+    ViewBag.Title = "Eliminar Área";
+}
+
+<div class="container mt-4">
+    <div class="card border-danger shadow-sm">
+        <div class="card-header bg-danger text-white">
+            <h4><i class="fa fa-trash me-2"></i>¿Está seguro que desea eliminar esta área?</h4>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.nombre)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.nombre)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Descripcion)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Descripcion)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Descripcion2)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Descripcion2)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Director)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Director)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.DirectorCarrera)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.DirectorCarrera)</dd>
+            </dl>
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="d-flex mt-4">
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fa fa-trash me-2"></i>Confirmar Eliminación
+                    </button>
+                    <a href="@Url.Action("Index")" class="btn btn-secondary ms-2">
+                        <i class="fa fa-times me-2"></i>Cancelar
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>

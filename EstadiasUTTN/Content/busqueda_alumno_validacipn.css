@@ -1,0 +1,141 @@
+﻿<style >
+:after, :before {
+    box-sizing: border-box;
+}
+
+a {
+    color: #337ab7;
+    text-decoration: none;
+}
+
+i {
+    margin-bottom: 4px;
+}
+
+.btn {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.42857143;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: middle;
+    cursor: pointer;
+    user-select: none;
+    background-image: none;
+    border: 1px solid transparent;
+    border-radius: 4px;
+}
+
+
+.btn-app {
+    color: white;
+    box-shadow: none;
+    border-radius: 3px;
+    position: relative;
+    padding: 10px 15px;
+    margin: 0;
+    min-width: 60px;
+    max-width: 80px;
+    text-align: center;
+    border: 1px solid #ddd;
+    background-color: #f4f4f4;
+    font-size: 12px;
+    transition: all .2s;
+    background-color: steelblue !important;
+}
+
+    .btn-app > .fa, .btn-app > .glyphicon, .btn-app > .ion {
+        font-size: 15px;
+        display: block;
+    }
+
+    .btn-app:hover {
+        border-color: #aaa;
+        transform: scale(1.1);
+    }
+
+.btn-secondary {
+    color: #fff;
+    background-color: #4682b4;
+    border-color: #4682b4;
+}
+
+    .btn-secondary:hover {
+        color: #fff;
+        background-color: #315f86;
+        border-color: #545b62;
+    }
+
+.pdf {
+    background-color: #dc2f2f !important;
+}
+
+.excel {
+    background-color: #3ca23c !important;
+}
+
+.csv {
+    background-color: #e86c3a !important;
+}
+
+.imprimir {
+    background-color: #8766b1 !important;
+}
+
+.selectTable {
+    height: 40px;
+    float: right;
+}
+
+div.dataTables_wrapper div.dataTables_filter {
+    text-align: left;
+    margin-top: 15px;
+}
+
+
+
+.titulo-tabla {
+    color: #606263;
+    text-align: center;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.inline {
+    display: inline-block;
+    padding: 0;
+}
+
+.dt-button.btn-excel {
+    background-color: #1ab192 !important;
+    color: #fff !important;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 18px;
+    margin-right: 8px;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+    .dt-button.btn-excel:hover {
+        background-color: #15997a !important;
+        border-color: #15997a
+    }
+
+.dt-button.btn-print {
+    background-color: #007bff !important;
+    color: #fff !important;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 18px;
+    margin-right: 8px;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+    .dt-button.btn-print:hover {
+        background-color: #0056b3 !important;
+        border-color: #0056b3
+    }

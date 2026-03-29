@@ -1,0 +1,364 @@
+﻿@model IEnumerable<EstadiasUTTNCore.ViewModel.IndexAsesorAlumno>
+
+@{
+    ViewBag.Title = "Seguimiento Al Avance con imagenes";
+}
+<link href="~/Content/seg_coord_registro.css" rel=" stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+    .etapas {
+        display: flex;
+        gap: 0;
+        font-size: 0;
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+        max-width: 280px; /* Ajusta este valor según el ancho deseado */
+        min-width: 0;
+        scrollbar-width: thin; /* Firefox */
+    }
+
+    .etapa {
+        border-radius: 20px;
+        padding: 2px 8px;
+        font-size: 11px;
+        margin: 0;
+        min-width: 95px; /* Opcional: ancho mínimo compacto */
+        line-height: 1.1;
+        white-space: nowrap;
+        margin: 2px;
+    }
+
+        /* --- ETAPA: Anteproyecto --- */
+        .etapa[data-stage="Anteproyecto"] {
+            border: 1px solid #1ab192;
+            color: #1ab192;
+            background-color: transparent;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .etapa.active[data-stage="Anteproyecto"] {
+            background-color: #1ab192;
+            color: #ffffff;
+        }
+
+        /* --- ETAPA: 25% --- */
+        .etapa[data-stage="25"] {
+            border: 1px solid #e74c3c;
+            color: #e74c3c;
+            background-color: transparent;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .etapa.active[data-stage="25"] {
+            background-color: #e74c3c;
+            color: #ffffff;
+        }
+
+        /* --- ETAPA: 50% --- */
+        .etapa[data-stage="50"] {
+            border: 1px solid #3498db;
+            color: #3498db;
+            background-color: transparent;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .etapa.active[data-stage="50"] {
+            background-color: #3498db;
+            color: #ffffff;
+        }
+
+        /* --- ETAPA: 75% --- */
+        .etapa[data-stage="75"] {
+            border: 1px solid #f39c12;
+            color: #f39c12;
+            background-color: transparent;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .etapa.active[data-stage="75"] {
+            background-color: #f39c12;
+            color: #ffffff;
+        }
+
+        /* --- ETAPA: 100% --- */
+        .etapa[data-stage="100"] {
+            border: 1px solid #7f8c8d;
+            color: #7f8c8d;
+            background-color: transparent;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .etapa.active[data-stage="100"] {
+            background-color: #7f8c8d;
+            color: #ffffff;
+        }
+</style>
+
+<h2>Seguimiento Al Avance</h2>
+
+<h4>Filtrar por:</h4>
+
+<div class="form-inline mb-3">
+
+    <!-- Barra de Búsqueda por Nombre -->
+    <div class="form-group mb-3" style="margin-right: 10px;">
+        <input type="text" id="searchInput" class="form-control" placeholder="Buscar alumno por nombre">
+    </div>
+
+    <!-- Filtros -->
+    <label for="gradoFilter" style="margin-right: 10px;">Grado:</label>
+    <select id="gradoFilter" class="form-control" style="margin-right: 20px;">
+        <option value="">Todos</option>
+        @foreach (var grado in Model.Select(x => x.Grado).Distinct())
+        {
+            <option value="@grado">@grado</option>
+        }
+    </select>
+
+    <label for="grupoFilter" style="margin-right: 10px;">Grupo:</label>
+    <select id="grupoFilter" class="form-control" style="margin-right: 20px;">
+        <option value="">Todos</option>
+        @foreach (var grupo in Model.Select(x => x.Grupo).Distinct())
+        {
+            <option value="@grupo">@grupo</option>
+        }
+    </select>
+
+    <!-- Botón Limpiar Filtros -->
+    <button type="button" class="custom-icon-button" title="Limpiar Filtros" onclick="location.href='@Url.Action("IndexCoordinadorIMG", "IndexCoordinadorAlumno")'">
+        <i class="fas fa-eraser"></i>
+    </button>
+
+    <!-- Botón Vista en Lista -->
+    <a href="@Url.Action("IndexCoordinador", "IndexCoordinadorAlumno")" class="custom-icon-button pull-right" title="Vista en Lista">
+        <i class="fas fa-list"></i>
+    </a>
+</div>
+<br />
+<div class="container">
+    <div class="row">
+        @foreach (var alumno in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="custom-card"
+                     data-grado="@alumno.Grado"
+                     data-grupo="@alumno.Grupo">
+
+                    <div class="text-center">
+                        @if (!string.IsNullOrEmpty(alumno.Foto))
+                        {
+                            <img src="data:image/jpeg;base64,@alumno.Foto" class="img-circle center-block" style="width: 140px; height: 140px; object-fit: cover;" />
+                        }
+                        else
+                        {
+                            <img src="~/images/default-user.png" class="img-fluid rounded-circle mb-3" style="width: 140px; height: 140px; object-fit: cover;" />
+                        }
+
+                        <h5 class="card-title">@($"{alumno.Nombre}")</h5>
+
+                        <p class="card-text">
+                            Matrícula: @alumno.IdUsuario<br />
+                            Grado: @alumno.Grado<br />
+                            Grupo: @alumno.Grupo
+                        </p>
+
+                        <div class="etapas-container text-center mt-3">
+                            <strong>Etapas</strong>
+                            <div class="etapas-list mt-2">
+                                <span class="etapa @(alumno.Etapa != null && alumno.Etapa.Progreso >= 1 ? "active" : "")" data-stage="Anteproyecto" title="Anteproyecto">
+                                    Anteproyecto
+                                    @if (alumno.Etapa != null && alumno.Etapa.Progreso >= 1)
+                                    {
+                                        <small>@alumno.Etapa.Etapa1Fecha.ToShortDateString()</small>
+                                    }
+                                </span>
+                                <span class="etapa @(alumno.Etapa != null && alumno.Etapa.Progreso >= 2 ? "active" : "")" data-stage="25" title="25%">
+                                    25%
+                                    @if (alumno.Etapa != null && alumno.Etapa.Progreso >= 2)
+                                    {
+                                        <small>@alumno.Etapa.Etapa2Fecha.ToShortDateString()</small>
+                                    }
+                                </span>
+                                <span class="etapa @(alumno.Etapa != null && alumno.Etapa.Progreso >= 3 ? "active" : "")" data-stage="50" title="50%">
+                                    50%
+                                    @if (alumno.Etapa != null && alumno.Etapa.Progreso >= 3)
+                                    {
+                                        <small>@alumno.Etapa.Etapa3Fecha.ToShortDateString()</small>
+                                    }
+                                </span>
+                                <span class="etapa @(alumno.Etapa != null && alumno.Etapa.Progreso >= 4 ? "active" : "")" data-stage="75" title="75%">
+                                    75%
+                                    @if (alumno.Etapa != null && alumno.Etapa.Progreso >= 4)
+                                    {
+                                        <small>@alumno.Etapa.Etapa4Fecha.ToShortDateString()</small>
+                                    }
+                                </span>
+                                <span class="etapa @(alumno.Etapa != null && alumno.Etapa.Progreso >= 5 ? "active" : "")" data-stage="100" title="100%">
+                                    100%
+                                    @if (alumno.Etapa != null && alumno.Etapa.Progreso >= 5)
+                                    {
+                                        <small>@alumno.Etapa.Etapa5Fecha.ToShortDateString()</small>
+                                    }
+                                </span>
+                                <!-- Reemplaza la sección del botón en IndexCoordinadorIMG.cshtml -->
+                                <span class="etapa" title="Validar Revisión Ortográfica">
+                                    @using (Html.BeginForm())
+                                    {
+                                        <input type="hidden" id="IdIndex6" name="IdIndex" value="@alumno.IdIndex" />
+                                        <input type="hidden" id="Etapa6" name="Etapa" value="6" />
+
+                                        if (alumno.Etapa != null && alumno.Etapa.Progreso >= 6)
+                                        {
+                                            <button type="button" class="btn btn-success dropdown-toggle" style="border-radius: 20px; margin-top:10px" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                Revisión Ortográfica <span class="caret"></span>
+                                            </button>
+                                            <ul class="dropdown-menu">
+                                                <li><a href="#" class="eliminar-revision" data-id="@alumno.IdIndex">Eliminar validación</a></li>
+                                            </ul>
+                                        }
+                                        else if (alumno.Etapa != null && alumno.Etapa.Etapa5)
+                                        {
+                                            <button id="validado100" type="submit" class="btn btn-danger" style="border-radius: 20px; margin-top:10px">Revisión Ortográfica</button>
+                                        }
+                                        else
+                                        {
+                                            <span class="btn btn-default" style="border-radius: 20px; margin-top: 10px">Revisión Ortográfica</span>
+                                        }
+                                    }
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+
+        $('#searchInput').on('keyup', function () {
+            var searchText = $(this).val().toLowerCase();
+
+            $('.custom-card').each(function () {
+                var tarjeta = $(this);
+                var nombreCompleto = tarjeta.find('.card-title').text().toLowerCase();
+
+                var coincide = nombreCompleto.includes(searchText);
+                tarjeta.closest('.col-md-4').toggle(coincide);
+            });
+        });
+
+
+        function filtrarTarjetas() {
+            var gradoSeleccionado = $('#gradoFilter').val();
+            var grupoSeleccionado = $('#grupoFilter').val();
+
+            $('.custom-card').each(function () {
+                var tarjeta = $(this);
+                var grado = tarjeta.data('grado');
+                var grupo = tarjeta.data('grupo');
+
+                var mostrar = true;
+
+                if (gradoSeleccionado && grado !== gradoSeleccionado) {
+                    mostrar = false;
+                }
+
+                if (grupoSeleccionado && grupo !== grupoSeleccionado) {
+                    mostrar = false;
+                }
+
+                tarjeta.closest('.col-md-4').toggle(mostrar);
+            });
+        }
+
+    $('#gradoFilter, #grupoFilter').on('change', filtrarTarjetas);
+
+    // Ejecutar filtro al cargar la página por si hay valores preseleccionados
+    filtrarTarjetas();
+    });
+
+    $(document).ready(function () {
+
+        function applyCardFilters() {
+            var grado = $('#gradoFilter').val();
+            var grupo = $('#grupoFilter').val();
+            var porcentaje = $('#porcentajeFilter').val();
+
+            $('.card').each(function () {
+                var card = $(this);
+                var cardGrado = card.data('grado');
+                var cardGrupo = card.data('grupo');
+                var cardHtml = card.html();
+
+                var matchGrado = !grado || cardGrado == grado;
+                var matchGrupo = !grupo || cardGrupo == grupo;
+
+                var matchPorcentaje = true;
+                if (porcentaje) {
+                    matchPorcentaje = cardHtml.includes(porcentaje);
+                }
+
+                if (matchGrado && matchGrupo && matchPorcentaje) {
+                    card.closest('.col-md-4').show();
+                } else {
+                    card.closest('.col-md-4').hide();
+                }
+            });
+        }
+
+        $('#gradoFilter, #grupoFilter, #porcentajeFilter').on('change', function () {
+            applyCardFilters();
+        });
+
+        $('#resetFilters').on('click', function () {
+            $('#gradoFilter, #grupoFilter, #porcentajeFilter').val('');
+            $('.col-md-4').show();
+        });
+
+        $('button#validado100.btn-success').on('click', function (e) {
+            e.preventDefault(); // Detener el envío del formulario
+
+            if (confirm('¿Estás seguro que deseas eliminar la validación de Revisión Ortográfica para este alumno?')) {
+                $(this).closest('form').submit(); // Continuar con el envío si confirma
+            }
+        });
+
+        $('button#validado100.btn-danger').on('click', function (e) {
+            e.preventDefault(); // Detener el envío del formulario
+
+            if (confirm('¿Estás seguro que deseas validar la Revisión Ortográfica para este alumno?')) {
+                $(this).closest('form').submit(); // Continuar con el envío si confirma
+            }
+        });
+
+        $('.btn-default[style*="border-radius: 20px"]').on('click', function (e) {
+            alert('El asesor debe validar las etapas anteriores antes de poder validar la Revisión Ortográfica.');
+        });
+
+        $(document).on('click', '.eliminar-revision', function(e) {
+            e.preventDefault();
+
+            var idAlumno = $(this).data('id');
+
+            if (confirm('¿Estás seguro que deseas eliminar la validación de Revisión Ortográfica para este alumno?')) {
+                var form = $('<form></form>');
+                form.attr('method', 'post');
+                form.attr('action', '@Url.Action("EliminarRevisionOrtografica")');
+
+                var idField = $('<input>').attr({
+                    type: 'hidden',
+                    name: 'IdIndex',
+                    value: idAlumno
+                });
+
+                form.append(idField);
+                $('body').append(form);
+                form.submit();
+            }
+        });
+    });
+</script>

@@ -1,0 +1,36 @@
+﻿
+
+@model IEnumerable<EstadiasUTTN.Models.CPA>
+@{
+    ViewBag.Title = "IndexMenu";
+    if (Convert.ToInt32(Session["IdCPA"]) > 0)
+    {
+        Response.Redirect("~/CPAAlumno/Edit");
+    }
+}
+
+
+@if (TempData["Success"] != null)
+{
+    <p class="alert alert-success" id="successMessage">
+        @TempData["Success"]
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>       
+    </p>
+}
+
+<br />
+<div class="jumbotron" style="background-color:#eeeeee82">
+    <h1 class="display-4">Carta de Presentación</h1>
+    <br />
+    <p class="lead">Para solicitar la carta de presentación haga click en el botón de abajo.</p>
+    <hr class="my-4">
+    @*<p>Para solicitar la carta de presentación haga click en el botón de abajo.</p>*@
+    <br />
+    <p>
+        @Html.ActionLink("Solicitar Carta de Presentación", "Create", null, new { @class = "btn btn-lg btn-default", @style = "background-color:#1ab192; color:#fff; border-color:transparent" })
+    </p>
+</div>
+<br />
+

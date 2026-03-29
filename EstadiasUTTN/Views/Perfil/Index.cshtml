@@ -1,0 +1,53 @@
+﻿@model IEnumerable<EstadiasUTTN.Models.Perfil>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Perfiles</h2>
+
+<p class="btn btn-default">
+        @Html.ActionLink("Crear nuevo perfil", "Create")
+ </p>
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.IdPerfil)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.perfil)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Descripcion)
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdPerfil)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.perfil)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Descripcion)
+            </td>
+            <td>
+                <p class="btn btn-default">
+                    @Html.ActionLink("Editar", "Edit", new { id = item.IdPerfil })
+                </p>
+                <p class="btn btn-default">
+                    @Html.ActionLink("Visualizar", "Details", new { id = item.IdPerfil })
+                </p>
+                <p class="btn btn-default">
+                    @Html.ActionLink("Eliminar", "Delete", new { id = item.IdPerfil })
+                </p>
+            </td>
+        </tr>
+    }
+
+</table>

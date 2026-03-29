@@ -1,0 +1,285 @@
+﻿@model IEnumerable<EstadiasUTTNCore.Models.VincSegAdmin>
+
+@{
+    ViewBag.Title = "FiltroSeguimientoAdmin";
+}
+
+<h2>Filtrar Seguimiento Administrativo</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <div class="form-group">
+        @Html.Label("idCarrera", "Carrera", htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-4">
+            @Html.DropDownList("idCarrera", new SelectList(ViewBag.Carreras, "IdArea", "Area"), "Seleccionar Carrerara", htmlAttributes: new { @class = "form-control" })
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.Label("idGrado", "Grado", htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-4">
+            @Html.DropDownList("idGrado", new SelectList(ViewBag.Grados, "IdGrado", "grado"), "Seleccionar Grado", htmlAttributes: new { @class = "form-control" })
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.Label("idArea", "Área", htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-4">
+            @Html.DropDownList("idArea", new SelectList(ViewBag.Areas, "IdArea", "nombre"), "Seleccionar Área", htmlAttributes: new { @class = "form-control" })
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.Label("idGrupo", "Grupo", htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-4">
+            @Html.DropDownList("idGrupo", new SelectList(ViewBag.Grupos, "IdGrupo", "grupo"), "Seleccionar Grupo", htmlAttributes: new { @class = "form-control" })
+        </div>
+    </div>
+    <div class="form-group">
+        @Html.Label("idTurno", "Turno", htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-4">
+            @Html.DropDownList("idTurno", new SelectList(ViewBag.Turnos, "IdTurno", "turno"), "Seleccionar Turno", htmlAttributes: new { @class = "form-control" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        <div class="col-md-offset-6 col-md-6">
+            <input type="submit" value="Solicitar" class="btn btn-default" style="background-color:#1ab192; color:#fff;  border-color:transparent; color:white;" />
+        </div>
+    </div>
+}
+
+<table class="table" id="tblVincSegAdmin">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Grado)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Grupo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Turno)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Area)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Username)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Paterno)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Materno)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Nombre)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Id_SegimientoAdmin)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Matricula)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.cv)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.cv_fecha)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.sf)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.sf_fecha)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.cpa)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.cpa_fecha)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.caa)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.caa_fecha)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.re)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.re_fecha)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.dic)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.dic_fecha)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.prot)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.prot_fecha)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.rp)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.rp_fecha)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.cta)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.cta_fecha)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Año)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Periodo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdCarrera)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Carrera)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdArea)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdTurno)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdGrado)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdGrupo)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null)
+        {
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Grado)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Grupo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Turno)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Area)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Username)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Paterno)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Materno)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Nombre)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Id_SegimientoAdmin)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Matricula)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.cv)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.cv_fecha)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.sf)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.sf_fecha)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.cpa)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.cpa_fecha)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.caa)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.caa_fecha)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.re)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.re_fecha)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.dic)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.dic_fecha)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.prot)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.prot_fecha)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.rp)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.rp_fecha)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.cta)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.cta_fecha)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Año)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Periodo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.IdCarrera)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Carrera)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.IdArea)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.IdTurno)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.IdGrado)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.IdGrupo)
+                    </td>
+                    <td>
+                        @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ })
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

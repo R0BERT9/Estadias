@@ -1,0 +1,399 @@
+﻿@model List<EstadiasUTTNCore.Models.Solicitud>
+@{
+    ViewBag.Title = "PRE-ESTADIAS";
+    var carreras = ViewBag.Carreras as List<EstadiasUTTNCore.Models.Carrera>;
+    var grados = ViewBag.Grados as List<EstadiasUTTNCore.Models.Grado>;
+    var grupos = Model.Select(x => x.NombreGrupo)
+        .Where(x => !string.IsNullOrEmpty(x))
+        .Distinct()
+        .OrderBy(x => x)
+        .ToList();
+    int? selectedCarrera = ViewBag.SelectedCarrera as int?;
+    int? selectedGrado = ViewBag.SelectedGrado as int?;
+    int? selectedGrupo = ViewBag.SelectedGrupo as int?;
+    string search = ViewBag.SearchText as string ?? "";
+
+    int usuarioArea = ViewBag.UsuarioArea != null ? (int)ViewBag.UsuarioArea : 0;
+    int usuarioPerfil = ViewBag.UsuarioPerfil != null ? (int)ViewBag.UsuarioPerfil : 0;
+    bool bloquearCarrera = (usuarioPerfil == 4) && (usuarioArea > 0);
+
+    int? selectedCarreraVal = selectedCarrera.HasValue ? selectedCarrera : (bloquearCarrera ? (int?)usuarioArea : null);
+
+    Func<bool?, string> estadoClass = estado =>
+        estado == true ? "btn-estado-aceptado" :
+        estado == false ? "btn-estado-rechazado" : "btn-estado-espera";
+}
+
+<link href="~/Content/PreEstadias.css" rel="stylesheet" />
+
+<div class="preestadias">
+    <h2 class="pre-title">PRE-ESTADIAS</h2>
+
+    @using (Html.BeginForm("Filtrar", "PreEstadias", FormMethod.Post, new { @class = "pre-filters", role = "form" }))
+    {
+        @Html.AntiForgeryToken()
+        <div class="row">
+            <div class="col-md-3 form-group">
+                <label>Carrera</label>
+                <select name="idCarrera" id="filtroCarrera" class="form-control" @(bloquearCarrera ? "disabled=\"disabled\"" : "")>
+                    <option value="">-- Todas --</option>
+                    @if (carreras != null)
+                    {
+                        foreach (var c in carreras)
+                        {
+                            @* CORRECCIÓN 1: Tag Helper option *@
+                            <option value="@c.IdArea" selected="@(selectedCarreraVal.HasValue && selectedCarreraVal.Value == c.IdArea)">@c.Area</option>
+                        }
+                    }
+                </select>
+                @if (bloquearCarrera)
+                {
+                    <input type="hidden" name="idCarrera" value="@usuarioArea" />
+                }
+            </div>
+
+            <div class="col-md-3 form-group">
+                <label>Cuatrimestre</label>
+                <select name="idGrado" id="filtroGrado" class="form-control">
+                    <option value="">-- Todos --</option>
+                    @if (grados != null)
+                    {
+                        foreach (var g in grados.Where(g => (g.grado ?? "").Trim() == "5to" || (g.grado ?? "").Trim() == "10mo"))
+                        {
+                            var texto = (g.grado ?? "").Trim();
+                            @* CORRECCIÓN 2: Tag Helper option *@
+                            <option value="@g.IdGrado" selected="@(selectedGrado.HasValue && selectedGrado.Value == g.IdGrado)">@texto</option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-3 form-group">
+                <label>Grupo</label>
+                <select name="idGrupo" id="filtroGrupo" class="form-control">
+                    <option value="">-- Todos --</option>
+                    @foreach (var grupo in grupos)
+                    {
+                        @* CORRECCIÓN 3: Tag Helper option *@
+                        <option value="@grupo" selected="@(selectedGrupo != null && grupo == Model.FirstOrDefault(x => x.NombreGrupo == grupo)?.NombreGrupo)">@grupo</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-3 form-group">
+                <label>Nombre / Matrícula</label>
+                <div class="input-group">
+                    <input type="text" name="busqueda" id="filtroBusqueda" value="@search" class="form-control" placeholder="Buscar por nombre completo o matrícula..." />
+                </div>
+            </div>
+            <!-- <div class="col-md-3 form-group" style="margin-top:25px;">
+                <a href="@Url.Action("AlumnosVinculados", "PreEstadias")" class="btn btn-info" style="width:100%;background-color:#0078d4; border-color:#0078d4;">Ver alumnos vinculados a Microsoft</a>
+            </div> -->
+        </div>
+    }
+
+    <div class="pre-table">
+        <div class="table-container table-responsive">
+            <table class="table table-bordered table-striped table-condensed">
+                <thead>
+                    <tr>
+                        <th data-sort="matricula" style="white-space:nowrap;cursor:pointer;">Matrícula</th>
+                        <th data-sort="nombre" style="cursor:pointer;">Nombre Completo</th>
+                        <th data-sort="cuatrimestre" style="cursor:pointer;">Cuatrimestre</th>
+                        <th data-sort="grupo" style="cursor:pointer;">Grupo</th>
+                        <th data-sort="cv_espanol" style="white-space:nowrap;cursor:pointer;">CV Español</th>
+                        <th data-sort="cv_ingles" style="white-space:nowrap;cursor:pointer;">CV Inglés</th>
+                        <th data-sort="imss" style="white-space:nowrap;cursor:pointer;">Constancia IMSS</th>
+                        <th style="white-space:nowrap;">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Count > 0)
+                    {
+                        foreach (var s in Model)
+                        {
+                            var nombreCompleto = string.Join(" ", new[] { s.Nombre, s.Paterno, s.Materno }.Where(x => !string.IsNullOrWhiteSpace(x)));
+                            // Mostrar el nombre del grado tal cual viene
+                            string cuatriDisplay = s.NombreGrado;
+                            string grupoDisplay = s.NombreGrupo;
+                            <tr class="solicitud-row" data-mat="@s.Username" data-id="@s.IdSolicitud">
+                                <td>@s.Username</td>
+                                <td>@nombreCompleto</td>
+                                <td class="text-center">@cuatriDisplay</td>
+                                <td class="text-center">@grupoDisplay</td>
+
+                                <td class="doc-cell" data-tipo="cv">
+                                    @if (!string.IsNullOrWhiteSpace(s.CV_español_ruta))
+                                    {
+                                        var estadoClase = estadoClass(s.EstadoCVEspañol);
+                                        <button type="button" class="btn btn-xs btn-estado-cv @estadoClase"
+                                                data-id="@s.IdSolicitud"
+                                                data-matricula="@s.Username"
+                                                data-tipo="cv"
+                                                data-estado="@s.EstadoCVEspañol">
+                                            @(s.EstadoCVEspañol == true ? "Aceptado" : s.EstadoCVEspañol == false ? "Rechazado" : "Espera")
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">Sin archivo</span>
+                                    }
+                                </td>
+
+                                <td class="doc-cell" data-tipo="cvIG">
+                                    @if (!string.IsNullOrWhiteSpace(s.CV_ingles_ruta))
+                                    {
+                                        var estadoClase = estadoClass(s.EstadoCVIngles);
+                                        <button type="button" class="btn btn-xs btn-estado-cvIG @estadoClase"
+                                                data-id="@s.IdSolicitud"
+                                                data-matricula="@s.Username"
+                                                data-tipo="cvIG"
+                                                data-estado="@s.EstadoCVIngles">
+                                            @(s.EstadoCVIngles == true ? "Aceptado" : s.EstadoCVIngles == false ? "Rechazado" : "Espera")
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">Sin archivo</span>
+                                    }
+                                </td>
+
+                                <td class="doc-cell" data-tipo="sf">
+                                    @if (!string.IsNullOrWhiteSpace(s.Constancia_IMSS_ruta))
+                                    {
+                                        var estadoClase = estadoClass(s.EstadoSeguroFacultativo);
+                                        <button type="button" class="btn btn-xs btn-estado-sf @estadoClase"
+                                                data-id="@s.IdSolicitud"
+                                                data-matricula="@s.Username"
+                                                data-tipo="sf"
+                                                data-estado="@s.EstadoSeguroFacultativo">
+                                            @(s.EstadoSeguroFacultativo == true ? "Aceptado" : s.EstadoSeguroFacultativo == false ? "Rechazado" : "Espera")
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">Sin archivo</span>
+                                    }
+                                </td>
+
+                                <td>
+                                    <a href="@Url.Action("DescargarArchivosPorId", "PreEstadias", new { idSolicitud = s.IdSolicitud, matricula = s.Username, nombre = s.Nombre, paterno = s.Paterno, materno = s.Materno })" class="btn btn-info btn-xs" title="Descargar todos los documentos" target="_blank">
+                                        Descargar
+                                    </a>
+                                    <button type="button" class="btn btn-danger btn-xs js-del">Eliminar</button>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center text-muted">No hay registros para mostrar.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <div class="mt-2 mb-2">
+                <strong style="margin-left: 4px;">Total de registros: <span id="totalRegistros">@Model.Count</span></strong>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para ver documento -->
+<div class="modal fade" id="modalDocumento" tabindex="-1" role="dialog" aria-labelledby="modalDocumentoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalDocumentoLabel">Revisar Documento</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <iframe id="iframeDocumento" src="" style="width:100%;height:500px;" frameborder="0"></iframe>
+                <div class="d-flex align-items-center mt-4 mb-2">
+                    <div style="display:flex; justify-content:center; gap:16px;">
+                        <button type="button" class="btn btn-success" id="btnAceptarDoc">ACEPTAR</button>
+                        <button type="button" class="btn btn-danger" id="btnRechazarDoc">RECHAZAR</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        (function () {
+            var docEstadoVars = { idSolicitud: null, tipo: null, $btn: null };
+            function postForm(url, data) {
+                var token = $('input[name="__RequestVerificationToken"]').first().val();
+                data = data || {};
+                data.__RequestVerificationToken = token;
+                return $.ajax({ url: url, type: "POST", data: data, cache: false });
+            }
+            $(document).on('click', '.js-del', function () {
+                var $btn = $(this);
+                var $tr = $btn.closest('tr');
+                var id = $tr.data('id');
+                if (!id) return alert('No se encontró el ID de la solicitud.');
+                if (!confirm('¿Eliminar solicitud y sus archivos?')) return;
+                $btn.prop('disabled', true);
+                postForm('@Url.Action("Eliminar","PreEstadias")', { idSolicitud: id })
+                    .done(function (r) { if (r && r.success) $tr.remove(); else alert(r && r.message ? r.message : 'No se pudo eliminar.'); })
+                    .fail(function () { alert('Error al eliminar.'); })
+                    .always(function () { $btn.prop('disabled', false); });
+            });
+            $(document).on('click', '.btn-estado-cv, .btn-estado-cvIG, .btn-estado-sf', function () {
+                var matricula = $(this).data('matricula');
+                var tipo = $(this).data('tipo');
+                var idSolicitud = $(this).data('id');
+                docEstadoVars.idSolicitud = idSolicitud;
+                docEstadoVars.tipo = tipo;
+                docEstadoVars.$btn = $(this);
+                var url = '@Url.Action("VerDocumento", "PreEstadias")' + '?matricula=' + encodeURIComponent(matricula) + '&tipo=' + encodeURIComponent(tipo);
+                $('#iframeDocumento').attr('src', '');
+                $('#iframeDocumento').hide();
+                if (!$('#pdf-loading').length) {
+                    $('#modalDocumento .modal-body').append('<div id="pdf-loading" style="text-align:center;"><span class="spinner-border"></span> Cargando...</div>');
+                }
+                $('#modalDocumento').modal('show');
+                setTimeout(function () {
+                    $('#iframeDocumento').attr('src', url);
+                }, 100);
+                $('#iframeDocumento').off('load').on('load', function () {
+                    $('#pdf-loading').remove();
+                    $('#iframeDocumento').show();
+                });
+            });
+            $(document).on('click', '#btnAceptarDoc', function () {
+                if (!docEstadoVars.idSolicitud || !docEstadoVars.tipo) return;
+                var $btn = docEstadoVars.$btn;
+                postForm('@Url.Action("CambiarEstadoDocumento", "PreEstadias")', {
+                    idSolicitud: docEstadoVars.idSolicitud,
+                    tipo: docEstadoVars.tipo,
+                    estado: true
+                }).done(function (r) {
+                    if (r && r.success) {
+                        $btn.data('estado', true);
+                        $btn.text('Aceptado');
+                        $btn.removeClass('btn-estado-rechazado btn-estado-espera').addClass('btn-estado-aceptado');
+                        $('#modalDocumento').modal('hide');
+                    } else {
+                        alert(r && r.message ? r.message : 'No se pudo actualizar el estado.');
+                    }
+                }).fail(function () {
+                    alert('Error al actualizar el estado.');
+                });
+            });
+            $(document).on('click', '#btnRechazarDoc', function () {
+                if (!docEstadoVars.idSolicitud || !docEstadoVars.tipo) return;
+                var $btn = docEstadoVars.$btn;
+                postForm('@Url.Action("CambiarEstadoDocumento", "PreEstadias")', {
+                    idSolicitud: docEstadoVars.idSolicitud,
+                    tipo: docEstadoVars.tipo,
+                    estado: false
+                }).done(function (r) {
+                    if (r && r.success) {
+                        $btn.data('estado', false);
+                        $btn.text('Rechazado');
+                        $btn.removeClass('btn-estado-aceptado btn-estado-espera').addClass('btn-estado-rechazado');
+                        $('#modalDocumento').modal('hide');
+                    } else {
+                        alert(r && r.message ? r.message : 'No se pudo actualizar el estado.');
+                    }
+                }).fail(function () {
+                    alert('Error al actualizar el estado.');
+                });
+            });
+        })();
+
+    $(function() {
+        function filtrarTabla() {
+            var grado = $('#filtroGrado').val();
+            var grupo = $('#filtroGrupo').val();
+            var busqueda = $('#filtroBusqueda').val().toLowerCase();
+
+            $('.solicitud-row').each(function() {
+                var $row = $(this);
+                var match = true;
+
+                if (grado) {
+                    var gradoTexto = $('#filtroGrado option:selected').text().trim();
+                    if ($row.find('td:eq(2)').text().trim() !== gradoTexto) match = false;
+                }
+                if (grupo) {
+                    var grupoTexto = $('#filtroGrupo option:selected').text().trim();
+                    if ($row.find('td:eq(3)').text().trim() !== grupoTexto) match = false;
+                }
+                if (busqueda) {
+                    var texto = $row.text().toLowerCase();
+                    if (texto.indexOf(busqueda) === -1) match = false;
+                }
+
+                $row.toggle(match);
+            });
+            var total = $('.solicitud-row:visible').length;
+            $('#totalRegistros').text(total);
+        }
+
+        $('#filtroGrado, #filtroGrupo').on('change', filtrarTabla);
+        $('#filtroBusqueda').on('keyup', filtrarTabla);
+    });
+
+    $(function() {
+        function getCellValue(row, idx) {
+            return $(row).children('td').eq(idx).text().trim();
+        }
+        function getEstadoValue(row, idx) {
+            var btn = $(row).children('td').eq(idx).find('button');
+            if (btn.length) {
+                var estado = btn.text().trim().toUpperCase();
+                if (estado === 'ACEPTADO') return 2;
+                if (estado === 'ESPERA') return 1;
+                if (estado === 'RECHAZADO') return 0;
+                return -1;
+            }
+            return -1;
+        }
+        $('.pre-table th[data-sort]').on('click', function() {
+            var $th = $(this);
+            var idx = $th.index();
+            var tipo = $th.data('sort');
+            var asc = !$th.data('asc');
+            $th.data('asc', asc);
+            var rows = $('.pre-table tbody tr.solicitud-row').get();
+            rows.sort(function(a, b) {
+                var valA, valB;
+                switch(tipo) {
+                    case 'nombre':
+                    case 'grupo':
+                    case 'matricula':
+                        valA = getCellValue(a, idx).toLowerCase();
+                        valB = getCellValue(b, idx).toLowerCase();
+                        return asc ? valA.localeCompare(valB) : valB.localeCompare(valA);
+                    case 'cuatrimestre':
+                        valA = parseInt(getCellValue(a, idx)) || 0;
+                        valB = parseInt(getCellValue(b, idx)) || 0;
+                        return asc ? valA - valB : valB - valA;
+                    case 'cv_espanol':
+                    case 'cv_ingles':
+                    case 'imss':
+                        valA = getEstadoValue(a, idx);
+                        valB = getEstadoValue(b, idx);
+                        return asc ? valA - valB : valB - valA;
+                    default:
+                        return 0;
+                }
+            });
+            var $tbody = $('.pre-table tbody');
+            $.each(rows, function(i, row) {
+                $tbody.append(row);
+            });
+            var total = $('.solicitud-row:visible').length;
+            $('#totalRegistros').text(total);
+        });
+    });
+    </script>
+}

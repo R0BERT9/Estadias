@@ -1,0 +1,46 @@
+﻿@model IEnumerable<EstadiasUTTN.Models.Grado>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Grados</h2>
+
+<p class="btn btn-default">
+    @Html.ActionLink("Crear nuevo perfil", "Create")
+</p>
+</p>
+<table class="table table-striped table-hover">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.IdGrado)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.grado)
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdGrado)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.grado)
+            </td>
+            <td>
+                <p class="btn btn-default">
+                @Html.ActionLink("Edit", "Edit", new { id = item.IdGrado })
+                </p>
+                <p class="btn btn-default">
+                @Html.ActionLink("Details", "Details", new { id = item.IdGrado })
+                </p>
+                <p class="btn btn-default">
+                @Html.ActionLink("Delete", "Delete", new { id = item.IdGrado })
+                </p>
+            </td>
+        </tr>
+    }
+</table>

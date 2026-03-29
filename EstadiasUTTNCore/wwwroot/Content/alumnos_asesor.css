@@ -1,0 +1,463 @@
+﻿/* Estilos para las tablas */
+.table-container {
+    margin: 20px auto;
+    max-width: 95%;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    overflow-x: auto;
+    margin-top: 20px;
+    z-index: 1;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    table.table {
+        border-radius: 5px;
+        overflow: hidden;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+th {
+    background-color: #f4f4f4;
+    color: #333;
+    text-align: left;
+    padding: 10px;
+    font-size: 16px;
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+table th, table td {
+    text-align: center !important;
+    vertical-align: middle !important;
+}
+
+tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* Estilos para el contenedor de etapas */
+.etapas {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-start; /* Alinea desde arriba */
+    white-space: nowrap;
+    width: 100%;
+}
+
+
+/* Estilos base para las etapas (activas e inactivas) */
+.etapa {
+    display: inline-block;
+    margin-right: 15px;
+    padding: 8px 12px; /* Padding consistente para todas las etapas */
+    position: relative;
+    background-color: #f5f5f5;
+    color: #555;
+    cursor: pointer;
+    text-align: center;
+    min-width: 60px; /* Ancho mínimo consistente */
+    height: auto; /* Altura automática basada en contenido */
+    font-size: 12px;
+    transition: all 0.3s ease;
+    border: 1px solid #ddd;
+    border-radius: 0;
+    box-sizing: border-box; /* Asegura que padding y border estén incluidos en dimensiones */
+}
+
+/* Contenedor para alinear todas las etapas */
+.etapas {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-start; /* Alinea desde arriba */
+    white-space: nowrap;
+    width: 100%;
+}
+
+/* Estilos base para las etapas (activas e inactivas) */
+.etapa {
+    display: inline-block;
+    margin-right: 15px;
+    padding: 8px 12px;
+    position: relative;
+    background-color: #f5f5f5;
+    color: #555;
+    cursor: pointer;
+    text-align: center;
+    min-width: 60px;
+    height: 40px; /* Altura fija para todas las etapas */
+    font-size: 12px;
+    transition: all 0.3s ease;
+    border: 1px solid #ddd;
+    border-radius: 0;
+    box-sizing: border-box;
+    line-height: 1.2; /* Control de la altura de línea */
+    vertical-align: top; /* Alineación vertical desde arriba */
+}
+
+    /* Estilos para etapas activas */
+    .etapa.active {
+        color: white;
+        border: 1px solid transparent;
+        position: relative;
+    }
+
+    /* Eliminar el padding-bottom extra que causaba desalineación */
+    .etapa.active, .etapa:not(.active) {
+        padding-bottom: 8px; /* Mismo padding arriba y abajo */
+    }
+
+    /* Ajustar el espacio para la fecha */
+    .etapa small {
+        display: block;
+        font-size: 10px;
+        margin-top: 2px;
+        line-height: 1;
+    }
+
+/* Usar flexbox dentro de cada etapa para centrar contenido verticalmente */
+.etapa {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+    /* Resto de estilos para colores específicos */
+    .etapa[data-stage="Anteproyecto"] {
+        border-color: #1ab192;
+        color: #1ab192;
+        border-top-left-radius: 20px;
+        border-bottom-left-radius: 20px;
+    }
+
+    .etapa[data-stage="100"] {
+        border-color: #7f8c8d;
+        color: #7f8c8d;
+        border-top-right-radius: 20px;
+        border-bottom-right-radius: 20px;
+    }
+
+    .etapa[data-stage="25"] {
+        border-color: #7f8c8d;
+        color: #7f8c8d;
+    }
+
+    .etapa[data-stage="50"] {
+        border-color: #3498db;
+        color: #3498db;
+    }
+
+    .etapa[data-stage="75"] {
+        border-color: #f39c12;
+        color: #f39c12;
+    }
+
+    /* Estilos activos específicos */
+    .etapa.active[data-stage="Anteproyecto"] {
+        background-color: #1ab192;
+        border-top-left-radius: 20px;
+        border-bottom-left-radius: 20px;
+    }
+
+    .etapa.active[data-stage="25"] {
+        background-color: #3ED61E;
+    }
+
+    .etapa.active[data-stage="50"] {
+        background-color: #3498db;
+    }
+
+    .etapa.active[data-stage="75"] {
+        background-color: #f39c12;
+    }
+
+    .etapa.active[data-stage="100"] {
+        background-color: #7f8c8d;
+        border-top-right-radius: 20px;
+        border-bottom-right-radius: 20px;
+    }
+
+/* Estilos para el botón eliminar */
+.eliminar-etapa {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 18px;
+    height: 18px;
+    background-color: #ff5252;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+/* Estilo específico para primera etapa (Anteproyecto) */
+.etapa[data-stage="Anteproyecto"] {
+    border-color: #1ab192;
+    color: #1ab192;
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Estilo específico para última etapa (100%) */
+.etapa[data-stage="100"] {
+    border-color: #7f8c8d;
+    color: #7f8c8d;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Estilos para etapas intermedias */
+.etapa[data-stage="25"] {
+    border-color: #7f8c8d;
+    color: #7f8c8d;
+    transition: all 0.2s ease-in-out;
+}
+
+.etapa[data-stage="50"] {
+    border-color: #3498db;
+    color: #3498db;
+    transition: all 0.2s ease-in-out;
+}
+
+.etapa[data-stage="75"] {
+    border-color: #f39c12;
+    color: #f39c12;
+    transition: all 0.2s ease-in-out;
+}
+
+.etapa:hover:not(.active) {
+    background-color: #e0e0e0;
+}
+
+/* Estilos para etapas activas - mantenemos la misma estructura de tamaños */
+.etapa.active {
+    color: white;
+    border: 1px solid transparent; /* Usar borde transparente para no cambiar dimensiones */
+    position: relative;
+    padding-bottom: 18px; /* Espacio para la fecha y/o botón eliminar */
+}
+
+/* Estilo para la fecha dentro de la etapa */
+.etapa small {
+    display: block;
+    font-size: 10px;
+    margin-top: 2px;
+}
+
+/* Asegurar que las etapas inactivas tengan espacio para mantener la misma altura */
+.etapa:not(.active) {
+    padding-bottom: 18px; /* Mismo padding-bottom que las activas */
+}
+
+    /* Para que las etapas inactivas mantengan su espacio incluso sin texto de fecha */
+    .etapa:not(.active)::after {
+        content: '';
+        display: block;
+        height: 12px; /* Aproximadamente la altura del texto de fecha */
+    }
+
+/* Colores por etapa (activa) - manteniendo los bordes redondeados */
+.etapa.active[data-stage="Anteproyecto"] {
+    background-color: #1ab192;
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
+}
+
+.etapa.active[data-stage="25"] {
+    background-color: #3ED61E;
+    border-radius: 0;
+}
+
+.etapa.active[data-stage="50"] {
+    background-color: #3498db;
+    border-radius: 0;
+}
+
+.etapa.active[data-stage="75"] {
+    background-color: #f39c12;
+    border-radius: 0;
+}
+
+.etapa.active[data-stage="100"] {
+    background-color: #7f8c8d;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+
+/* Estilo para la fecha en las etapas */
+.fecha-etapa {
+    font-size: 0.8em;
+    margin-left: 5px;
+    color: #666;
+}
+
+/* Estilos para el botón de eliminar etapa */
+.eliminar-etapa {
+    display: inline-block;
+    cursor: pointer;
+    color: #d9534f;
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+    .eliminar-etapa:hover {
+        color: #c9302c;
+    }
+
+/* Estilos para botones de exportación (por si se usan en el futuro) */
+.btn-export {
+    margin: 10px;
+    padding: 10px 20px;
+    font-size: 14px;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+}
+
+.btn-excel {
+    background-color: #1ab192;
+}
+
+.btn-pdf {
+    background-color: #007bff;
+}
+
+/* Estilo para el botón de ver detalles */
+.btn-ojo {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    background-image: url('/Content/ojo.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    border: none;
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+.progreso-table-container {
+    width: 100%;
+    overflow-x: auto; /* scroll horizontal interno */
+    -webkit-overflow-scrolling: touch; /* scroll suave en móvil */
+}
+/* Estilos responsive */
+@media (max-width: 767px) {
+    .table-responsive {
+        overflow-x: visible;
+        width: 100%;
+    }
+
+    #tabla {
+        min-width: 100%;
+        display: block;
+    }
+
+        #tabla thead {
+            display: none;
+        }
+
+        #tabla tbody {
+            display: block;
+            width: 100%;
+        }
+
+        #tabla tr {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            background: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        #tabla td {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border: none;
+            border-bottom: 1px solid #eee;
+            text-align: left !important;
+            white-space: normal;
+            word-break: break-word;
+            font-size: 14px;
+            min-width: auto;
+            max-width: 100%;
+        }
+
+            #tabla td:last-child {
+                border-bottom: none;
+            }
+
+            #tabla td::before {
+                content: attr(data-label);
+                font-weight: bold;
+                color: #1ab192;
+                width: 45%;
+                flex-shrink: 0;
+                padding-right: 10px;
+            }
+
+            #tabla td[data-label="Apellido Paterno"],
+            #tabla td[data-label="Apellido Materno"],
+            #tabla td[data-label="Nombre"] {
+                font-size: 15px;
+                line-height: 1.4;
+            }
+
+    .estado-entrega {
+        width: 100%;
+    }
+
+    .btn-pdf, .btn-excel, .btn-descargar, .btn-accion {
+        width: 100%;
+        max-width: 100%;
+        margin: 5px 0;
+    }
+
+    #tabla td[data-label="Grado"],
+    #tabla td[data-label="Grupo"],
+    #tabla td[data-label="Turno"] {
+        display: none;
+    }
+
+    .alumno-info {
+        display: flex;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+    }
+
+        .alumno-info span {
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+    #tabla tr::before {
+        content: attr(data-alumno);
+        display: block;
+        font-weight: bold;
+        font-size: 16px;
+        margin-bottom: 10px;
+        color: #1ab192;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 5px;
+    }
+}

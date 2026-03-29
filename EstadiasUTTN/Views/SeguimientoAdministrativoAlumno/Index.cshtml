@@ -1,0 +1,209 @@
+﻿@model EstadiasUTTN.Models.SeguimientoAdministrativo
+
+<link href="~/ViewStyles/SeguimientoAdministrativaAlumno/AlumnoDocs.css?v=2" rel="stylesheet" />
+<script src="~/ViewScripts/SeguimientoAdministrativaAlumno/Documentos.js"></script>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Seguimiento Administrativo</h2>
+
+@if (!ViewBag.isSetSegAdmin)
+{
+    <div class="jumbotron">
+        <div class="row">
+            <div class="col-md-12">
+                <h2>No disponible por el momento.</h2>
+                <h5>Vuelva más tarde.</h5>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <h4>De @Html.DisplayFor(model => model.Paterno) @Html.DisplayFor(model => model.Materno) @Html.DisplayFor(model => model.NombreAlumno)</h4>
+    <div class="jumbotron">
+        <div class="row">
+            <div class="col-md-5">
+                <h5>
+                    <b>Nombre: </b>
+                    @Html.DisplayFor(model => model.Paterno) @Html.DisplayFor(model => model.Materno) @Html.DisplayFor(model => model.NombreAlumno)
+                </h5>
+            </div>
+            <div class="col-md-3">
+                <h5>
+                    <b>Matrícula:</b>
+                    @Html.DisplayFor(model => model.Matricula)
+                </h5>
+            </div>
+            <div class="col-md-2">
+                <h5>
+                    <b>Turno:</b>
+                    @Html.DisplayFor(model => model.Turno)
+                </h5>
+            </div>
+            <div class="col-md-2">
+                <h5>
+                    <b>Grado:</b>
+                    @Html.DisplayFor(model => model.Grado)
+                    <b>Grupo:</b>
+                    @Html.DisplayFor(model => model.Grupo)
+                </h5>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <h5>
+                    <b>Carrera:</b>
+                    @Html.DisplayFor(model => model.Nombre)
+                </h5>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mensajes de error y éxito debajo del cuadro de datos del alumno -->
+    <div id="alertas-documentos">
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger fade-message">
+                @TempData["Error"]
+            </div>
+        }
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success fade-message">
+                @TempData["Success"]
+            </div>
+        }
+        @if (ViewBag.Message != null)
+        {
+            <div class="alert alert-warning fade-message">
+                @ViewBag.Message
+            </div>
+        }
+    </div>
+
+    <div class="doc-section">
+        <div class="doc-header">
+            <div class="doc-title">DOCUMENTACIÓN</div>
+            <div class="doc-status-title">ESTADO DEL DOCUMENTO</div>
+        </div>
+        <hr class="doc-divider" />
+
+        @{
+            var docs = new[]
+            {
+                new { Tipo = "cv", Display = Html.DisplayNameFor(m => m.cv), Estado = Model.cv_estado, Nombre = Model.cv_nombreArchivo },
+                new { Tipo = "cvIG", Display = Html.DisplayNameFor(m => m.cvIG), Estado = Model.cvIG_ESTADO, Nombre = Model.cvIG_nombreArchivo },
+                new { Tipo = "sf", Display = Html.DisplayNameFor(m => m.sf), Estado = Model.sf_estado, Nombre = Model.sf_nombreArchivo },
+                new { Tipo = "cpa", Display = Html.DisplayNameFor(m => m.cpa), Estado = Model.cpa_estado, Nombre = Model.cpa_nombreArchivo },
+                new { Tipo = "caa", Display = Html.DisplayNameFor(m => m.caa), Estado = Model.caa_estado, Nombre = Model.caa_nombreArchivo },
+                new { Tipo = "re", Display = Html.DisplayNameFor(m => m.re), Estado = Model.re_estado, Nombre = Model.re_nombreArchivo },
+                new { Tipo = "dic", Display = Html.DisplayNameFor(m => m.dic), Estado = Model.dic_estado, Nombre = Model.dic_nombreArchivo },
+                new { Tipo = "prot", Display = Html.DisplayNameFor(m => m.prot), Estado = Model.prot_estado, Nombre = Model.prot_nombreArchivo },
+                new { Tipo = "rp", Display = Html.DisplayNameFor(m => m.rp), Estado = Model.rp_estado, Nombre = Model.rp_nombreArchivo },
+                new { Tipo = "cta", Display = Html.DisplayNameFor(m => m.cta), Estado = Model.cta_estado, Nombre = Model.cta_nombreArchivo }
+            };
+        }
+
+        @foreach (var doc in docs)
+        {
+            <div class="doc-row">
+                <div class="doc-info">
+                    <span class="doc-label"><b>@doc.Display</b></span>
+                    <div class="doc-controls">
+                        <form enctype="multipart/form-data" method="post" class="doc-form" action="@Url.Action("UploadDocumento", "SeguimientoAdministrativoAlumno")" style="display:inline;">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="tipo" value="@doc.Tipo" />
+                            <input type="file" name="archivo" class="doc-input"
+                                   accept=".pdf,application/pdf"
+                                   @(doc.Estado == "EN ESPERA" || doc.Estado == "ACEPTADO" ? "disabled" : "") />
+                            <span class="doc-filename">
+                                @if (!string.IsNullOrEmpty(doc.Nombre))
+                                {
+                                    <span class="doc-archivo-nombre">@doc.Nombre</span>
+                                    <a href="@Url.Action("VerDocumento", "SeguimientoAdministrativoAlumno", new { tipo = doc.Tipo })" target="_blank" class="btn btn-link" title="Ver">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                }
+                            </span>
+                            <button type="submit" class="doc-btn"
+                                    @(doc.Estado == "EN ESPERA" || doc.Estado == "ACEPTADO" ? "disabled" : "")>
+                                Enviar
+                            </button>
+                            @* Mensaje solo si el estado es RECHAZADO *@
+                            @if (doc.Estado == "RECHAZADO")
+                            {
+                                <div class="doc-rechazado-msg text-danger"
+                                     style="margin-top:8px; font-size:1.15em;
+                                     font-weight:bold;">
+                                    Por favor, vuelva a subir su documento.
+                                </div>
+                            }
+                        </form>
+                        @if (!string.IsNullOrEmpty(doc.Nombre) && doc.Estado != "ACEPTADO")
+                        {
+                            <form method="post" action="@Url.Action("EliminarDocumento", "SeguimientoAdministrativoAlumno")" class="doc-delete-form" style="display:inline;" id="formEliminar-@doc.Tipo">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="tipo" value="@doc.Tipo" />
+                                <button type="button" class="btn btn-link text-danger doc-delete-btn"
+                                        data-form-id="formEliminar-@doc.Tipo"
+                                        title="Eliminar">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </form>
+                        }
+                    </div>
+                </div>
+                <div class="doc-status text-center">
+                    @if (!string.IsNullOrEmpty(doc.Estado))
+                    {
+                        if (doc.Estado == "ACEPTADO")
+                        {
+                            <span class="doc-estado doc-estado-aceptado">ACEPTADO</span>
+                        }
+                        else if (doc.Estado == "EN ESPERA")
+                        {
+                            <span class="doc-estado doc-estado-en-espera">EN ESPERA</span>
+                        }
+                        else if (doc.Estado == "PENDIENTE")
+                        {
+                            <span class="doc-estado doc-estado-pendiente">PENDIENTE</span>
+                        }
+                        else if (doc.Estado == "RECHAZADO")
+                        {
+                            <span class="doc-estado doc-estado-rechazado">RECHAZADO</span>
+                        }
+                    }
+                    else
+                    {
+                        <span class="doc-estado doc-estado-pendiente">PENDIENTE</span>
+                    }
+                </div>
+            </div>
+            <hr class="doc-divider" />
+        }
+    </div>
+
+    <!-- Modal de confirmación para eliminar documento -->
+    <div class="modal fade" id="modalEliminarDocumento" tabindex="-1" role="dialog" aria-labelledby="modalEliminarDocumentoLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title" id="modalEliminarDocumentoLabel">Confirmar eliminación</h5>
+                    <button type="button" class="close text-white" data-dismiss="modal" aria-label="Cerrar">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    ¿Seguro que deseas eliminar este archivo?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-danger" id="btnConfirmarEliminar">Eliminar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}

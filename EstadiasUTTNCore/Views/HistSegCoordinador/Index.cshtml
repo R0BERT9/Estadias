@@ -1,0 +1,149 @@
+﻿@model IEnumerable<EstadiasUTTNCore.Models.Seguimiento>
+
+@{
+    ViewBag.Title = "Index";
+    
+    // Corrección para .NET 10: Redirección mediante Context
+    // Nota: Se usa PathBase o Url.Action para asegurar que la ruta sea correcta en el servidor
+    Context.Response.Redirect(Url.Action("Registro", "SeguimientoCoordinador"));
+}
+
+<h2>Seguimiento Anteproyecto</h2>
+<br />
+@*<p>
+        @Html.ActionLink("Create New", "Anteproyecto")
+    </p>*@
+<table class="table table-striped table-hover">
+    <tr>
+        @*<th>
+            @Html.DisplayNameFor(model => model.IdSeguimiento)
+        </th>*@
+
+
+        <th>
+            @Html.DisplayNameFor(model => model.IdUsuario)
+        </th>
+
+
+        <th>
+            @Html.DisplayNameFor(model => model.Nombre)
+        </th>
+
+
+
+        <th>
+            Asesor Acádemico
+        </th>
+
+        @*<th>
+            @Html.DisplayNameFor(model => model.CorreoElectronicoAsesor)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.TelefonoAsesor)
+        </th>*@
+
+        <th>
+            Asesor Empresarial
+        </th>
+
+        <th>
+            @Html.DisplayNameFor(model => model.FechaRegistro)
+        </th>
+        @*<th>
+            @Html.DisplayNameFor(model => model.CorreoElectronicoEmpresario)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.TelefonoEmpresario)
+        </th>*@
+        @*<th>
+            @Html.DisplayNameFor(model => model.Proyecto)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Objetivo)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Descripcion)
+        </th>*@
+        <th>
+
+        </th>
+        <th>
+            Acciones
+        </th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+
+            @*<td>
+                @Html.DisplayFor(modelItem => item.IdSeguimiento)
+
+            </td>*@
+
+            <td>
+                @Html.DisplayFor(modelItem => item.IdUsuario)
+            </td>
+
+
+            <td>
+                @Html.DisplayFor(modelItem => item.Nombre)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.Asesor.Nombre)
+                @Html.DisplayFor(modelItem => item.Asesor.Paterno)
+                @Html.DisplayFor(modelItem => item.Asesor.Materno)
+
+            </td>
+
+            @*<td>
+                    @Html.DisplayFor(modelItem => item.CorreoElectronicoAsesor)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.TelefonoAsesor)
+                </td>*@
+            <td>
+                @Html.DisplayFor(modelItem => item.AsesorEmpresarial)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaRegistro)
+            </td>
+
+            @*<td>
+                    @Html.DisplayFor(modelItem => item.CorreoElectronicoEmpresario)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.TelefonoEmpresario)
+                </td>*@
+            @*<td>
+                    @Html.DisplayFor(modelItem => item.Proyecto)
+                </td>
+                <td>
+                    @Htm*@<!--l.DisplayFor(modelItem => item.Objetivo)-->
+            @*</td>*@
+            <td>
+            </td>
+
+            <td class="col-lg-2">
+                <span>
+
+                </span>@*<div class="btn-group">
+                        @Html.ActionLink("Editar", "Edit", new { id = item.IdSeguimiento }, new { @class = "btn btn-primary btn-sm", @style = "color:fff;  border-color:transparent" })
+                    </div>*@
+                <span>
+
+                </span>
+                <div class="btn-group">
+                    @Html.ActionLink("Visualizar", "Details", new { id = item.IdSeguimiento }, new { @class = "btn btn-default btn-sm", @style = "color:fff;  border-color:black " })
+                </div>
+
+                <div class="btn-group">
+                    @Html.ActionLink("Eliminar", "Delete", new { id = item.IdSeguimiento }, new { @class = "btn btn-danger btn-sm", @style = "color:fff;  border-color:transparent " })
+                </div>
+            </td>
+        </tr>
+    }
+
+</table>

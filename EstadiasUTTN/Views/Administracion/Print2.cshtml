@@ -1,0 +1,143 @@
+﻿@model EstadiasUTTN.ViewModel.Administracion
+
+
+@{ Layout = null; }
+<html>
+<head>
+
+</head>
+<body style="font-size: large; background: url('../../EstadiasUTTN/images/formato_carta.jpg'); background-repeat: no-repeat; background-size: cover; margin: 2.5cm;">
+    <div style="text-align:right; font-family:Arial, Helvetica, sans-serif; font-size:11pt; padding-top: 6cm;">
+        <p>
+            <h font-family:Arial; font-size:12pt; id="date"></h>
+            <script>
+                const monthNames = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+                n = new Date();
+                y = n.getFullYear();
+                m = monthNames[n.getMonth()];
+                d = n.getDate();
+                document.getElementById("date").innerHTML = "Ciudad Reynosa, Tamaulipas a " + d + " de " + m + " de " + y;
+
+            </script>
+        </p>
+    </div>
+    <div style="text-align:right">
+        <p>
+            <b class="font-weight-bold" style="font-family:Arial, Helvetica, sans-serif; font-size:11pt;">Asunto:</b><a style="font-family:Arial, Helvetica, sans-serif; font-size:11pt; color: black;"> CARTA DE PRESENTACIÓN DE ESTADÍAS.</a>
+        </p>
+    </div>
+    <br />
+    <div style="font-family:Arial, Helvetica, sans-serif; font-size:11pt; text-align:justify;">
+        <b class="font-weight-bold">
+            @Html.DisplayFor(model => model.NombreEmpresario)
+        </b>
+    </div>
+    <div style="font-family:Arial, Helvetica, sans-serif; font-size:11pt; text-align:justify;">
+        <b class="font-weight-bold">
+            @Html.DisplayFor(model => model.PuestoEmpresario)
+        </b>
+    </div>
+    <div style="font-family:Arial, Helvetica, sans-serif; font-size:11pt; text-align:justify;">
+        <b class="font-weight-bold;">
+            @Html.DisplayFor(model => model.NombreEmpresa)
+        </b>
+    </div>
+    <div style="font-family:Arial, Helvetica, sans-serif; font-size:11pt; text-align:justify;">
+        <p style="font-family: Arial, Helvetica, sans-serif; font-size: 11pt; letter-spacing: 3pt; color: #505A55;">
+            Presente.
+        </p>
+    </div>
+    <div id="cuerpo" style="text-align:justify;font-family:Arial, Helvetica, sans-serif; font-size:11pt;">
+        <p>
+            De acuerdo con el programa de @Html.DisplayFor(model => model.descripcion) área @Html.DisplayFor(model => model.descripcion2) que realizan los alumnos de la Universidad Tecnológica de Tamaulipas Norte en su empresa, nos permitimos presentarle al alumno:
+        </p>
+    </div>
+    <div style="text-align:left; font-family:Arial, Helvetica, sans-serif; font-size:11pt;">
+
+        <b>
+            Nombre:
+        </b>
+        <h>
+            @Html.DisplayFor(model => model.Nombre)
+        </h>
+    </div>
+    <div style="text-align:left; font-family:Arial, Helvetica, sans-serif; font-size:11pt;">
+        <b>
+            Carrera:
+        </b>
+        <h>
+            @Html.DisplayFor(model => model.descripcion)
+        </h>
+    </div>
+    <div style="text-align:left; font-family:Arial, Helvetica, sans-serif; font-size:11pt;">
+        <b>
+            Número de Seguro social:
+        </b>
+        <h>
+            @Html.DisplayFor(model => model.NSS)
+        </h>
+    </div>
+    <div style="text-align:left; font-family:Arial, Helvetica, sans-serif; font-size:11pt;">
+        <b class="font-weight-bold">
+            Fecha de terminacion:
+        </b>
+        <h>
+            525 HORAS
+        </h>
+    </div>
+    <div style="text-align:justify; font-family:Arial, Helvetica, sans-serif; font-size:11pt;">
+        <p>
+            Le solicitamos hacernos saber, a través de la carta de aceptación del alumno, el nombre de la persona que será el jefe directo por parte de la empresa, cuya responsabilidad consiste en apoyar, orientar y guiar al alumno, durante el periodo correspondiente.
+        </p>
+    </div>
+    <br />
+    <div style="text-align:left;">
+        <p style="text-align: center; letter-spacing: 3pt; font-size: 10pt; color: #1bae92; font-family: Arial, Helvetica, sans-serif">
+            FLEXIBILIDAD • POLIVALENCIA • PERTINENCIA
+        </p>
+        <p style="text-align: center; font-family: Arial, Helvetica, sans-serif; letter-spacing: 4pt; font-size: 11pt; color: #505A55">
+            <b>ATENTAMENTE</b>
+        </p>
+        <br />
+
+        <div class="text-center">
+            <img style="width:auto; height:104px;" src="../../EstadiasUTTN/images/white-firmar.png">
+            <img style="width:auto; height:120px;" src="../../EstadiasUTTN/images/white-firmar.png">
+            <img style="width:auto; height:130px;" src="../../EstadiasUTTN/images/firma_admin.png">
+            <img style="width:auto; height:130px;" src="../../EstadiasUTTN/images/sello_admin.png">
+        </div>
+
+        <div style="text-align:center;">
+            _______________________________________________
+        </div>
+        <div style="text-align: center; font-family: Arial, Helvetica, sans-serif; font-size: 12pt; color: #505A55;">
+            <span>@Html.DisplayFor(model => model.DirectorNombre)</span>
+        </div>
+        <div style="text-align: center; font-family: Arial, Helvetica, sans-serif; font-size: 10pt; color: #505A55;">
+            <span>
+                @Html.DisplayFor(model => model.DirectorCarrera)
+            </span>
+        </div>
+        <div style="text-align: center; font-family: Arial, Helvetica, sans-serif; font-size: 10pt;">
+            <span>
+                UNIVERSIDAD TECNOLOGICA DE TAMAULIPAS NORTE
+            </span>
+        </div>
+
+    </div>
+
+    <div style="position:absolute; top:1250px; left: 50px; font-family:Arial, Helvetica, sans-serif; font-size:11pt; color:white;">
+        <div style="font-family: Arial, Helvetica, sans-serif; font-size: 11pt;">
+            <b>
+                Página 1 de 1
+            </b>
+        </div>
+        <div style="font-family: Arial, Helvetica, sans-serif; font-size: 11pt;">
+            <b>
+                F-GR-REC-01/R15
+            </b>
+        </div>
+
+    </div>
+</body>
+</html>

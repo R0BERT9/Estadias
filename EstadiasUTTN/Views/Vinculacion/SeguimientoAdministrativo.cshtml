@@ -1,0 +1,330 @@
+﻿@model IEnumerable<EstadiasUTTN.Models.VincSegAdmin>
+
+@{
+    ViewBag.Title = "SeguimientoAdministrativo";
+}
+
+<h2>Seguimiento Administrativo</h2>
+
+<table class="table" id="tblVincSegAdmin">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Grado)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Grupo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Turno)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Area)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Username)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Paterno)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Materno)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Nombre)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Id_SegimientoAdmin)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Matricula)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.cv)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.cv_fecha)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.sf)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.sf_fecha)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.cpa)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.cpa_fecha)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.caa)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.caa_fecha)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.re)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.re_fecha)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.dic)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.dic_fecha)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.prot)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.prot_fecha)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.rp)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.rp_fecha)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.cta)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.cta_fecha)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Año)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Periodo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdCarrera)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Carrera)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdArea)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdTurno)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdGrado)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdGrupo)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Grado)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Grupo)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Turno)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Area)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Username)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Paterno)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Materno)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Nombre)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Id_SegimientoAdmin)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Matricula)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.cv)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.cv_fecha)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.sf)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.sf_fecha)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.cpa)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.cpa_fecha)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.caa)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.caa_fecha)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.re)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.re_fecha)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.dic)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.dic_fecha)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.prot)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.prot_fecha)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.rp)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.rp_fecha)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.cta)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.cta_fecha)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Año)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Periodo)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.IdCarrera)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Carrera)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.IdArea)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.IdTurno)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.IdGrado)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.IdGrupo)
+                </td>
+                <td>
+                    @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) 
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+@*<script>
+    $(document).ready(function () {
+        $('#tblVinc').dataTable({
+            dom: 'Bfrtip',
+            "order": [ [19, "asc"], [20, "asc"], [21, "asc"], [22, "asc"], [23, "asc"], [3, "asc"], [4, "asc"], [2, "asc"] ],
+            "columns": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                { orderable: false, searchable: false },
+                { orderable: false, searchable: false },
+                { orderable: false, searchable: false },
+                { orderable: false, searchable: false },
+                { orderable: false, searchable: false },
+                { orderable: false, searchable: false },
+                { orderable: false, searchable: false },
+                { orderable: false, searchable: false },
+                { orderable: false, searchable: false }
+            ],
+            "columnDefs": [
+                {
+                    "render": function (data, type, row) {
+                        return row[2] + " " + row[3] + " " + row[4];
+                    },
+                    "targets": 1
+                },
+                {
+                    "visible": false, "targets": [2, 3, 4, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]
+                }
+            ],
+            "language": {
+                "url": "//cdn.datatables.net/plug-ins/1.10.16/i18n/Spanish.json"
+            },
+            "buttons": {
+                dom: {
+                    container: {
+                        tag: 'div',
+                        className: 'flexcontent'
+                    },
+                    buttonLiner: {
+                        tag: null
+                    }
+                },
+                "buttons": [
+                    {
+                        extend: 'excelHtml5',
+                        text: '<i class="fa fa-file-excel-o"></i> Excel',
+                        title: 'Reporte de Cartas de Presentación',
+                        titleAttr: 'Exportar a Excel',
+                        className: 'btn btn-success',
+                        exportOptions: {
+                            columns: [0,1,5,6,7,8,9,10,11,12,13,14,15,16,17,18]
+                        },
+                    },
+                    {
+                        extend: 'print',
+                        text: '<i class="fa fa-print"></i> Imprimir',
+                        title: 'Reporte de Cartas de Presentación',
+                        titleAttr: 'Imprimir',
+                        className: 'btn btn-primary',
+                        exportOptions: {
+                            columns: [0, 1, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+                        }
+                    },
+                ]
+            }
+
+        });
+    })
+</script>*@

@@ -1,0 +1,44 @@
+﻿@model EstadiasUTTNCore.ViewModel.IndexVM
+
+@{
+    ViewBag.Title = "Delete";
+}
+
+<h2>Eliminar</h2>
+
+<h3>¿Desea eliminar esta solicitud de carta de presentación?</h3>
+<div>
+    <hr />
+    <dl class="dl-horizontal">
+        <hr />
+        <dt>
+            @Html.DisplayNameFor(model => model.Nombre)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Nombre)
+        </dd>
+
+        <hr />
+        <dt>
+            @Html.DisplayNameFor(model => model.Matricula)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Matricula)
+        </dd>
+        <hr />
+
+    </dl>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.IdCPA)
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Eliminar" class="btn btn-danger" /> |
+            <a href="@Url.Action("Index")" class="btn btn-default">Regresar</a>
+        </div>
+    }
+</div>

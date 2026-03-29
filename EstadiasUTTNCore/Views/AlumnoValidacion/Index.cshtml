@@ -1,0 +1,76 @@
+﻿@model IEnumerable<EstadiasUTTNCore.ViewModel.IndexValidacion>
+
+
+<link href="~/DataTables/" rel="stylesheet" />
+    <script src="~/DataTables/datatables.js"></script>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('#TablaCPAS').DataTables({
+            dom: 'Bfrtip',
+            buttons: [
+            'copy',
+            'excel',
+            'csv',
+            'pdf'
+            ]
+        });
+    });
+</script>
+
+
+<hr />
+<h1>Alumnos Validados</h1>
+<hr />
+
+<table class="table table-striped table-bordered" id="TablaCPAS">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Matricula)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Nombre)
+            </th>
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Grupo)
+            </th>
+            <th>
+                @*@Html.DisplayNameFor(model => model.Area)*@ Carrera
+            </th>
+            @*<th>
+                    @Html.DisplayNameFor(model => model.Grupo)
+                </th>*@
+            <th>
+                @Html.DisplayNameFor(model => model.Proyecto)
+            </th>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Nombre)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Matricula)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Grupo)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Area)
+                </td>
+                @*<td>
+                        @Html.DisplayFor(modelItem => item.Turno)
+                    </td>*@
+                <td>
+                    @Html.DisplayFor(modelItem => item.Proyecto)
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+

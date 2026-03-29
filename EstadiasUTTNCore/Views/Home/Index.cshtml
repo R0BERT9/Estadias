@@ -1,0 +1,25 @@
+﻿@{
+    ViewBag.Title = "Inicio";
+}
+<style>
+    @@media (max-width: 500px) {
+        .container.text-center {
+            margin-top: 0 !important;
+        }
+    }
+</style>
+
+@if (TempData["EditSuccess"] != null)
+{
+    <p class="alert alert-success alert-dismissible fade show" id="successMessage" role="alert">
+        @TempData["EditSuccess"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </p>
+}
+
+<div class="container text-center" style="min-height: 50vh; margin-top: 28px; display:flex; flex-direction: column; justify-content: center; align-items: center;">
+    <img src="~/images/UT-Bis.png" class="img-responsive img-fluid" alt="Logo UTTN" style="max-width:750px; width:100%; height:auto; margin-bottom:32px;">
+    <p class="lead" style="max-width:900px; margin:0 auto; text-align:center;">
+        El presente desarrollo tiene la finalidad de simplificar el seguimiento y entrega del procedimiento de Estancias y Estadías.
+    </p>
+</div>

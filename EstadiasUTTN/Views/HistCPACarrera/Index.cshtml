@@ -1,0 +1,371 @@
+﻿@model IEnumerable<EstadiasUTTN.ViewModel.CPACarrera>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<link href="~/Content/seg_avance.css" rel="stylesheet" />
+<link href="~/Content/seg_coord_registro.css" rel=" stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- Estilos personalizados para los botones -->
+<style>
+    /* Estilos para los botones de acción con color #1ab192 */
+    .action-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        justify-content: flex-start;
+        width: 100%;
+    }
+
+        .action-buttons .btn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 6px;
+            transition: all 0.2s ease-in-out;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+            padding: 0.5rem 0.75rem;
+            margin-bottom: 0.35rem;
+            font-size: 0.9rem;
+            min-height: 38px;
+            flex: 1;
+            max-width: 140px;
+            white-space: nowrap;
+            font-weight: 500;
+            color: white;
+            border: none;
+        }
+
+            .action-buttons .btn i {
+                font-size: 1rem;
+                margin-right: 0.4rem;
+            }
+
+        /* Botón Detalles - Verde basado en #1ab192 */
+        .action-buttons .btn-default {
+            background-color: #1ab192;
+            color: white;
+            border-color: transparent;
+        }
+
+            .action-buttons .btn-default:hover {
+                background-color: #17a085;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 8px rgba(26,177,146,0.4);
+            }
+
+        /* Botones Teal (Imprimir) - Color principal #1ab192 */
+        .action-buttons .btn-teal {
+            background-color: #1ab192;
+            color: white;
+            border-color: transparent;
+        }
+
+            .action-buttons .btn-teal:hover {
+                background-color: #17a085;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 8px rgba(26,177,146,0.4);
+            }
+
+        /* Estilos específicos para dropdowns */
+        .action-buttons .btn-group {
+            flex: 1;
+            max-width: 140px;
+        }
+
+            .action-buttons .btn-group .btn {
+                width: 100%;
+                max-width: none;
+            }
+
+        /* Estilos para dropdown mejorados */
+        .action-buttons .dropdown-toggle::after {
+            margin-left: 0.5rem;
+        }
+
+        .action-buttons .dropdown-menu {
+            padding: 0.5rem 0;
+            min-width: 12rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            border: none;
+            border-radius: 6px;
+            background-color: #17a085;
+        }
+
+            .action-buttons .dropdown-menu a {
+                padding: 0.6rem 1rem;
+                color: white;
+                display: flex;
+                align-items: center;
+                text-decoration: none;
+                transition: background-color 0.2s ease;
+                font-size: 0.9rem;
+            }
+
+                .action-buttons .dropdown-menu a i {
+                    margin-right: 0.5rem;
+                    width: 16px;
+                }
+
+                .action-buttons .dropdown-menu a:hover {
+                    background-color: rgba(255,255,255,0.15);
+                }
+
+    /* Ajuste para la columna de acciones */
+    .action-column {
+        min-width: 280px;
+        max-width: 350px;
+    }
+
+    /* Estilos para el formulario de filtros */
+    .filter-section {
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+
+        .filter-section h4 {
+            color: #495057;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+    .form-inline .form-control {
+        border-radius: 4px;
+        border: 1px solid #ced4da;
+        transition: border-color 0.2s ease;
+    }
+
+        .form-inline .form-control:focus {
+            border-color: #1ab192;
+            box-shadow: 0 0 0 0.2rem rgba(26,177,146,0.25);
+        }
+
+    /* Botón de búsqueda personalizado */
+    .custom-icon-button {
+        background-color: #1ab192;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 38px;
+        height: 38px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: all 0.2s ease-in-out;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    }
+
+        .custom-icon-button:hover {
+            background-color: #17a085;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(26,177,146,0.4);
+        }
+
+        .custom-icon-button i {
+            font-size: 16px;
+        }
+
+    /* Mejoras para la tabla */
+    #tblCPAs {
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+        #tblCPAs thead th {
+            background-color: #f8f9fa;
+            border-bottom: 2px solid #dee2e6;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        #tblCPAs tbody tr:hover {
+            background-color: rgba(26,177,146,0.05);
+        }
+
+    /* Título principal */
+    h2 {
+        color: #495057;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    /* Efecto de focus para accesibilidad */
+    .action-buttons .btn:focus,
+    .custom-icon-button:focus {
+        box-shadow: 0 0 0 3px rgba(26,177,146,0.3);
+        outline: none;
+    }
+
+    .filter-section {
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 25px;
+    }
+
+        .filter-section h4 {
+            color: #495057;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+    /* Contenedor de filtros mejorado */
+    .form-inline {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+</style>
+
+<div class="container-fluid">
+    <h2>Historial Cartas de Presentación</h2>
+
+    <div class="">
+        <h4>Filtrar por:</h4>
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-inline d-flex align-items-center">
+                @Html.DropDownList("ida", new SelectList(ViewBag.lAño, "IdAño", "Año", ViewBag.selIda), "Seleccionar Año", htmlAttributes: new { @class = "form-control filter-dropdown" })
+
+                @Html.DropDownList("idp", new SelectList(ViewBag.lPeriodo, "IdPeriodo", "Periodo", ViewBag.selIdp), "Seleccionar Periodo", htmlAttributes: new { @class = "form-control filter-dropdown" })
+
+                @if (Session["IdPerfil"] != null && (Convert.ToInt32(Session["IdPerfil"]) == 1 || Convert.ToInt32(Session["IdPerfil"]) == 1014))
+                {
+                    @Html.DropDownList(
+                        "idareaFiltro",
+                        new SelectList(ViewBag.lCarreras, "IdArea", "Area", ViewBag.selCarrera),
+                        "Seleccionar Carrera",
+                        htmlAttributes: new { @class = "form-control filter-dropdown" }
+                    )
+
+                }
+
+                <button type="submit" class="custom-icon-button" title="Buscar" style="margin-left: 20px;">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        }
+    </div>
+    <br />
+
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover" id="tblCPAs">
+            <thead>
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.IdCPA)</th>
+                    <th>@Html.DisplayNameFor(model => model.Nombre)</th>
+                    <th>@Html.DisplayNameFor(model => model.area)</th>
+                    <th>@Html.DisplayNameFor(model => model.grado)</th>
+                    <th>@Html.DisplayNameFor(model => model.grupo)</th>
+                    <th>@Html.DisplayNameFor(model => model.turno)</th>
+                    <th>@Html.DisplayNameFor(model => model.periodo)</th>
+                    <th>@Html.DisplayNameFor(model => model.año)</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null)
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@Html.DisplayFor(modelItem => item.IdCPA)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Nombre)</td>
+                            <td>@Html.DisplayFor(modelItem => item.area)</td>
+                            <td>@Html.DisplayFor(modelItem => item.grado)</td>
+                            <td>@Html.DisplayFor(modelItem => item.grupo)</td>
+                            <td>@Html.DisplayFor(modelItem => item.turno)</td>
+                            <td>@Html.DisplayFor(modelItem => item.periodo)</td>
+                            <td>@Html.DisplayFor(modelItem => item.año)</td>
+                            <td class="action-column">
+                                <div class="action-buttons" role="group">
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-teal dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                            <i class="fas fa-print"></i> Imprimir TSU
+                                        </button>
+                                        <div class="dropdown-menu">
+                                            <a href="@Url.Action("PrintPartialViewToPdf2", new { id = item.IdCPA })" class="dropdown-item">
+                                                <i class="fas fa-signature"></i> Con firma
+                                            </a>
+                                            <a href="@Url.Action("PrintPartialViewToPdf", new { id = item.IdCPA })" class="dropdown-item">
+                                                <i class="fas fa-file-alt"></i> Sin firma
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-teal dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                            <i class="fas fa-print"></i> Imprimir ING
+                                        </button>
+                                        <div class="dropdown-menu">
+                                            <a href="@Url.Action("PrintPartialViewToPdf4", new { id = item.IdCPA })" class="dropdown-item">
+                                                <i class="fas fa-signature"></i> Con firma
+                                            </a>
+                                            <a href="@Url.Action("PrintPartialViewToPdf3", new { id = item.IdCPA })" class="dropdown-item">
+                                                <i class="fas fa-file-alt"></i> Sin firma
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                    <a href="@Url.Action("Details", new { id = item.IdCPA })" class="btn btn-default" title="Ver detalles">
+                                        <i class="fas fa-eye"></i> Detalles
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('#tblCPAs').DataTable({
+            "order": [[1, "asc"]],
+            "columns": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                { orderable: false, searchable: false }
+            ],
+            "language": {
+                "decimal": "",
+                "emptyTable": "No hay información disponible.",
+                "info": "Mostrando _START_ a _END_ de _TOTAL_ registros",
+                "infoEmpty": "Mostrando 0 a 0 de 0 registros",
+                "infoFiltered": "(filtrado de _MAX_ total de registros)",
+                "infoPostFix": "",
+                "thousands": ",",
+                "lengthMenu": "Mostrar _MENU_ registros",
+                "loadingRecords": "Cargando...",
+                "processing": "Procesando...",
+                "search": "Buscar:",
+                "zeroRecords": "Sin registros correspondientes",
+                "paginate": {
+                    "first": "Primero",
+                    "last": "Ultimo",
+                    "next": "Siguiente",
+                    "previous": "Previo"
+                },
+                "aria": {
+                    "sortAscending": ": activar para ordenar la columna de manera ascendiente",
+                    "sortDescending": ": activar para ordenar la columna de manera descendiente"
+                }
+            }
+        });
+    })
+</script>

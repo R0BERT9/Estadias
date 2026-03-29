@@ -1,0 +1,445 @@
+﻿@model IEnumerable<EstadiasUTTNCore.ViewModel.IndexAsesorAlumno>
+@{
+    ViewBag.Title = "Index - UTTN";
+}
+
+@functions{
+    public long BuildOrderKey(EstadiasUTTNCore.ViewModel.IndexAsesorAlumno item)
+    {
+        // Etapa más alta (0..5). Cambia a 6 si quieres incluir Ortográfica.
+        int stage = item?.Etapa?.Progreso ?? 0;
+        if (stage < 0) stage = 0;
+        if (stage > 5) stage = 5;
+
+        DateTime? last = null;
+        if (stage >= 5 && item?.Etapa?.Etapa5Fecha != null) last = item.Etapa.Etapa5Fecha;
+        else if (stage >= 4 && item?.Etapa?.Etapa4Fecha != null) last = item.Etapa.Etapa4Fecha;
+        else if (stage >= 3 && item?.Etapa?.Etapa3Fecha != null) last = item.Etapa.Etapa3Fecha;
+        else if (stage >= 2 && item?.Etapa?.Etapa2Fecha != null) last = item.Etapa.Etapa2Fecha;
+        else if (stage >= 1 && item?.Etapa?.Etapa1Fecha != null) last = item.Etapa.Etapa1Fecha;
+
+        long ticks = last.HasValue ? last.Value.Ticks : 0L;
+
+        // Clave: primero etapa (pesa más), después fecha
+        return ((long)stage * 100000000000000L) + ticks;
+    }
+}
+
+<link href="~/Content/alumnos_asesor.css" rel="stylesheet" />
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+
+<div class="container body-content">
+    <h2>Seguimiento Académico</h2>
+
+    <div class="iaa-wrap">
+        <div class="table-container">
+            <table class="table" id="tabla">
+                <thead>
+                    <tr>
+                        <th>Matrícula</th>
+                        <th>Nombre del alumno</th>
+                        <th>Grado</th>
+                        <th>Grupo</th>
+                        <th>Turno</th>
+                        <th>Validación</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr data-alumno="@item.Nombre">
+                            <td data-label="Matrícula">@item.IdUsuario</td>
+                            <td data-label="Nombre del alumno">@item.Nombre</td>
+                            <td data-label="Grado">@item.Grado</td>
+                            <td data-label="Grupo">@item.Grupo</td>
+                            <td data-label="Turno">@item.Turno</td>
+                            <td data-label="Validación" data-order="@(
+                                item.Etapa == null ? 0 :
+                                (item.Etapa.Progreso >= 5 ? 100 :
+                                (item.Etapa.Progreso >= 4 ? 75 :
+                                (item.Etapa.Progreso >= 3 ? 50 :
+                                (item.Etapa.Progreso >= 2 ? 25 :
+                                (item.Etapa.Progreso >= 1 ? 10 : 0)))))
+                            )">
+
+                                <div style="display:flex; align-items:flex-start; justify-content:flex-start; gap:10px; width:100%;">
+                                    <div style="display: flex; align-items: flex-start; justify-content: flex-start; gap: 10px; width: 100%;">
+                                        <a href="@Url.Action("Details", new { id = item.IdIndex })" class="btn btn-default btn-sm" title="Ver Anteproyecto">
+                                            <span class="glyphicon glyphicon-eye-open"></span>
+                                        </a>
+                                        <div class="etapas">
+                                            @{
+                                                var etapas = new[]
+                                                {
+                                                    new { Stage = "Anteproyecto", Value = 1, Fecha = item.Etapa?.Etapa1Fecha },
+                                                    new { Stage = "25", Value = 2, Fecha = item.Etapa?.Etapa2Fecha },
+                                                    new { Stage = "50", Value = 3, Fecha = item.Etapa?.Etapa3Fecha },
+                                                    new { Stage = "75", Value = 4, Fecha = item.Etapa?.Etapa4Fecha },
+                                                    new { Stage = "100", Value = 5, Fecha = item.Etapa?.Etapa5Fecha }
+                                                };
+
+                                                foreach (var etapa in etapas)
+                                                {
+                                                    var isActive = item.Etapa?.Progreso >= etapa.Value;
+                                                    <div class="etapa-container">
+                                                        <span class="etapa @(isActive ? "active" : "")"
+                                                              data-stage="@etapa.Stage"
+                                                              data-value="@etapa.Value"
+                                                              data-id="@item.IdIndex">
+                                                            @(etapa.Stage == "Anteproyecto" ? "Anteproyecto" : etapa.Stage + "%")
+                                                            @if (isActive && etapa.Fecha != null)
+                                                            {
+                                                                <br /><small>@etapa.Fecha.Value.ToString("dd/MM/yyyy")</small>
+                                                            }
+                                                        </span>
+                                                        @if (isActive)
+                                                        {
+                                                            <span class="eliminar-etapa" title="Eliminar validación"
+                                                                  data-etapa="@etapa.Value"
+                                                                  data-id="@item.IdIndex">
+                                                                <i class="glyphicon glyphicon-remove"></i>
+                                                            </span>
+                                                        }
+                                                    </div>
+                                                }
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .etapa-container {
+        position: relative;
+        display: inline-block;
+        margin-right: 8px;
+    }
+
+    .eliminar-etapa {
+        position: absolute;
+        top: -8px;
+        right: 8px;
+        background-color: #ff5252;
+        color: white;
+        border-radius: 50%;
+        width: 18px;
+        height: 18px;
+        font-size: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+        .eliminar-etapa:hover {
+            background-color: #ff1744;
+        }
+    /* Evitar barra lateral del contenedor en móvil */
+    .iaa-wrap .table-container {
+        overflow-x: hidden;
+    }
+
+    @@media (min-width: 768px) {
+        .iaa-wrap #tabla {
+            display: table !important;
+            width: 100%;
+        }
+
+            .iaa-wrap #tabla thead {
+                display: table-header-group !important;
+            }
+
+            .iaa-wrap #tabla tbody {
+                display: table-row-group !important;
+            }
+
+            .iaa-wrap #tabla tr {
+                display: table-row !important;
+            }
+
+            .iaa-wrap #tabla th,
+            .iaa-wrap #tabla td {
+                display: table-cell !important;
+            }
+    }
+
+    /* En esta vista no necesitamos scroll horizontal del contenedor */
+    .iaa-wrap .table-container {
+        overflow-x: hidden;
+    }
+
+    /* --------- MODO TARJETA (<=767px) --------- */
+    @@media (max-width: 767px) {
+        /* Asegúrate de que el modo tarjeta se aplique solo en móvil */
+        .iaa-wrap #tabla {
+            display: block !important;
+            width: 100% !important;
+            min-width: 0 !important;
+            z-index: 1;
+        }
+
+            .iaa-wrap #tabla thead {
+                display: none !important;
+            }
+
+            .iaa-wrap #tabla tbody {
+                display: block;
+                width: 100%;
+            }
+
+            .iaa-wrap #tabla tr {
+                display: flex;
+                flex-direction: column;
+                margin-bottom: 20px;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                padding: 10px;
+                background: #fff;
+                box-shadow: 0 2px 4px rgba(0,0,0,.1);
+            }
+
+            .iaa-wrap #tabla td {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 10px;
+                border: none;
+                border-bottom: 1px solid #eee;
+                text-align: left !important;
+                white-space: normal;
+                word-break: break-word;
+                max-width: 100%;
+            }
+
+                .iaa-wrap #tabla td:last-child {
+                    border-bottom: none;
+                }
+
+                .iaa-wrap #tabla td::before {
+                    content: attr(data-label);
+                    font-weight: 700;
+                    color: #1ab192;
+                    width: 45%;
+                    flex-shrink: 0;
+                    padding-right: 10px;
+                }
+                /* Mostrar también Grado / Grupo / Turno en móvil */
+                .iaa-wrap #tabla td[data-label="Grado"],
+                .iaa-wrap #tabla td[data-label="Grupo"],
+                .iaa-wrap #tabla td[data-label="Turno"] {
+                    display: flex !important;
+                }
+            /* Título del card con el nombre del alumno (ya lo tenías) */
+            .iaa-wrap #tabla tr::before {
+                content: attr(data-alumno);
+                display: block;
+                font-weight: 700;
+                font-size: 16px;
+                margin-bottom: 10px;
+                color: #1ab192;
+                border-bottom: 1px solid #eee;
+                padding-bottom: 5px;
+            }
+            /* -------- Validación como “chips” en GRID -------- */
+            .iaa-wrap #tabla td[data-label="Validación"] {
+                flex-direction: column;
+                align-items: stretch;
+                justify-content: flex-start;
+            }
+
+                .iaa-wrap #tabla td[data-label="Validación"]::before {
+                    width: 100%;
+                    margin-bottom: 6px;
+                }
+                /* Rompe la barra en filas; ocupa 100% del ancho de la tarjeta */
+                .iaa-wrap #tabla td[data-label="Validación"] .etapas {
+                    display: grid !important;
+                    grid-template-columns: repeat(2, minmax(0,1fr)); /* 2 por fila */
+                    gap: 8px;
+                    width: 100%;
+                    overflow: visible !important;
+                    white-space: normal !important;
+                }
+                /* Los contenedores dejan de tener margen lateral */
+                .iaa-wrap #tabla td[data-label="Validación"] .etapa-container {
+                    margin: 0 !important;
+                }
+                /* Etapa ocupa toda su celda del grid; más compacta en alto */
+                .iaa-wrap #tabla td[data-label="Validación"] .etapa {
+                    width: 100%;
+                    height: auto;
+                    border-radius: 8px;
+                    padding: 6px 8px;
+                    line-height: 1.2;
+                    text-align: center;
+                }
+        /* XS muy estrecho → 1 por fila */
+        @@media (max-width:430px) {
+            .iaa-wrap #tabla td[data-label="Validación"] .etapas {
+                grid-template-columns: 1fr;
+            }
+        }
+    }
+
+    .iaa-wrap .table-container,
+    .iaa-wrap #tabla tr {
+        position: relative;
+        z-index: 1; /* Cards por debajo del FAB */
+    }
+
+    /* Si en móvil usas box-shadow/transform, evita stacking contexts altos */
+    @@media (max-width: 767px) {
+        .iaa-wrap #tabla tr {
+            will-change: auto; /* seguro */
+            transform: none !important; /* por si algún CSS externo aplica transform */
+        }
+    }
+</style>
+
+<script>
+    $(document).ready(function () {
+        // Función para validar etapas al hacer clic
+        $('.etapa').click(function (e) {
+            if ($(e.target).hasClass('eliminar-etapa') || $(e.target).parent().hasClass('eliminar-etapa')) {
+                return; // No procesar si se hizo clic en el botón de eliminar
+            }
+
+            var etapa = $(this);
+            var etapaValue = etapa.data('value');
+            var idAlumno = etapa.data('id');
+            var nombreEtapa = etapa.data('stage') == "Anteproyecto"
+                ? "Anteproyecto"
+                : etapa.data('stage') + "%";
+
+            // Si ya está activa, no hacemos nada
+            if (etapa.hasClass('active')) {
+                return;
+            }
+
+            // Verificar si las etapas anteriores están validadas
+            if (etapaValue > 1) {
+                var etapaAnterior = etapaValue - 1;
+                var isAnteriorValidated = false;
+
+                $('.etapa').each(function () {
+                    if ($(this).data('id') === idAlumno && $(this).data('value') === etapaAnterior && $(this).hasClass('active')) {
+                        isAnteriorValidated = true;
+                        return false;
+                    }
+                });
+
+                if (!isAnteriorValidated) {
+                    alert('¡NECESITAS VALIDAR LA ETAPA ANTERIOR!');
+                    return;
+                }
+            }
+
+            // Mostrar confirmación antes de validar
+            if (confirm('¿Estás seguro que deseas validar la etapa ' + nombreEtapa + ' para este alumno?')) {
+                // Crear un formulario dinámico y enviarlo
+                var form = $('<form></form>');
+                form.attr('method', 'post');
+                form.attr('action', window.location.href);
+
+                var idIndexField = $('<input>').attr({
+                    type: 'hidden',
+                    name: 'IdIndex',
+                    value: idAlumno
+                });
+
+                var etapaField = $('<input>').attr({
+                    type: 'hidden',
+                    name: 'Etapa',
+                    value: etapaValue
+                });
+
+                form.append(idIndexField, etapaField);
+                $(document.body).append(form);
+                form.submit();
+            }
+        });
+
+        // Función para eliminar validación de etapa
+        $('.eliminar-etapa').click(function(e) {
+            e.stopPropagation(); // Evitar que se propague el clic
+
+            var boton = $(this);
+            var etapaValue = boton.data('etapa');
+            var idAlumno = boton.data('id');
+            var nombreEtapa = etapaValue == 1
+                ? "Anteproyecto"
+                : etapaValue + "%";
+
+            // Mostrar confirmación antes de eliminar
+            if (confirm('¿Estás seguro que deseas eliminar la validación de la etapa ' + nombreEtapa + '?\n\nATENCIÓN: También se eliminarán las validaciones de etapas posteriores.')) {
+                // Crear un formulario dinámico y enviarlo
+                var form = $('<form></form>');
+                form.attr('method', 'post');
+                form.attr('action', '@Url.Action("EliminarEtapa")');
+
+                var idIndexField = $('<input>').attr({
+                    type: 'hidden',
+                    name: 'IdIndex',
+                    value: idAlumno
+                });
+
+                var etapaField = $('<input>').attr({
+                    type: 'hidden',
+                    name: 'Etapa',
+                    value: etapaValue
+                });
+
+                form.append(idIndexField, etapaField);
+                $(document.body).append(form);
+                form.submit();
+            }
+        });
+    });
+    $(function () {
+        // Índices de columnas:
+        // 0 Matricula, 1 Nombre, 2 Grado, 3 Grupo, 4 Turno, 5 Validación
+        var table = $('#tabla').DataTable({
+            order: [[1, 'asc']],                 // por Nombre
+            pageLength: 10,
+            lengthMenu: [5, 10, 25, 50, 100],
+            columnDefs: [
+                { targets: [0, 1, 2, 3, 4], searchable: true, orderable: true },
+                { targets: 5, searchable: false, orderable: true, type: 'num' } // usa data-order
+            ],
+            language: {
+                decimal: "",
+                emptyTable: "No hay información disponible.",
+                info: "Mostrando _START_ a _END_ de _TOTAL_ registros",
+                infoEmpty: "Mostrando 0 a 0 de 0 registros",
+                infoFiltered: "(filtrado de _MAX_ registros totales)",
+                thousands: ",",
+                lengthMenu: "Mostrar _MENU_ registros",
+                loadingRecords: "Cargando...",
+                processing: "Procesando...",
+                search: "Buscar:",
+                zeroRecords: "Sin resultados",
+                paginate: {
+                    first: "Primero",
+                    last: "Último",
+                    next: "Siguiente",
+                    previous: "Anterior"
+                }
+            },
+            // Evita conflictos con el modo “tarjeta” en móvil
+            autoWidth: false,
+            responsive: false
+        });
+    });
+</script>

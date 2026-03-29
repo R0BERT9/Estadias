@@ -1,0 +1,575 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="@Url.Content("~/favicon.ico")" />
+    <link rel="shortcut icon" type="image/x-icon" href="@Url.Content("~/favicon.ico")" />
+    <title>
+        @ViewBag.Title - UTTN
+    </title>
+    @Styles.Render("~/Content/css")
+    @Styles.Render("~/bundles/datatablescss")
+    @Scripts.Render("~/bundles/modernizr")
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @Scripts.Render("~/bundles/datatablesjs")
+    @RenderSection("scripts", required: false)
+
+    <script src="https://kit.fontawesome.com/3f03b0875e.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="~/Content/prueba.css">
+    <link href="~/Content/Layout.css?v=4" rel="stylesheet" />
+
+    <script src="~/Scripts/contact.js"></script>
+</head>
+<body>
+    <div class="navbar navbar-inverse navbar-fixed-top" style="background-color:#1ab192;">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a href="@Url.Action("Index", "Home")" class="navbar-brand">
+                    <img src="~/Images/NewCanvas2.png" alt="Logo" class="navbar-logo">
+                </a>
+
+            </div>
+            <div class="navbar-collapse collapse">
+                <ul class="nav navbar-nav">
+                    @*<li>@Html.ActionLink("Inicio", "Index", "Home")</li>*@
+                    <li>
+                        <a href="@ProyectoIntegracion.Functionalities.LinkGenerator.Create("login", "Home/Index")">Inicio</a>
+                    </li>
+                    @*@if (Usuarios.Identity.IsAuthenticated)*@
+                    @*@if (Roles.IsUserInRole("Users", "1"))*@
+
+                    @if (Session["Usuario"] != null)
+                    {
+
+                        if (Convert.ToInt32(Session["IdPerfil"]) == 1)
+                        {
+                            <!-- Cartas de Presentación (mismo set que coordinador, sin filtro por área) -->
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Cartas de Presentación<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li>@Html.ActionLink("Cartas de Presentación", "Index", "CPACarrera")</li>
+                                    <li>@Html.ActionLink("Historial Cartas de Presentación", "Index", "HistCPACarrera")</li>
+                                    <li>@Html.ActionLink("Firmas y Sellos por Área", "Index", "FirmaSelloArea")</li>
+                                </ul>
+                            </li>
+
+                            <!-- Seg. Académico (todo lo que ve coordinador) -->
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Seg. Academico<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li>@Html.ActionLink("Alta de Asesores Académicos", "Index", "Asesores")</li>
+                                    <li>@Html.ActionLink("Seguimiento Anteproyecto", "Registro", "SeguimientoCoordinador")</li>
+                                    <li>@Html.ActionLink("Historial Seguimiento Anteproyecto", "Registro", "HistSegCoordinador")</li>
+                                    <li>@Html.ActionLink("Seguimiento Al Avance", "IndexCoordinador", "IndexCoordinadorAlumno")</li>
+                                    <li>@Html.ActionLink("Historial Seguimiento Al Avance", "IndexCoordinador", "HistIndexCoordAlum")</li>
+                                </ul>
+                            </li>
+
+                            <!-- Seg. Administrativo (la versión master para admin) -->
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Seg. Administrativo<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li>@Html.ActionLink("Seg. Administrativo", "Index", "SeguimientoAdministrativoMaster")</li>
+                                    <li>@Html.ActionLink("Historial Seg. Administrativo", "Index", "HistSegAdmin")</li>
+                                    <li>@Html.ActionLink("Pre-Estadias", "Index", "PreEstadias")</li>
+                                </ul>
+                            </li>
+
+                            <!-- Alumnos Liberados (después de Seg. Administrativo) -->
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Alumnos Liberados<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li>@Html.ActionLink("Alumnos Liberados", "Busqueda", "AlumnoValidacion")</li>
+                                    <li>@Html.ActionLink("Historial Alumnos Liberados", "Busqueda", "HistAlumVal")</li>
+                                </ul>
+                            </li>
+
+                            <!-- Utilerías / catálogos de Admin -->
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Otro<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li>@Html.ActionLink("Contraseñas alumnos", "Alumnos", "Usuario")</li>
+                                    <li>@Html.ActionLink("Carreras", "Index", "Area")</li>
+                                    <li>@Html.ActionLink("Grados", "Index", "Grado")</li>
+                                    <li>@Html.ActionLink("Grupos", "Index", "Grupo")</li>
+                                    <li>@Html.ActionLink("Turnos", "Index", "Turno")</li>
+                                    <li>@Html.ActionLink("Perfiles", "Index", "Perfil")</li>
+                                    <li>@Html.ActionLink("Usuarios", "Index", "Usuario")</li>
+                                    <li>@Html.ActionLink("Asesores Academicos", "Index", "Asesores")</li>
+                                    <li>@Html.ActionLink("Alumnos", "Alumnos", "Usuario")</li>
+                                    <li>@Html.ActionLink("Areas", "Index", "Area")</li>
+                                </ul>
+                            </li>
+                        }
+
+                        else if (Convert.ToInt32(Session["IdPerfil"]) == 1014)
+                        {
+                            <li>@Html.ActionLink("Carta de Presentación", "FiltroIndex", "Vinculacion")</li>
+                            <li>@Html.ActionLink("Seguimiento a colocación de estadías", "getAllSolicitudes", "Solicitud")</li>
+                        }
+                        else if (Convert.ToInt32(Session["IdPerfil"]) == 2)
+                        {
+                            @*if (Convert.ToInt32(Session["IdCPA"]) > 0)
+                                {
+                                    <li> @Html.ActionLink("Carta de Presentación", "Edit", "CPAAlumno", new { id = Convert.ToInt32(Session["IdCPA"]) }, null) </li>
+                                }
+                                else
+                                {*@
+                            @*<li> @Html.ActionLink("Información General", "CreateSinCPA", "CPAAlumno") </li>*@
+                            @*Accion para hacer nueva solicitud*@
+                            //}
+                            @*<li> @Html.ActionLink("Seg. Administrativo", "Index", "Home") </li>*@
+                            @*<li> @Html.ActionLink("Anteproyecto", "Index", "SeguimientoAlumno") </li>
+                                <li> @Html.ActionLink("Ver", "Registro", "SeguimientoAlumno") </li>
+                                <li> @Html.ActionLink("Avances", "Progreso", "SeguimientoAlumno") </li>*@
+                            <li> @Html.ActionLink("Apoyo a Colocación", "CrearSolicitud", "Solicitud") </li>
+                            <li> @Html.ActionLink("Carta de Presentación", "Create", "CPAAlumno") </li>
+                            if (Convert.ToInt32(Session["IdCPA"]) > 0)
+                            {
+                                <li class="dropdown">
+                                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">Seg. Academico<b class="caret"></b></a>
+                                    <ul class="dropdown-menu">
+                                        @if (Convert.ToInt32(Session["IdSeguimiento"]) > 0)
+                                        {
+                                            <li> @Html.ActionLink("Ver Anteproyecto", "Registro", "SeguimientoAlumno") </li>
+                                            <li> @Html.ActionLink("Ver Avance", "Progreso", "SeguimientoAlumno") </li>
+                                        }
+                                        else
+                                        {
+                                            <li> @Html.ActionLink("Crear Anteproyecto", "Index", "SeguimientoAlumno") </li>
+                                        }
+                                    </ul>
+                                </li>
+                            }
+                            <li>@Html.ActionLink("Seg. Administrativo", "Index", "SeguimientoAdministrativoAlumno")</li>
+                        }
+                        else if (Convert.ToInt32(Session["IdPerfil"]) == 3)
+                        {
+                            <li>@Html.ActionLink("Alumnos Asesorados", "Index", "IndexAsesorAlumno")</li>
+                            @*<li>@Html.ActionLink("Seguimiento Administrativo", "Index", "SeguimientoAdministrativoAsesor")</li>*@
+
+                        }
+                        else if (Convert.ToInt32(Session["IdPerfil"]) == 2014)
+                        {
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Cartas de Presentación<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li> @Html.ActionLink("Carta de Presentación", "Index", "CPACarrera") </li>
+                                    <li> @*@Html.ActionLink("Información General", "Index", "CPACarrera")*@ </li>
+                                    <li> @Html.ActionLink("Historial Cartas de Presentación", "Index", "HistTI") </li>
+                                </ul>
+                            </li>
+
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Seg. Academico<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li>@Html.ActionLink("Alta de Asesores Académicos", "Index", "Asesores")</li>
+                                    <li>@Html.ActionLink("Seguimiento Anteproyecto", "Registro", "SeguimientoCoordinador") </li>
+                                    <li>@Html.ActionLink("Historial Seguimiento Anteproyecto", "Registro", "HistSegCoordinador") </li>
+
+                                    <li>@Html.ActionLink("Seguimiento Al Avance", "IndexCoordinador", "IndexCoordinadorAlumno")</li>
+                                    <li>@Html.ActionLink("Historial Seguimiento Al Avance", "IndexCoordinador", "HistIndexCoordAlum")</li>
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Seg. Administrativo<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li>@Html.ActionLink("Seg. Administrativo", "Index", "SeguimientoAdministrativo")</li>
+                                    <li>@Html.ActionLink("Historial Seg. Administrativo", "Index", "HistSegAdmin")</li>
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Alumnos Liberados<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li>@Html.ActionLink("Alumnos Liberados", "Busqueda", "AlumnoValidacion")</li>
+                                    <li>@Html.ActionLink("Historial Alumnos Liberados", "Busqueda", "HistAlumVal")</li>
+                                </ul>
+                            </li>
+
+                        }
+                        else if (Convert.ToInt32(Session["IdPerfil"]) == 4 || Convert.ToInt32(Session["Area"]) == 1014)
+                        {
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Cartas de Presentación<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li> @Html.ActionLink("Cartas de Presentación", "Index", "CPACarrera") </li>
+                                    <li> @*@Html.ActionLink("Información General Alumnos", "Index", "TI")*@ </li>
+                                    <li> @Html.ActionLink("Historial Cartas de Presentación", "Index", "HistCPACarrera") </li>
+                                </ul>
+                            </li>
+
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Seg. Academico<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li>@Html.ActionLink("Alta de Asesores Académicos", "Index", "Asesores")</li>
+                                    <li>@Html.ActionLink("Seguimiento Anteproyecto", "Registro", "SeguimientoCoordinador") </li>
+                                    <li>@Html.ActionLink("Historial Seguimiento Anteproyecto", "Registro", "HistSegCoordinador") </li>
+
+                                    <li>@Html.ActionLink("Seguimiento Al Avance", "IndexCoordinador", "IndexCoordinadorAlumno")</li>
+                                    <li>@Html.ActionLink("Historial Seguimiento Al Avance", "IndexCoordinador", "HistIndexCoordAlum")</li>
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Seg. Administrativo<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li>@Html.ActionLink("Seg. Administrativo", "Index", "SeguimientoAdministrativo")</li>
+                                    <li>@Html.ActionLink("Historial Seg. Administrativo", "Index", "HistSegAdmin")</li>
+                                    <li>@Html.ActionLink("Pre-Estadias", "Index", "PreEstadias")</li>
+                                    <li>@Html.ActionLink("Solicitudes", "SolicitudesCoordinador", "Solicitud")</li>
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Alumnos Liberados<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li>@Html.ActionLink("Alumnos Liberados", "Busqueda", "AlumnoValidacion")</li>
+                                    <li>@Html.ActionLink("Historial Alumnos Liberados", "Busqueda", "HistAlumVal")</li>
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Otro<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+
+                                    <li>@Html.ActionLink("Contraseñas alumnos", "Alumnos", "Usuario")</li>
+
+                                </ul>
+                            </li>
+
+                        }
+                        else if (Convert.ToInt32(Session["IdPerfil"]) == 4 && Convert.ToInt32(Session["Area"]) == 2)
+                        {
+
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Cartas de Presentación<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li> @Html.ActionLink("Cartas de Presentación", "Index", "PRO") </li>
+                                    <li> @*@Html.ActionLink("Información General Alumno", "Index", "PRO")*@ </li>
+                                    <li> @Html.ActionLink("Historial Cartas de Presentación", "Index", "HistPRO") </li>
+                                </ul>
+                            </li>
+
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Seg. Academico<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li>@Html.ActionLink("Alta de Asesores Académicos", "Index", "Asesores")</li>
+                                    <li>@Html.ActionLink("Seguimiento Anteproyecto", "Registro", "SeguimientoCoordinador") </li>
+                                    <li>@Html.ActionLink("Historial Seguimiento Anteproyecto", "Registro", "HistSegCoordinador") </li>
+
+                                    <li>@Html.ActionLink("Seguimiento Al Avance", "IndexCoordinador", "IndexCoordinadorAlumno")</li>
+                                    <li>@Html.ActionLink("Historial Seguimiento Al Avance", "IndexCoordinador", "HistIndexCoordAlum")</li>
+
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Seg. Administrativo<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li>@Html.ActionLink("Seg. Administrativo", "Index", "SeguimientoAdministrativo")</li>
+                                    <li>@Html.ActionLink("Historial Seg. Administrativo", "Index", "HistSegAdmin")</li>
+                                    <li>@Html.ActionLink("Pre-Estadias", "Index", "PreEstadias")</li>
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Alumnos Liberados<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li>@Html.ActionLink("Alumnos Liberados", "Busqueda", "AlumnoValidacion")</li>
+                                    <li>@Html.ActionLink("Historial Alumnos Liberados", "Busqueda", "HistAlumVal")</li>
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Otro<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+
+                                    <li>@Html.ActionLink("Contraseñas alumnos", "Alumnos", "Usuario")</li>
+
+                                </ul>
+                            </li>
+
+                        }
+                        else if (Convert.ToInt32(Session["IdPerfil"]) == 4 && Convert.ToInt32(Session["Area"]) == 5)
+                        {
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Cartas de Presentación<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li> @Html.ActionLink("Cartas de Presentación", "Index", "Administracion") </li>
+                                    <li> @*@Html.ActionLink("Información General Alumnos", "Index", "Administracion")*@ </li>
+                                    <li> @Html.ActionLink("Historial Cartas de Presentación", "Index", "HistAdministracion") </li>
+                                </ul>
+                            </li>
+
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Seg. Academico<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li>@Html.ActionLink("Alta de Asesores Académicos", "Index", "Asesores")</li>
+                                    <li>@Html.ActionLink("Seguimiento Anteproyecto", "Registro", "SeguimientoCoordinador") </li>
+                                    <li>@Html.ActionLink("Historial Seguimiento Anteproyecto", "Registro", "HistSegCoordinador") </li>
+
+                                    <li>@Html.ActionLink("Seguimiento Al Avance", "IndexCoordinador", "IndexCoordinadorAlumno")</li>
+                                    <li>@Html.ActionLink("Historial Seguimiento Al Avance", "IndexCoordinador", "HistIndexCoordAlum")</li>
+
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Seg. Administrativo<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li>@Html.ActionLink("Seg. Administrativo", "Index", "SeguimientoAdministrativo")</li>
+                                    <li>@Html.ActionLink("Historial Seg. Administrativo", "Index", "HistSegAdmin")</li>
+                                    <li>@Html.ActionLink("PRE-ESTADIAS", "Index", "PreEstadias")</li>
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Alumnos Liberados<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li>@Html.ActionLink("Alumnos Liberados", "Busqueda", "AlumnoValidacion")</li>
+                                    <li>@Html.ActionLink("Historial Alumnos Liberados", "Busqueda", "HistAlumVal")</li>
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Otro<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+
+                                    <li>@Html.ActionLink("Contraseñas alumnos", "Alumnos", "Usuario")</li>
+
+                                </ul>
+                            </li>
+                        }
+                        else if (Convert.ToInt32(Session["IdPerfil"]) == 4 && Convert.ToInt32(Session["Area"]) == 3)
+                        {
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Cartas de Presentación<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li> @Html.ActionLink("Cartas de Presentación", "Index", "MAN") </li>
+                                    <li> @*@Html.ActionLink("Información General Alumnos", "Index", "MAN")*@ </li>
+                                    <li> @Html.ActionLink("Historial Cartas de Presentación", "Index", "HistMAN") </li>
+                                </ul>
+                            </li>
+
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Seg. Academico<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li>@Html.ActionLink("Alta de Asesores Académicos", "Index", "Asesores")</li>
+                                    <li>@Html.ActionLink("Seguimiento Anteproyecto", "Registro", "SeguimientoCoordinador") </li>
+                                    <li>@Html.ActionLink("Historial Seguimiento Anteproyecto", "Registro", "HistSegCoordinador") </li>
+
+                                    <li>@Html.ActionLink("Seguimiento Al Avance", "IndexCoordinador", "IndexCoordinadorAlumno")</li>
+                                    <li>@Html.ActionLink("Historial Seguimiento Al Avance", "IndexCoordinador", "HistIndexCoordAlum")</li>
+
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Seg. Administrativo<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li>@Html.ActionLink("Seg. Administrativo", "Index", "SeguimientoAdministrativo")</li>
+                                    <li>@Html.ActionLink("Historial Seg. Administrativo", "Index", "HistSegAdmin")</li>
+                                    <li>@Html.ActionLink("PRE-ESTADIAS", "Index", "PreEstadias")</li>
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Alumnos Liberados<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li>@Html.ActionLink("Alumnos Liberados", "Busqueda", "AlumnoValidacion")</li>
+                                    <li>@Html.ActionLink("Historial Alumnos Liberados", "Busqueda", "HistAlumVal")</li>
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Otro<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+
+                                    <li>@Html.ActionLink("Contraseñas alumnos", "Alumnos", "Usuario")</li>
+
+                                </ul>
+                            </li>
+
+                        }
+                        else if (Convert.ToInt32(Session["IdPerfil"]) == 4 && Convert.ToInt32(Session["Area"]) == 4)
+                        {
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Cartas de Presentación<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li> @Html.ActionLink("Cartas de Presentación", "Index", "Mecatronica") </li>
+                                    <li> @*@Html.ActionLink("Información General Alumnos", "Index", "Mecatronica")*@ </li>
+                                    <li> @Html.ActionLink("Historial Cartas de Presentación", "Index", "HistMecatronica") </li>
+                                </ul>
+                            </li>
+
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Seg. Academico<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li>@Html.ActionLink("Alta de Asesores Académicos", "Index", "Asesores")</li>
+                                    <li>@Html.ActionLink("Seguimiento Anteproyecto", "Registro", "SeguimientoCoordinador") </li>
+                                    <li>@Html.ActionLink("Historial Seguimiento Anteproyecto", "Registro", "HistSegCoordinador") </li>
+
+                                    <li>@Html.ActionLink("Seguimiento Al Avance", "IndexCoordinador", "IndexCoordinadorAlumno")</li>
+                                    <li>@Html.ActionLink("Historial Seguimiento Al Avance", "IndexCoordinador", "HistIndexCoordAlum")</li>
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Seg. Administrativo<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li>@Html.ActionLink("Seg. Administrativo", "Index", "SeguimientoAdministrativo")</li>
+                                    <li>@Html.ActionLink("Historial Seg. Administrativo", "Index", "HistSegAdmin")</li>
+                                    <li>@Html.ActionLink("PRE-ESTADIAS", "Index", "PreEstadias")</li>
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Alumnos Liberados<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li>@Html.ActionLink("Alumnos Liberados", "Busqueda", "AlumnoValidacion")</li>
+                                    <li>@Html.ActionLink("Historial Alumnos Liberados", "Busqueda", "HistAlumVal")</li>
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Otro<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+
+                                    <li>@Html.ActionLink("Contraseñas alumnos", "Alumnos", "Usuario")</li>
+
+                                </ul>
+                            </li>
+                        }
+                        else if (Convert.ToInt32(Session["IdPerfil"]) == 4 && Convert.ToInt32(Session["Area"]) == 6)
+                        {
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Cartas de Presentación<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li> @Html.ActionLink("Cartas de Presentación", "Index", "Energias") </li>
+                                    @*<li> @Html.ActionLink("Información General Alumnos", "Index", "Energias") </li>*@
+                                    <li> @Html.ActionLink("Historial Cartas de Presentación", "Index", "HistEnergias") </li>
+                                </ul>
+                            </li>
+
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Seg. Academico<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li>@Html.ActionLink("Alta de Asesores Académicos", "Index", "Asesores")</li>
+                                    <li>@Html.ActionLink("Seguimiento Anteproyecto", "Registro", "SeguimientoCoordinador") </li>
+                                    <li>@Html.ActionLink("Historial Seguimiento Anteproyecto", "Registro", "HistSegCoordinador") </li>
+
+                                    <li>@Html.ActionLink("Seguimiento Al Avance", "IndexCoordinador", "IndexCoordinadorAlumno")</li>
+                                    <li>@Html.ActionLink("Historial Seguimiento Al Avance", "IndexCoordinador", "HistIndexCoordAlum")</li>
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Seg. Administrativo<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li>@Html.ActionLink("Seg. Administrativo", "Index", "SeguimientoAdministrativo")</li>
+                                    <li>@Html.ActionLink("Historial Seg. Administrativo", "Index", "HistSegAdmin")</li>
+                                    <li>@Html.ActionLink("PRE-ESTADIAS", "Index", "PreEstadias")</li>
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Alumnos Liberados<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li>@Html.ActionLink("Alumnos Liberados", "Busqueda", "AlumnoValidacion")</li>
+                                    <li>@Html.ActionLink("Historial Alumnos Liberados", "Busqueda", "HistAlumVal")</li>
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Otro<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+
+                                    <li>@Html.ActionLink("Contraseñas alumnos", "Alumnos", "Usuario")</li>
+
+                                </ul>
+                            </li>
+                        }
+                        else if (Convert.ToInt32(Session["IdPerfil"]) == 4 && Convert.ToInt32(Session["Area"]) == 1002)
+                        {
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Cartas de Presentación<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li> @Html.ActionLink("Cartas de Presentación", "Index", "CPACarrera") </li>
+                                    <li> @Html.ActionLink("Historial Cartas de Presentación", "Index", "HistTI") </li>
+                                </ul>
+                            </li>
+
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Seg. Academico<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li>@Html.ActionLink("Alta de Asesores Académicos", "Index", "Asesores")</li>
+                                    <li>@Html.ActionLink("Seguimiento Anteproyecto", "Registro", "SeguimientoCoordinador") </li>
+                                    <li>@Html.ActionLink("Historial Seguimiento Anteproyecto", "Registro", "HistSegCoordinador") </li>
+
+                                    <li>@Html.ActionLink("Seguimiento Al Avance", "IndexCoordinador", "IndexCoordinadorAlumno")</li>
+                                    <li>@Html.ActionLink("Historial Seguimiento Al Avance", "IndexCoordinador", "HistIndexCoordAlum")</li>
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Seg. Administrativo<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li>@Html.ActionLink("Seg. Administrativo", "Index", "SeguimientoAdministrativo")</li>
+                                    <li>@Html.ActionLink("Historial Seg. Administrativo", "Index", "HistSegAdmin")</li>
+                                    <li>@Html.ActionLink("PRE-ESTADIAS", "Index", "PreEstadias")</li>
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Alumnos Liberados<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+                                    <li>@Html.ActionLink("Alumnos Liberados", "Busqueda", "AlumnoValidacion")</li>
+                                    <li>@Html.ActionLink("Historial Alumnos Liberados", "Busqueda", "HistAlumVal")</li>
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Otro<b class="caret"></b></a>
+                                <ul class="dropdown-menu">
+
+                                    <li>@Html.ActionLink("Contraseñas alumnos", "Alumnos", "Usuario")</li>
+
+                                </ul>
+                            </li>
+
+                        }
+                    }
+                    else
+                    {
+                        @* Public links *@
+                    }
+                </ul>
+                @Html.Partial("_login")
+                <ul class="nav navbar-nav navbar-right">
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="contact-circle" id="contactButton">?</div>
+    <div class="custom-modal" id="supportModal">
+        <span class="modal-close" id="modalClose">&times;</span>
+        <div class="modal-header">Para soporte y aclaraciones</div>
+        <div class="modal-email">soporte.sistemas@uttn.mx</div>
+    </div>
+
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+        <footer style="text-align:center; line-height:1.6; font-size:14px;">
+
+            <!-- LÍNEA 1 -->
+            <p style="margin:4px 0;">
+                Innovación tecnológica impulsada por la
+                <a href="https://login.uttn.app/Home/Creditos" target="_blank"
+                   style="color:#1ab192; text-decoration:none; font-weight:bold;">
+                    Carrera de Tecnologías de la Información
+                </a>
+                y el Departamento de Sistemas
+            </p>
+
+            <!-- LÍNEA 2 -->
+            <p style="margin:4px 0;">
+                2025 | Universidad Tecnológica de Tamaulipas Norte |
+                <a href="https://www.uttn.edu.mx/aviso-de-privacidad/" target="_blank"
+                   style="color:#1ab192; text-decoration:none; font-weight:bold;">
+                    Aviso de Privacidad
+                </a>
+            </p>
+
+        </footer>
+    </div>
+</body>
+</html>

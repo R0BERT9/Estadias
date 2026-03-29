@@ -1,0 +1,54 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <style>
+        body {
+            font-family: "DejaVu Sans", Arial, Helvetica, sans-serif;
+            font-size: 10px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .footer-wrap {
+            width: 100%;
+            border-top: 1px solid #dddddd;
+            color: #666666;
+            padding: 6px 10px 0 10px;
+        }
+
+        .row {
+            width: 100%;
+            display: table;
+        }
+
+        .left {
+            display: table-cell;
+            text-align: left;
+        }
+
+        .right {
+            display: table-cell;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    <div class="footer-wrap">
+        <div class="row">
+            <div class="left">
+                Universidad Tecnológica de Tamaulipas Norte | Sistema de Gestión de Estadías
+            </div>
+            <div class="right">
+                @if (!string.IsNullOrEmpty(ViewBag.Fecha as string))
+                {
+                    @:Reporte generado el @ViewBag.Fecha
+                }
+            </div>
+        </div>
+    </div>
+</body>
+</html>

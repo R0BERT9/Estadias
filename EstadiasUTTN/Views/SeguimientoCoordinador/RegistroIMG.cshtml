@@ -1,0 +1,102 @@
+﻿@model IEnumerable<EstadiasUTTN.ViewModel.IndexSeguimiento>
+
+@{
+    ViewBag.Title = "Seguimiento Anteproyecto";
+}
+
+<link href="~/Content/seg_coord_registro.css" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+<h2>@ViewBag.Title</h2>
+
+
+<h4>Filtrar por:</h4>
+
+
+@using (Html.BeginForm("RegistroIMG", "SeguimientoCoordinador", FormMethod.Get, new { @id = "formFiltros" }))
+{
+    <div class="form-inline mb-3">
+        <div class="form-group mb-3" style="margin-right: 10px;">
+            <input type="text" placeholder="Buscar alumno por nombre" name="nombre" id="nombre" class="form-control" value="@Request.QueryString["nombre"]" />
+        </div>
+
+        <label for="grado" style="margin-right: 10px;">Grado:</label>
+        <select name="grado" class="form-control mr-2" id="grado" style="margin-right: 20px;">
+            <option value="">Todos</option>
+            @foreach (var g in ViewBag.Grados as List<string>)
+            {
+                <option value="@g" @(Request.QueryString["grado"] == g ? "selected" : "")>@g</option>
+            }
+        </select>
+
+        <label for="grupo" style="margin-right: 10px;">Grupo:</label>
+        <select name="grupo" class="form-control mr-2" id="grupo" style="margin-right: 20px;">
+            <option value="">Todos</option>
+            @foreach (var g in ViewBag.Grupos as List<string>)
+            {
+                <option value="@g" @(Request.QueryString["grupo"] == g ? "selected" : "")>@g</option>
+            }
+        </select>
+
+        <!-- Botón Buscar -->
+        <button type="submit" class="custom-icon-button" title="Buscar">
+            <i class="fas fa-search"></i>
+        </button>
+
+        <!-- Botón Limpiar -->
+        <button type="button" class="custom-icon-button " title="Limpiar" onclick="location.href='@Url.Action("RegistroIMG", "SeguimientoCoordinador")'">
+            <i class="fas fa-eraser"></i>
+        </button>
+
+        <!-- Botón Vista en lista -->
+        <a href="@Url.Action("Registro")" class="custom-icon-button pull-right" title="Vista en lista">
+            <i class="fas fa-list"></i>
+        </a>
+    </div>
+}
+<br />
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-3">
+            <div class="custom-card text-center">
+                @if (!string.IsNullOrEmpty(item.Foto))
+                {
+                    <img src="data:image/jpeg;base64,@item.Foto"
+                         class="img-circle center-block"
+                         alt="Foto del alumno"
+                         style="width: 150px; height: 150px; object-fit: cover; margin-top: 15px;" />
+                }
+                else
+                {
+                    <img src="~/images/default-user.png" class="img-fluid rounded-circle mb-3" style="width: 120px; height: 120px; object-fit: cover;" />
+                }
+
+                <div class="card-body">
+                    <h5 class="card-title">@item.Nombre</h5>
+                    <p class="card-text">
+                        Matrícula: @item.IdUsuario<br />
+                        Grado: @item.Grado <br />
+                        Grupo: @item.Grupo
+                    </p>
+
+                    <div class="text-center">
+                        <!-- Botón Visualizar -->
+                        <a href="@Url.Action("Details", new { id = item.Id })"
+                           class="custom-icon-button" title="Visualizar">
+                            <i class="fa fa-eye"></i>
+                        </a>
+
+                        <!-- Botón Eliminar -->
+                        <a href="@Url.Action("Delete", new { id = item.Id })"
+                           class="custom-icon-button" title="Eliminar">
+                            <i class="fa fa-trash"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

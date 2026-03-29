@@ -1,0 +1,141 @@
+﻿@model EstadiasUTTNCore.Models.CPA
+<link href="~/Content/carta_presentacion.css" rel="stylesheet" />
+
+<div class="carta-card">
+    <h2 class="titulo-carta">Editar Carta de Presentación</h2>
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+<div class="form-horizontal">
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    @Html.HiddenFor(model => model.IdCPA)
+
+    <div class="row">
+        <div class="col-md-6">
+            <label class="carta-label">@Html.LabelFor(model => model.Nombre)</label>
+            @Html.EditorFor(model => model.Nombre, new { htmlAttributes = new { @class = "form-control carta-input", @style = "text-transform:uppercase" } })
+            @Html.ValidationMessageFor(model => model.Nombre, "", new { @class = "text-danger" })
+        </div>
+        <div class="col-md-6">
+            <label class="carta-label">@Html.LabelFor(model => model.IdArea)</label>
+            @Html.DropDownListFor(model => model.IdArea,
+                               new SelectList(ViewBag.Area, "IdArea", "nombre"),
+                               new { @class = "form-control carta-input" })
+            @Html.ValidationMessageFor(model => model.IdArea, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <label class="carta-label">@Html.LabelFor(model => model.NombreEmpresa)</label>
+            @Html.EditorFor(model => model.NombreEmpresa, new { htmlAttributes = new { @class = "form-control carta-input", @style = "text-transform:uppercase" } })
+            @Html.ValidationMessageFor(model => model.NombreEmpresa, "", new { @class = "text-danger" })
+        </div>
+        <div class="col-md-6">
+            <label class="carta-label">@Html.LabelFor(model => model.NombreEmpresario)</label>
+            @Html.EditorFor(model => model.NombreEmpresario, new { htmlAttributes = new { @class = "form-control carta-input", @style = "text-transform:uppercase" } })
+            @Html.ValidationMessageFor(model => model.NombreEmpresario, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <label class="carta-label">@Html.LabelFor(model => model.PuestoEmpresario)</label>
+            @Html.EditorFor(model => model.PuestoEmpresario, new { htmlAttributes = new { @class = "form-control carta-input", @style = "text-transform:uppercase" } })
+            @Html.ValidationMessageFor(model => model.PuestoEmpresario, "", new { @class = "text-danger" })
+        </div>
+        <div class="col-md-6">
+            <label class="carta-label">@Html.LabelFor(model => model.IdGrado)</label>
+            @Html.DropDownListFor(model => model.IdGrado,
+                               new SelectList(ViewBag.Grado, "IdGrado", "grado"),
+                               new { @class = "form-control carta-input" })
+            @Html.ValidationMessageFor(model => model.IdGrado, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <label class="carta-label">@Html.LabelFor(model => model.IdGrupo)</label>
+            @Html.DropDownListFor(model => model.IdGrupo,
+                               new SelectList(ViewBag.Grupo, "IdGrupo", "grupo"),
+                               new { @class = "form-control carta-input" })
+            @Html.ValidationMessageFor(model => model.IdGrupo, "", new { @class = "text-danger" })
+        </div>
+        <div class="col-md-6">
+            <label class="carta-label">@Html.LabelFor(model => model.IdTurno)</label>
+            @Html.DropDownListFor(model => model.IdTurno,
+                               new SelectList(ViewBag.Turno, "IdTurno", "turno"),
+                               new { @class = "form-control carta-input" })
+            @Html.ValidationMessageFor(model => model.IdTurno, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <label class="carta-label">@Html.LabelFor(model => model.IdUsuario)</label>
+            @Html.EditorFor(model => model.IdUsuario, new { htmlAttributes = new { @class = "form-control carta-input", @style = "text-transform:uppercase" } })
+            @Html.ValidationMessageFor(model => model.IdUsuario, "", new { @class = "text-danger" })
+        </div>
+        <div class="col-md-6">
+            <label class="carta-label">@Html.LabelFor(model => model.Celular)</label>
+            @Html.EditorFor(model => model.Celular, new { htmlAttributes = new { @class = "form-control carta-input" } })
+            @Html.ValidationMessageFor(model => model.Celular, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <label class="carta-label">@Html.LabelFor(model => model.Telefono)</label>
+            @Html.EditorFor(model => model.Telefono, new { htmlAttributes = new { @class = "form-control carta-input" } })
+            @Html.ValidationMessageFor(model => model.Telefono, "", new { @class = "text-danger" })
+        </div>
+        <div class="col-md-6">
+            <label class="carta-label">@Html.LabelFor(model => model.NSS)</label>
+            @Html.EditorFor(model => model.NSS, new { htmlAttributes = new { @class = "form-control carta-input" } })
+            @Html.ValidationMessageFor(model => model.NSS, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <label class="carta-label">@Html.LabelFor(model => model.CURP)</label>
+            @Html.EditorFor(model => model.CURP, new { htmlAttributes = new { @class = "form-control carta-input", @style = "text-transform:uppercase" } })
+            @Html.ValidationMessageFor(model => model.CURP, "", new { @class = "text-danger" })
+        </div>
+        <div class="col-md-6">
+            <label class="carta-label">@Html.LabelFor(model => model.CorreoElectronico)</label>
+            @Html.EditorFor(model => model.CorreoElectronico, new { htmlAttributes = new { @class = "form-control carta-input" } })
+            @Html.ValidationMessageFor(model => model.CorreoElectronico, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <label class="carta-label">@Html.LabelFor(model => model.IdPeriodo)</label>
+            @Html.DropDownListFor(model => model.IdPeriodo,
+                                         new SelectList(ViewBag.Periodo, "IdPeriodo", "Periodo"),
+                                         new { @class = "form-control carta-input" })
+            @Html.ValidationMessageFor(model => model.IdPeriodo, "", new { @class = "text-danger" })
+        </div>
+        <div class="col-md-6">
+            <label class="carta-label">@Html.LabelFor(model => model.IdAño)</label>
+            @Html.DropDownListFor(model => model.IdAño,
+                                         new SelectList(ViewBag.Año, "IdAño", "Año"),
+                                         new { @class = "form-control carta-input" })
+            @Html.ValidationMessageFor(model => model.IdAño, "", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="text-center" style="margin-top: 24px;">
+        <input type="submit" value="Guardar" class="btn btn-generar" />
+    </div>
+
+
+    <div class="back-circle" style="margin-top:24px;">
+        <a href="@Url.Action("Index", new { id = Model.IdCPA })" class="back-circle" title="Regresar">
+            <span class="back-arrow"></span>
+        </a>
+    </div>
+</div>
+    }
+</div>

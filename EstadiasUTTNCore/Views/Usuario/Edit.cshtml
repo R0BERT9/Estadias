@@ -1,0 +1,137 @@
+﻿@model EstadiasUTTNCore.Models.Usuario
+
+@{
+    ViewBag.Title = "Edit";
+}
+
+<h2>Editar Usuario</h2>
+
+@* Div para mostrar mensajes de éxito o error de la vinculación *@
+<div id="vinculacion-status" style="display:none; margin-top: 15px;"></div>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <h4>@Model.Nombre @Model.Paterno</h4>
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        @Html.HiddenFor(model => model.IdUsuario)
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.IdPerfil, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.IdPerfil, (SelectList)ViewBag.PerfilesList, "-- Selecciona un perfil --", new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.IdPerfil, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Nombre, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Nombre, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Nombre, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Paterno, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Paterno, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Paterno, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Materno, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Materno, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Materno, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Username, "Matrícula", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Username, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Username, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Contraseña, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Contraseña, new { htmlAttributes = new { @class = "form-control", @placeholder = "Dejar en blanco para no cambiar" } })
+                @Html.ValidationMessageFor(model => model.Contraseña, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.CorreoElectronico, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.CorreoElectronico, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.CorreoElectronico, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-2">Microsoft Identifier</label>
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.MicrosoftIdentifier, new { @class = "form-control", @readonly = "readonly", id = "microsoftIdentifierField" })
+
+                @* Esta condición es la que hace la magia *@
+                @if (Model.IdPerfil == 2 && string.IsNullOrEmpty(Model.MicrosoftIdentifier))
+                {
+                    <button type="button" id="btnVincular" class="btn btn-info" style="margin-top:10px;" data-userid="@Model.IdUsuario">
+                        <i class="fas fa-search"></i> Buscar y Vincular Identifier
+                    </button>
+                }
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Guardar Cambios" class="btn btn-primary" />
+            </div>
+        </div>
+    </div>
+}
+
+<div>
+    @Html.ActionLink("Regresar a la lista", "Index", null, new { @class = "btn btn-default" })
+</div>
+
+@section Scripts {
+    <script>
+    $(document).ready(function () {
+        $('#btnVincular').on('click', function () {
+            var userId = $(this).data('userid');
+            var button = $(this);
+            var statusDiv = $('#vinculacion-status');
+
+            button.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Buscando...');
+
+            $.ajax({
+                url: '@Url.Action("VincularMicrosoftIdentifier", "Usuario")',
+                type: 'POST',
+                data: { id: userId },
+                success: function (response) {
+                    if (response.success) {
+                        $('#microsoftIdentifierField').val(response.newIdentifier);
+                        button.hide();
+                        statusDiv.removeClass('alert alert-danger').addClass('alert alert-success').html('<strong>Éxito:</strong> ' + response.message).fadeIn();
+                    } else {
+                        statusDiv.removeClass('alert alert-success').addClass('alert alert-danger').html('<strong>Error:</strong> ' + response.message).fadeIn();
+                        button.prop('disabled', false).html('<i class="fas fa-search"></i> Buscar y Vincular Identifier');
+                    }
+                },
+                error: function () {
+                    statusDiv.removeClass('alert alert-success').addClass('alert alert-danger').html('<strong>Error:</strong> No se pudo conectar con el servidor.').fadeIn();
+                    button.prop('disabled', false).html('<i class="fas fa-search"></i> Buscar y Vincular Identifier');
+                }
+            });
+        });
+    });
+    </script>
+}

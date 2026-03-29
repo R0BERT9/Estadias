@@ -1,0 +1,100 @@
+﻿/* Estilos CSS integrados directamente */
+.card {
+    background-color: #f5f5f5;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.titulo-seccion {
+    font-weight: bold;
+    color: #0C6A57;
+}
+
+.wide-card {
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.back-circle {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    width: 50px;
+    height: 50px;
+    background-color: #1ab192;
+    border-radius: 50%;
+    color: white;
+    text-align: center;
+    line-height: 50px;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.back-arrow {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border-left: 3px solid white;
+    border-bottom: 3px solid white;
+    transform: rotate(45deg);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin-top: -10px;
+    margin-left: -8px;
+}
+
+/* Estilos específicos para esta vista */
+.detail-section {
+    background-color: #f2f2f2;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+
+.detail-item {
+    margin-bottom: 10px;
+}
+
+    .detail-item h4 {
+        color: #0C6A57;
+        font-weight: bold;
+    }
+
+.separator-img {
+    width: 100%;
+    margin: 15px 0;
+}
+
+.btn-primary {
+    background-color: #1ab192;
+    border-color: #1ab192;
+}
+
+    .btn-primary:hover {
+        background-color: #0C6A57;
+        border-color: #0C6A57;
+    }
+
+/* Media queries responsivos */
+@@media (min-width: 768px) {
+    .wide-card {
+        width: 80%;
+    }
+}
+
+@@media (min-width: 992px) {
+    .wide-card {
+        width: 70%;
+    }
+}
+
+@@media (min-width: 1200px) {
+    .wide-card {
+        width: 100%;
+    }
+}

@@ -1,0 +1,197 @@
+﻿.navbar-nav > li > a {
+    color: #fff !important;
+    font-size: 14px !important;
+}
+
+.navbar-inverse {
+    background-color: #222;
+    border-color: transparent !important;
+}
+
+.navbar-brand {
+    padding: 0;
+    margin: 0 0 0 10px;
+    height: 50px;
+}
+
+.navbar-logo {
+    height: 100%;
+    padding: 5px 5px;
+    display: block;
+}
+
+body {
+    padding-top: 50px;
+    padding-bottom: 20px;
+}
+
+.body-content {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.dl-horizontal dt {
+    white-space: normal;
+}
+
+input,
+select,
+textarea {
+    max-width: 580px;
+}
+
+img[src="~/Images/NewCanvas2.png"] {
+    height: 16dvh;
+}
+
+@media (min-width: 768px) {
+    img[src="~/Images/NewCanvas2.png"] {
+        height: 35dvh;
+    }
+}
+
+/* el layout usa <div class="container body-content"> */
+.container.body-content {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); /* 96px ~ altura FAB + aire */
+}
+
+
+.contact-circle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    background-color: #1ab192;
+    border-radius: 50%;
+    color: white;
+    text-align: center;
+    line-height: 50px;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 2147483647; /* <<< clave: por encima de todo */
+    box-shadow: 0 6px 16px rgba(0,0,0,.25); /* opcional */
+}
+
+    .contact-circle a {
+        color: white;
+        text-decoration: none;
+        display: block;
+    }
+
+.custom-modal {
+    display: none;
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 200px;
+    background-color: #0C6A57;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    padding: 5px;
+    z-index: 2147483648;
+    text-align: center;
+    border: 1px solid #0C6A57;
+}
+
+.modal-header {
+    font-weight: bold;
+    font-size: 15px;
+    margin-bottom: 15px;
+    color: #ffffff;
+    padding-bottom: 15px;
+}
+
+.modal-email {
+    color: #ffffff;
+    font-size: 14px;
+    word-break: break-all;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.modal-close {
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.navbar-inverse .navbar-nav > .open > a,
+.navbar-inverse .navbar-nav > .open > a:hover,
+.navbar-inverse .navbar-nav > .open > a:focus {
+    background-color: #0C6A57;
+    color: white !important;
+}
+
+.navbar-inverse .navbar-nav .dropdown-menu {
+    background-color: #0C6A57;
+    border: 1px solid #0C6A57;
+    padding: 0;
+}
+
+    .navbar-inverse .navbar-nav .dropdown-menu > li > a {
+        color: #ffffff !important;
+        padding: 10px 10px;
+        font-size: 11px !important;
+        display: block;
+    }
+
+        .navbar-inverse .navbar-nav .dropdown-menu > li > a:hover,
+        .navbar-inverse .navbar-nav .dropdown-menu > li > a:focus {
+            background-color: #e9ecef;
+            color: #0C6A57 !important;
+            text-decoration: none;
+        }
+
+.navbar-right .dropdown-menu {
+    background-color: #0C6A57 !important;
+    border-color: #0C6A57 !important;
+    min-width: 5px !important;
+    right: 0;
+    left: auto;
+}
+
+.navbar-nav > li > a,
+.navbar-inverse .navbar-nav .dropdown-menu > li > a {
+    text-transform: uppercase;
+}
+
+@media (max-width: 1205px) {
+    .navbar-header {
+        float: none;
+    }
+
+    .navbar-toggle {
+        display: block;
+    }
+
+    .navbar-collapse {
+        border-top: 1px solid #eee;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+
+        .navbar-collapse.collapse {
+            display: none !important;
+        }
+
+    .navbar-nav {
+        float: none !important;
+        margin: 7.5px -15px;
+    }
+
+        .navbar-nav > li {
+            float: none;
+        }
+
+            .navbar-nav > li > a {
+                padding-top: 10px;
+                padding-bottom: 10px;
+            }
+
+    .collapse.in {
+        display: block !important;
+    }
+}

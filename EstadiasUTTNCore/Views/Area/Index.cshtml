@@ -1,0 +1,94 @@
+﻿@model IEnumerable<EstadiasUTTNCore.Models.Area>
+
+@{
+    ViewBag.Title = "Gestión de Áreas";
+}
+
+<style>
+    /* Botón "Crear Nueva Área" */
+    #btnCrearArea {
+        display: inline-block;
+        margin-bottom: 20px; /* aquí controlas el espacio ↓↓↓ */
+        background-color: #1ab192;
+        border-color: #1ab192;
+        font-weight: 600;
+        padding: 8px 20px;
+    }
+
+        #btnCrearArea:hover {
+            background-color: #159578;
+            border-color: #159578;
+        }
+
+    /* Un poquito de aire entre el botón y el DataTable */
+    #tablaAreas_wrapper .dataTables_length {
+        margin-top: 5px;
+    }
+</style>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+<div class="container-fluid mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Áreas Académicas</h2>
+    </div>
+
+    <a href="@Url.Action("Create")" id="btnCrearArea" class="btn btn-primary">
+        Crear Nueva Área
+    </a>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover" id="tablaAreas">
+                    <thead class="table-light">
+                        <tr>
+                            <th>@Html.DisplayNameFor(model => model.IdArea)</th>
+                            <th>@Html.DisplayNameFor(model => model.nombre)</th>
+                            <th>@Html.DisplayNameFor(model => model.Descripcion)</th>
+                            <th>@Html.DisplayNameFor(model => model.Descripcion2)</th>
+                            <th>@Html.DisplayNameFor(model => model.Director)</th>
+                            <th>@Html.DisplayNameFor(model => model.DirectorCarrera)</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@Html.DisplayFor(modelItem => item.IdArea)</td>
+                                <td>@Html.DisplayFor(modelItem => item.nombre)</td>
+                                <td>@Html.DisplayFor(modelItem => item.Descripcion)</td>
+                                <td>@Html.DisplayFor(modelItem => item.Descripcion2)</td>
+                                <td>@Html.DisplayFor(modelItem => item.Director)</td>
+                                <td>@Html.DisplayFor(modelItem => item.DirectorCarrera)</td>
+                                <td>
+                                    <div class="btn-group" role="group">
+                                        @Html.ActionLink("Editar", "Edit", new { id = item.IdArea }, new { @class = "btn btn-outline-primary btn-sm" })
+                                        @Html.ActionLink("Detalles", "Details", new { id = item.IdArea }, new { @class = "btn btn-outline-info btn-sm" })
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#tablaAreas').DataTable({
+                language: {
+                    url: "//cdn.datatables.net/plug-ins/1.10.16/i18n/Spanish.json"
+                },
+                lengthMenu: [[10, 25, 50, -1], [10, 25, 50, "Todos"]],
+                order: [[0, 'asc']],           // Ordenar por IdArea
+                responsive: true               // Mejor comportamiento en pantallas pequeñas
+            });
+        });
+    </script>
+}

@@ -1,0 +1,281 @@
+﻿.table-container {
+    margin: 20px auto;
+    max-width: 95%;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background-color: #fff;
+    color: #333;
+    text-align: left;
+    padding: 10px;
+    font-size: 16px;
+}
+
+td {
+    padding: 10px;
+}
+
+table th, table td {
+    text-align: center !important;
+    vertical-align: middle !important;
+}
+
+tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.etapas {
+    width: 100%;
+    min-width: 0;
+    white-space: nowrap;
+    display: flex;
+    gap: 0;
+    font-size: 0;
+}
+
+.etapa {
+    min-width: 75px;
+    padding: 4px 5px;
+    font-size: 12px;
+    margin: 0;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+    .etapa small {
+        font-size: 9px;
+    }
+
+.fecha-etapa {
+    font-size: 0.8em;
+    color: #666;
+}
+
+.etapa:first-child {
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
+}
+
+.etapa[data-stage="Anteproyecto"] {
+    border-color: #1ab192;
+    color: #1ab192;
+    transition: all 0.2s ease-in-out;
+}
+
+.etapa[data-stage="25"] {
+    border-color: #e74c3c;
+    color: #e74c3c;
+    transition: all 0.2s ease-in-out;
+}
+
+.etapa[data-stage="50"] {
+    border-color: #3498db;
+    color: #3498db;
+    transition: all 0.2s ease-in-out;
+}
+
+.etapa[data-stage="75"] {
+    border-color: #f39c12;
+    color: #f39c12;
+    transition: all 0.2s ease-in-out;
+}
+
+.etapa[data-stage="100"] {
+    border-color: #27ae60;
+    color: #27ae60;
+    background: #fff;
+    transition: all 0.2s ease-in-out;
+}
+
+.etapa.active[data-stage="Anteproyecto"] {
+    background-color: #1ab192;
+    color: white;
+    transition: all 0.2s ease-in-out;
+}
+
+.etapa.active[data-stage="25"] {
+    background-color: #e74c3c;
+    color: white;
+    transition: all 0.2s ease-in-out;
+}
+
+.etapa.active[data-stage="50"] {
+    background-color: #3498db;
+    color: white;
+    transition: all 0.2s ease-in-out;
+}
+
+.etapa.active[data-stage="75"] {
+    background-color: #f39c12;
+    color: white;
+    transition: all 0.2s ease-in-out;
+}
+
+.etapa.active[data-stage="100"] {
+    background-color: #27ae60;
+    color: white;
+    transition: all 0.2s ease-in-out;
+}
+
+.etapa:last-child {
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+
+.btn-export {
+    margin: 10px;
+    padding: 10px 20px;
+    font-size: 14px;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+}
+
+.btn-excel {
+    background-color: #1ab192;
+}
+
+.btn-pdf {
+    background-color: #007bff;
+}
+
+.btn-ortografia {
+    background-color: #2176bd;
+    color: #fff;
+    border: 1px solid #2176bd;
+    box-shadow: none;
+    font-weight: 600;
+}
+
+    .btn-ortografia:hover, .btn-ortografia:focus {
+        background-color: #185a8c;
+        border-color: #185a8c;
+        color: #fff;
+    }
+
+@media (max-width: 767px) {
+    .table-responsive {
+        overflow-x: visible;
+        width: 100%;
+    }
+
+    #tabla {
+        min-width: 100%;
+        display: block;
+    }
+
+        #tabla thead {
+            display: none;
+        }
+
+        #tabla tbody {
+            display: block;
+            width: 100%;
+        }
+
+        #tabla tr {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            background: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        #tabla td {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border: none;
+            border-bottom: 1px solid #eee;
+            text-align: left !important;
+            white-space: normal;
+            word-break: break-word;
+            font-size: 14px;
+            min-width: auto;
+            max-width: 100%;
+        }
+
+            #tabla td:last-child {
+                border-bottom: none;
+            }
+
+            #tabla td::before {
+                content: attr(data-label);
+                font-weight: bold;
+                color: #1ab192;
+                width: 45%;
+                flex-shrink: 0;
+                padding-right: 10px;
+            }
+
+            #tabla td[data-label="Apellido Paterno"],
+            #tabla td[data-label="Apellido Materno"],
+            #tabla td[data-label="Nombre"] {
+                font-size: 15px;
+                line-height: 1.4;
+            }
+
+    .estado-entrega {
+        width: 100%;
+    }
+
+    .btn-pdf, .btn-excel, .btn-descargar, .btn-accion {
+        width: 100%;
+        max-width: 100%;
+        margin: 5px 0;
+    }
+
+    #tabla td[data-label="Grado"],
+    #tabla td[data-label="Grupo"],
+    #tabla td[data-label="Turno"] {
+        display: none;
+    }
+
+    @media (max-width: 767px) {
+        .alumno-info {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+            .alumno-info span {
+                margin-right: 10px;
+                font-weight: bold;
+            }
+
+        #tabla tr::before {
+            content: attr(data-alumno);
+            display: block;
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #1ab192;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+    }
+
+    .btn-ojo {
+        display: inline-block;
+        width: 32px;
+        height: 32px;
+        background-image: url('/Content/ojo.svg'); /* Usa tu propio SVG o PNG */
+        background-size: contain;
+        background-repeat: no-repeat;
+        border: none;
+        cursor: pointer;
+        vertical-align: middle;
+    }

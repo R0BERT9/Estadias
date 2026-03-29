@@ -1,0 +1,39 @@
+﻿@model EstadiasUTTN.Models.Perfil
+
+@{
+    ViewBag.Title = "Delete";
+}
+
+
+<h3>¿Desea eliminar esto?</h3>
+<div>
+    <h4>Perfil</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.perfil)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.perfil)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Descripcion)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Descripcion)
+        </dd>
+
+    </dl>
+
+    @using (Html.BeginForm()) {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Eliminar" class="btn btn-default" /> |
+            @Html.ActionLink("Regresar", "Index")
+        </div>
+    }
+</div>

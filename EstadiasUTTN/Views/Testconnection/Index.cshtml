@@ -1,0 +1,13 @@
+﻿@{
+    ViewBag.Title = "Verificar Conexión MongoDB";
+    var estado = ViewBag.Estado as string;
+    var mensaje = ViewBag.Mensaje as string;
+}
+
+<h2>Verificar Conexión a MongoDB</h2>
+
+<div style="padding: 20px; border-radius: 8px; background: #f8f9fa; border: 1px solid #ddd; max-width: 500px;">
+    <span style="font-size: 1.2em; color: @(estado == "success" ? "green" : "red");">
+        @mensaje
+    </span>
+</div>

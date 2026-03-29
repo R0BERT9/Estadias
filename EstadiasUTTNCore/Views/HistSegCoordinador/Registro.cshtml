@@ -1,0 +1,132 @@
+﻿@model IEnumerable<EstadiasUTTNCore.ViewModel.IndexSeguimiento>
+
+@{
+    ViewBag.Title = "Registro";
+    int loop = 0;
+}
+<link href="~/Content/seg_avance.css" rel="stylesheet" />
+<link href="~/Content/seg_coord_registro.css" rel=" stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<div class="container-fluid">
+    <h2>Historial Seguimiento Anteproyecto</h2>
+    <h4>Filtrar por:</h4>
+    @using (Html.BeginForm("Registro", "HistSegCoordinador", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-inline">
+            @Html.DropDownList("ida", new SelectList(ViewBag.lAño, "IdAño", "Año", ViewBag.selIda), "Seleccionar Año", new { @class = "form-control", @style = "margin-right: 10px" })
+
+            @Html.DropDownList("idp", new SelectList(ViewBag.lPeriodo, "IdPeriodo", "Periodo", ViewBag.selIdp), "Seleccionar Periodo", new { @class = "form-control", @style = "margin-right: 10px" })
+
+            <button type="submit" class="custom-icon-button" title="Buscar" style="margin-left: 20px;">
+                <i class="fas fa-search"></i>
+            </button>
+        </div>
+
+    }
+    <br />
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover" id="tblSegAntePro">
+            <thead>
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.IdUsuario)</th>
+                    <th>@Html.DisplayNameFor(model => model.Nombre)</th>
+                    <th>Asesor Acádemico</th>
+                    <th>Asesor Empresarial</th>
+                    <th>@Html.DisplayNameFor(model => model.FechaRegistro)</th>
+                    <th class="text-center">Estado</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@Html.DisplayFor(modelItem => item.IdUsuario)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Nombre)</td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.AsesorAcademico)
+                                @Html.DisplayFor(modelItem => item.Paterno)
+                                @Html.DisplayFor(modelItem => item.Materno)
+                            </td>
+                            <td>@Html.DisplayFor(modelItem => item.AsesorEmpresarial)</td>
+                            <td>@Html.DisplayFor(modelItem => item.FechaRegistro)</td>
+                            <td>
+                                @if (ViewBag.Etapas != null && ViewBag.Etapas[loop].Etapa1 != false)
+                                {
+                                    <div class="text-success text-center">
+                                        <span class="glyphicon glyphicon-ok"></span>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="text-info text-center">
+                                        <span class="glyphicon glyphicon-edit"></span>
+                                    </div>
+                                }
+                            </td>
+                            <td class="col-lg-2 text-center">
+                                <div class="btn-group d-flex flex-wrap justify-content-center" role="group">
+                                    @Html.ActionLink(" ", "Details", new { id = item.Id, ida = ViewBag.IDA, idp = ViewBag.IDP },
+                                        new
+                                        {
+                                            @class = "btn btn-action btn-view glyphicon glyphicon-eye-open mb-1",
+                                            @title = "Visualizar"
+                                        })
+                                </div>
+                            </td>
+                        </tr>
+                        loop++;
+                    }
+                }
+            </tbody>
+
+        </table>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('#tblSegAntePro').DataTable({
+            "order": [[1, "asc"]],
+            "columns": [
+                null,
+                null,
+                null,
+                null,
+                { orderable: false, searchable: false },
+                { orderable: false, searchable: false },
+                { orderable: false, searchable: false }
+            ],
+            "language": {
+                "decimal": "",
+                "emptyTable": "No hay información disponible.",
+                "info": "Mostrando _START_ a _END_ de _TOTAL_ registros",
+                "infoEmpty": "Mostrando 0 a 0 de 0 registros",
+                "infoFiltered": "(filtrado de _MAX_ total de registros)",
+                "infoPostFix": "",
+                "thousands": ",",
+                "lengthMenu": "Mostrar _MENU_ registros",
+                "loadingRecords": "Cargando...",
+                "processing": "Procesando...",
+                "search": "Buscar:",
+                "zeroRecords": "Sin registros correspondientes",
+                "paginate": {
+                    "first": "Primero",
+                    "last": "Ultimo",
+                    "next": "Siguiente",
+                    "previous": "Previo"
+                },
+                "aria": {
+                    "sortAscending": ": activar para ordenar la columna de manera ascendiente",
+                    "sortDescending": ": activar para ordenar la columna de manera descendiente"
+                }
+            }
+        });
+    })
+</script>

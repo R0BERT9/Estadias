@@ -1,0 +1,541 @@
+﻿@model List<EstadiasUTTNCore.Models.Solicitud>
+@{
+    ViewBag.Title = "getSolicitudes";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    // Obtener valores únicos para los filtros
+    var grados = Model.Select(x => x.NombreGrado).Where(x => !string.IsNullOrEmpty(x)).Distinct().OrderBy(x => x).ToList();
+    var grupos = Model.Select(x => x.NombreGrupo).Where(x => !string.IsNullOrEmpty(x)).Distinct().OrderBy(x => x).ToList();
+    var carreras = Model.Select(x => x.Carrera).Where(x => !string.IsNullOrEmpty(x)).Distinct().OrderBy(x => x).ToList();
+}
+
+<link href="~/Content/getSolicitudes.css" rel="stylesheet" />
+
+<!-- Material Icons -->
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<!-- Google Fonts - Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- Contenedor de notificaciones toast -->
+<div class="toast-container" id="toastContainer"></div>
+
+<div class="row" style="margin-top: 30px">
+    <div class="col-sm-12">
+        <div>
+            <h1 style="font-family: 'Inter', sans-serif !important; font-weight: 700; font-size: 2.5rem; color: #000000; margin-bottom: 25px;">Seguimiento a colocación de estadías</h1>
+
+            <!-- Notificaciones de error/éxito -->
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade in" role="alert">
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <strong><i class="fa fa-exclamation-triangle"></i> Error:</strong> @TempData["Error"]
+                </div>
+            }
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade in" role="alert">
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <strong><i class="fa fa-check-circle"></i> Éxito:</strong> @TempData["Success"]
+                </div>
+            }
+        </div>
+
+        <!-- Barra de búsqueda y botón de reporte (filtros eliminados) -->
+        <div class="row" style="margin-bottom: 20px;">
+            <div class="col-md-4">
+                <div class="custom-search-container" style="display: flex; gap: 8px; align-items: center;">
+                    @*<i class="fa fa-search custom-search-icon"></i>*@
+                    <input type="text"
+                           id="customSearchInput"
+                           class="custom-search-input"
+                           placeholder="Buscar alumno, matrícula, correo..."
+                           autocomplete="off">
+                    <button type="button" class="custom-search-clear" id="clearSearch">
+                        <i class="fa fa-times"></i>
+                    </button>
+                    <!-- Filtros agregados -->
+                    <select id="filtroGrado" class="form-control" style="width:auto; min-width:120px;">
+                        <option value="">Grado</option>
+                        @foreach (var grado in grados)
+                        {
+                            <option value="@grado">@grado</option>
+                        }
+                    </select>
+                    <select id="filtroGrupo" class="form-control" style="width:auto; min-width:120px;">
+                        <option value="">Grupos</option>
+                        @foreach (var grupo in grupos)
+                        {
+                            <option value="@grupo">@grupo</option>
+                        }
+                    </select>
+                    <select id="filtroCarrera" class="form-control" style="width:auto; min-width:120px;">
+                        <option value="">Carreras</option>
+                        @foreach (var carrera in carreras)
+                        {
+                            <option value="@carrera">@carrera</option>
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-8 text-right">
+                <button type="button" class="btn btn-success" data-toggle="modal" data-target="#reporteModal" style="margin-right: 10px;">
+                    <i class="fa fa-file-excel-o"></i> Generar reporte
+                </button>
+            </div>
+        </div>
+
+        <!-- Modal de Generar Reporte -->
+        <div class="modal fade" id="reporteModal" tabindex="-1" role="dialog" aria-labelledby="reporteModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="reporteModalLabel">
+                            <i class="fa fa-file-excel-o"></i> Generar Reporte
+                        </h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <h5><strong>Selecciona el tipo de reporte:</strong></h5>
+                                <div class="form-group">
+                                    <div class="radio">
+                                        <label>
+                                            <input type="radio" name="tipoReporte" value="excel" checked>
+                                            <i class="fa fa-file-excel-o text-success"></i> Descargar como Excel (.xlsx)
+                                        </label>
+                                    </div>
+                                    <div class="radio">
+                                        <label>
+                                            <input type="radio" name="tipoReporte" value="pdf">
+                                            <i class="fa fa-file-pdf-o text-danger"></i> Descargar como PDF
+                                        </label>
+                                    </div>
+                                    <div class="radio">
+                                        <label>
+                                            <input type="radio" name="tipoReporte" value="imprimir">
+                                            <i class="fa fa-print text-primary"></i> Imprimir directamente
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label><strong>Opciones adicionales:</strong></label>
+                                    <div class="checkbox">
+                                        <label>
+                                            <input type="checkbox" id="incluirFecha" checked>
+                                            Incluir fecha de generación
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                            <i class="fa fa-times"></i> Cancelar
+                        </button>
+                        <button type="button" class="btn btn-success" onclick="generarReporte()" style="background-color:#28a745; border-color:#28a745;">
+                            <i class="fa fa-download"></i> Generar Reporte
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de Detalles del Alumno -->
+        <div class="modal fade" id="detallesAlumnoModal" tabindex="-1" role="dialog" aria-labelledby="detallesAlumnoModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document" style="max-width: 900px;">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="detallesAlumnoModalLabel">
+                            <i class="fa fa-user"></i> Detalles del Alumno
+                        </h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body" style="padding: 30px;">
+                        <h2 class="nombre" id="nombreAlumno" style="font-weight: bold; color: #07846a; font-size: 200%; margin-bottom: 15px;"></h2>
+
+                        <div style="margin-bottom: 20px;">
+                            <label style="font-weight: bold;">Contacto</label>
+                            <p id="contactoAlumno"></p>
+                        </div>
+
+                        <div class="row" style="margin-bottom: 20px;">
+                            <div class="col-md-3">
+                                <label style="font-weight: bold;">Matrícula</label>
+                                <p id="matriculaAlumno"></p>
+                            </div>
+                            <div class="col-md-3">
+                                <label style="font-weight: bold;">Carrera</label>
+                                <p id="carreraAlumno"></p>
+                            </div>
+                            <div class="col-md-3">
+                                <label style="font-weight: bold;">Nivel</label>
+                                <p id="nivelAlumno"></p>
+                            </div>
+                            <div class="col-md-3">
+                                <label style="font-weight: bold;">Estado Actual</label>
+                                <div id="estadoContainer" style="position: relative;">
+                                    <div id="estadoChipActual" class="estado-chip" style="cursor: pointer; position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 120px;">
+                                        <span id="estadoTexto"></span>
+                                        <i class="fa fa-chevron-down" style="margin-left: 8px; font-size: 10px;"></i>
+                                    </div>
+                                    <div id="estadoDropdown" style="position: absolute; top: 100%; left: 0; z-index: 1000; background: white; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); display: none; min-width: 160px;">
+                                        <div class="estado-option" data-estado="1" style="padding: 10px 15px; cursor: pointer; border-bottom: 1px solid #eee;">
+                                            <div class="estado-chip estado-colocado" style="margin: 0; width: 100%; text-align: center;">Colocado</div>
+                                        </div>
+                                        <div class="estado-option" data-estado="2" style="padding: 10px 15px; cursor: pointer; border-bottom: 1px solid #eee;">
+                                            <div class="estado-chip estado-requiere-apoyo" style="margin: 0; width: 100%; text-align: center;">Requiere apoyo</div>
+                                        </div>
+                                        <div class="estado-option" data-estado="3" style="padding: 10px 15px; cursor: pointer;">
+                                            <div class="estado-chip estado-cuenta-propia" style="margin: 0; width: 100%; text-align: center;">Cuenta propia</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row" style="margin-bottom: 20px;">
+                            <div class="col-md-3">
+                                <label style="font-weight: bold;">Grado</label>
+                                <p id="gradoAlumno"></p>
+                            </div>
+                            <div class="col-md-3">
+                                <label style="font-weight: bold;">Grupo</label>
+                                <p id="grupoAlumno"></p>
+                            </div>
+                            <div class="col-md-3">
+                                <label style="font-weight: bold;">Año</label>
+                                <p id="añoAlumno"></p>
+                            </div>
+                            <div class="col-md-3">
+                                <label style="font-weight: bold;">Periodo</label>
+                                <p id="periodoAlumno"></p>
+                            </div>
+                        </div>
+
+                        <div class="row" style="margin-bottom: 30px;">
+                            <div class="col-md-4">
+                                <label style="font-weight: bold;">CV Español</label>
+                                <p id="cvEspañolAlumno"></p>
+                            </div>
+                            <div class="col-md-4">
+                                <label style="font-weight: bold;">CV Inglés</label>
+                                <p id="cvInglesAlumno"></p>
+                            </div>
+                            <div class="col-md-4">
+                                <label style="font-weight: bold;">Constancia IMSS</label>
+                                <p id="constanciaIMSSAlumno"></p>
+                            </div>
+                        </div>
+
+                        <!-- Sección de campos editables al final -->
+                        <div style="border-top: 2px solid #1ab192; padding-top: 25px; margin-top: 25px;">
+                            <h4 style="color: #1ab192; margin-bottom: 20px; font-weight: bold;">
+                                <i class="fa fa-edit"></i> Notas y más
+                            </h4>
+
+                            <div style="margin-bottom: 20px;">
+                                <label style="font-weight: bold; color: #07846a;">Empresa Asignada</label>
+                                <textarea id="empresasAlumno" class="form-control" rows="3"
+                                          style="margin-top: 5px; font-size: 14px; resize: vertical;"
+                                          placeholder="Ingresa la empresa donde está colocado el alumno..."></textarea>
+                            </div>
+
+                            <div style="margin-bottom: 20px;">
+                                <label style="font-weight: bold; color: #07846a;">Observaciones</label>
+                                <textarea id="observacionesAlumno" class="form-control" rows="2"
+                                          style="margin-top: 5px; font-size: 14px; resize: vertical;"
+                                          placeholder="Observaciones adicionales..."></textarea>
+                            </div>
+
+                            <div style="margin-bottom: 20px;">
+                                <label style="font-weight: bold; color: #07846a;">Notas Administrativas</label>
+                                <textarea id="notasAlumno" class="form-control" rows="4"
+                                          style="margin-top: 10px; font-size: 14px; resize: vertical;"
+                                          placeholder="Escribe las notas aquí... Se guardarán automáticamente mientras escribes."></textarea>
+                                <small class="text-muted" style="display: block; margin-top: 5px;">
+                                    <i class="fa fa-info-circle"></i> Las notas se guardan automáticamente mientras escribes
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                            <i class="fa fa-times"></i> Cerrar
+                        </button>
+                        <button type="button" class="btn btn-success" id="guardarCambiosModal" style="background-color:#1ab192; border-color:#1ab192;">
+                            <i class="fa fa-save"></i> Guardar Cambios
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chips de filtro por estado -->
+        <div style="margin: 20px 0;">
+            <span class="filter-chip active" data-filter="todos">
+                Todos
+            </span>
+            <span class="filter-chip" data-filter="requiere-apoyo">
+                Requiere apoyo
+            </span>
+            <span class="filter-chip" data-filter="cuenta-propia">
+                Cuenta propia
+            </span>
+            <span class="filter-chip" data-filter="colocado">
+                Colocado
+            </span>
+        </div>
+
+        <div class="table-responsive">
+            <table id="table_id" class="table" style="border-radius:5px;">
+                <thead style="color: white;">
+                    <tr style="text-align-last: center;">
+                        <th>Nombre</th>
+                        <th>Carrera</th>
+                        <th>Parque Industrial</th>
+                        <th>Teléfono</th>
+                        <th>Colonia</th>
+                        <th>Estado</th>
+                        <th></th>
+                        <th style="display:none;">Grado</th>
+                        <th style="display:none;">Grupo</th>
+                        <th style="display:none;">CarreraFiltro</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        // Ordenar los alumnos por prioridad de estado
+                        var alumnosOrdenados = Model.OrderBy(item =>
+                        {
+                            string estado = item.NombreEstado?.Trim().ToLower() ?? "";
+                            if (estado.Contains("con ayuda")) return 1; // Requiere apoyo - PRIMERA PRIORIDAD
+                            if (estado.Contains("sin ayuda")) return 2; // Cuenta propia - SEGUNDA PRIORIDAD
+                            if (estado.Contains("colocado")) return 3;  // Colocado - TERCERA PRIORIDAD
+                            return 4; // Otros estados - ÚLTIMA PRIORIDAD
+                        }).ThenBy(item => item.Paterno).ThenBy(item => item.Materno).ThenBy(item => item.Nombre);
+                    }
+
+                    @foreach (var item in alumnosOrdenados)
+                    {
+                        <tr onclick="mostrarDetallesModal(@item.IdSolicitud)" style="cursor: pointer;"
+                            data-nombre="@item.Nombre"
+                            data-paterno="@item.Paterno"
+                            data-materno="@item.Materno"
+                            data-username="@item.Username"
+                            data-correo="@item.CorreoElectronico"
+                            data-carrera="@item.Carrera"
+                            data-nivel="@item.NombreNivel"
+                            data-estado="@item.NombreEstado"
+                            data-id-estado="@item.IdEstado"
+                            data-preferencias="@item.Preferencias"
+                            data-parques="@item.ParquesSeleccionados"
+                            data-grado="@item.NombreGrado"
+                            data-grupo="@item.NombreGrupo"
+                            data-ano="@item.Año"
+                            data-periodo="@item.Periodo"
+                            data-observaciones="@item.Observaciones"
+                            data-notas="@(item.Notas ?? "")"
+                            data-cv-espanol="@item.CV_español_ruta"
+                            data-cv-ingles="@item.CV_ingles_ruta"
+                            data-constancia-imss="@item.Constancia_IMSS_ruta"
+                            data-celular="@(item.Celular ?? "")"
+                            data-telefono="@(item.Telefono ?? "")"
+                            data-colonia="@(item.NombreColonia ?? "")"
+                            data-ciudad="@(item.NombreCiudad ?? "")">
+
+                            <td>@item.Paterno @item.Materno @item.Nombre</td>
+                            <td>@item.Carrera</td>
+                            <td>@(!string.IsNullOrWhiteSpace(item.ParquesSeleccionados) ? item.ParquesSeleccionados : "No se han asignado parques")</td>
+                            <td>
+                                @{
+                                    string telefonos = "";
+                                    string celular = item.Celular ?? "";
+                                    string telefono = item.Telefono ?? "";
+
+                                    if (!string.IsNullOrEmpty(celular) && !string.IsNullOrEmpty(telefono))
+                                    {
+                                        telefonos = celular + ", " + telefono;
+                                    }
+                                    else if (!string.IsNullOrEmpty(celular))
+                                    {
+                                        telefonos = celular;
+                                    }
+                                    else if (!string.IsNullOrEmpty(telefono))
+                                    {
+                                        telefonos = telefono;
+                                    }
+                                    else
+                                    {
+                                        telefonos = "No disponible";
+                                    }
+                                }
+                                @telefonos
+                            </td>
+                            <td>
+                                @{
+                                    string coloniaInfo = "";
+                                    string colonia = item.NombreColonia ?? "";
+                                    string ciudad = item.NombreCiudad ?? "";
+
+                                    if (!string.IsNullOrEmpty(colonia) && !string.IsNullOrEmpty(ciudad))
+                                    {
+                                        coloniaInfo = colonia + ", " + ciudad;
+                                    }
+                                    else if (!string.IsNullOrEmpty(colonia))
+                                    {
+                                        coloniaInfo = colonia;
+                                    }
+                                    else if (!string.IsNullOrEmpty(ciudad))
+                                    {
+                                        coloniaInfo = ciudad;
+                                    }
+                                    else
+                                    {
+                                        coloniaInfo = "No disponible";
+                                    }
+                                }
+                                @coloniaInfo
+                            </td>
+                            <td>
+                                <!-- Debug: "@item.NombreEstado" -->
+                                @{
+                                    string estado = item.NombreEstado?.Trim().ToLower() ?? "";
+                                }
+
+                                @if (estado.Contains("colocado"))
+                                {
+                                    <span class="estado-chip" style="background-color: #D1FAE5 !important; color: #065F46 !important; padding: 6px 12px; border-radius: 20px; display: inline-block; font-weight: 600; font-size: 12px; white-space: nowrap;">Colocado</span>
+                                }
+                                else if (estado.Contains("con ayuda") || estado.Contains("con_ayuda"))
+                                {
+                                    <span class="estado-chip" style="background-color: #FEE2E2 !important; color: #991C1C !important; padding: 6px 12px; border-radius: 20px; display: inline-block; font-weight: 600; font-size: 12px; white-space: nowrap;">Requiere apoyo</span>
+                                }
+                                else if (estado.Contains("sin ayuda") || estado.Contains("sin_ayuda"))
+                                {
+                                    <span class="estado-chip" style="background-color: #E0F2FE !important; color: #3895CD !important; padding: 6px 12px; border-radius: 20px; display: inline-block; font-weight: 600; font-size: 12px; white-space: nowrap;">Cuenta propia</span>
+                                }
+                                else
+                                {
+                                    <span class="estado-chip" style="background-color: #F3F4F6 !important; color: #374151 !important; padding: 6px 12px; border-radius: 20px; display: inline-block; font-weight: 600; font-size: 12px; white-space: nowrap;">@item.NombreEstado [Debug: @estado]</span>
+                                }
+                            </td>
+                            <td onclick="event.stopPropagation();">
+                                <div class="actions-dropdown">
+                                    <button class="actions-button" onclick="toggleActionsMenu(event, @item.IdSolicitud)">
+                                        <i class="material-icons">more_vert</i>
+                                    </button>
+                                    <div class="actions-menu" id="actions-menu-@item.IdSolicitud">
+                                        <button class="action-item" onclick="mostrarDetallesModal(@item.IdSolicitud); closeActionsMenu(@item.IdSolicitud);">
+                                            <i class="material-icons">visibility</i>
+                                            Ver
+                                        </button>
+                                        <button class="action-item" onclick="editarSolicitud(@item.IdSolicitud)">
+                                            <i class="material-icons">edit</i>
+                                            Editar
+                                        </button>
+                                        <button class="action-item delete" onclick="mostrarModalEliminar(@item.IdSolicitud, '@item.Nombre', '@item.Paterno', '@item.Materno')">
+                                            <i class="material-icons">delete</i>
+                                            Eliminar
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Modal de confirmación de eliminación -->
+                                <div class="modal fade" id="eliminar-@item.IdSolicitud" role="dialog">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            <div class="modal-body">
+                                                <p>¿Desea eliminar la solicitud de @item.Nombre @item.Paterno @item.Materno?</p>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+                                                <form action="@Url.Action("SolicitudActions","Solicitud",new {op = 4 , ids = item.IdSolicitud })" method="post" style="display: inline;">
+                                                    <button class="btn btn-danger" type="submit">Eliminar</button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td style="display:none;">@item.NombreGrado</td>
+                            <td style="display:none;">@item.NombreGrupo</td>
+                            <td style="display:none;">@item.Carrera</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <!-- Elimina el total personalizado, ya que ahora se usa .dataTables_info para mostrarlo alineado -->
+        </div>
+    </div>
+</div>
+
+<!-- Modal de Edición de Solicitud -->
+<div class="modal fade" id="editarSolicitudModal" tabindex="-1" role="dialog" aria-labelledby="editarSolicitudModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header" style="background-color:#1ab192; color:white;">
+                <h4 class="modal-title" id="editarSolicitudModalLabel">
+                    <i class="fa fa-edit"></i> Editar Solicitud
+                </h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="editarSolicitudForm" method="post" action="@Url.Action("SolicitudActions", "Solicitud", new { op = 3 })">
+                <div class="modal-body">
+                    <h5 class="step-title">Estado</h5>
+                    <div class="line-dec"></div>
+                    <select class="form-control" name="IdEstado" id="edit_IdEstado" required>
+                        <option value="1">Colocado</option>
+                        <option value="2">En proceso (Con ayuda)</option>
+                        <option value="3">En proceso (Sin ayuda)</option>
+                    </select>
+
+                    <h5 class="step-title" style="margin-top:20px;">Empresa</h5>
+                    <div class="line-dec"></div>
+                    <textarea class="form-control" name="Preferencias" id="edit_Preferencias" rows="2" placeholder="Empresa asignada..."></textarea>
+
+                    <h5 class="step-title" style="margin-top:20px;">Observaciones</h5>
+                    <div class="line-dec"></div>
+                    <textarea class="form-control" name="Observaciones" id="edit_Observaciones" rows="2" placeholder="Observaciones..."></textarea>
+
+                    <!-- Solo el campo oculto necesario para identificar la solicitud -->
+                    <input type="hidden" name="IdSolicitud" id="edit_IdSolicitud" />
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        <i class="fa fa-times"></i> Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-success">
+                        <i class="fa fa-save"></i> Guardar Cambios
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var urlGenerarExcel = '@Url.Action("GenerarExcel", "Solicitud")';
+        var urlGenerarPDF = '@Url.Action("GenerarPDFDetallado", "Solicitud")';
+        var urlGenerarPDFImprimir = '@Url.Action("GenerarPDFDetalladoImprimir", "Solicitud")';
+        var urlActualizarNotas = '@Url.Action("ActualizarNotas", "Solicitud")';
+        var urlActualizarSolicitudCompleta = '@Url.Action("ActualizarSolicitudCompleta", "Solicitud")';
+        var urlDetallesAlumno = '@Url.Action("DetallesAlumno", "Solicitud")';
+        var urlEditarSolicitud = '@Url.Action("SolicitudActions", "Solicitud", new { op = 3 })';
+    </script>
+    <script src="~/Scripts/getSolicitudes.js"></script>
+}

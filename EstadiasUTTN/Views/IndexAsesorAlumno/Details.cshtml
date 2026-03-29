@@ -1,0 +1,63 @@
+﻿@model EstadiasUTTN.ViewModel.DetallesAsesor
+
+@{
+    ViewBag.Title = "Details";
+}
+<link href="~/Content/details_indexasesoralumno.css" rel="stylesheet" />
+
+<div class="wide-card">
+    <h2 class="titulo-seccion">Detalles del estudiante</h2>
+    <hr />
+
+    <div class="row detail-section">
+        <div class="col-sm-4 detail-item">
+            <h4><b>Nombre del Alumno</b></h4>
+            <p>@Html.DisplayFor(model => model.Nombre)</p>
+        </div>
+
+        <div class="col-sm-4 detail-item">
+            <h4><b>@Html.DisplayNameFor(model => model.Area)</b></h4>
+            <p>@Html.DisplayFor(model => model.Area)</p>
+        </div>
+
+        <div class="col-sm-4 detail-item">
+            <h4><b>Asesor Empresarial</b></h4>
+            <p>@Html.DisplayFor(model => model.NombreAsesor)</p>
+        </div>
+        <div class="col-sm-4 detail-item">
+            <h4><b>@Html.DisplayNameFor(model => model.Grado)</b></h4>
+            <p>@Html.DisplayFor(model => model.Grado)</p>
+        </div>
+
+        <div class="col-sm-4 detail-item">
+            <h4><b>@Html.DisplayNameFor(model => model.Grupo)</b></h4>
+            <p>@Html.DisplayFor(model => model.Grupo)</p>
+        </div>
+
+        <div class="col-sm-4 detail-item">
+            <h4><b>@Html.DisplayNameFor(model => model.Turno)</b></h4>
+            <p>@Html.DisplayFor(model => model.Turno)</p>
+        </div>
+    </div>
+    <div class="row detail-section">
+        <div class="col-sm-4 detail-item">
+            <h4><b>@Html.DisplayNameFor(model => model.Proyecto)</b></h4>
+            <p>@Html.DisplayFor(model => model.Proyecto)</p>
+        </div>
+
+        <div class="col-sm-4 detail-item">
+            <h4><b>@Html.DisplayNameFor(model => model.Objetivo)</b></h4>
+            <p>@Html.DisplayFor(model => model.Objetivo)</p>
+        </div>
+
+        <div class="col-sm-4 detail-item">
+            <h4><b>@Html.DisplayNameFor(model => model.Descripcion)</b></h4>
+            <p>@Html.DisplayFor(model => model.Descripcion)</p>
+        </div>
+    </div>
+
+</div>
+
+<a href="@Url.Action("Index")" class="back-circle" title="Regresar">
+    <div class="back-arrow"></div>
+</a>

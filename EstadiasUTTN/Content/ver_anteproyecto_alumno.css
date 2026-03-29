@@ -1,0 +1,99 @@
+﻿/* Estilos base para la tabla */
+.anteproyecto-table {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    width: 100%;
+}
+
+    .anteproyecto-table th {
+        background-color: #1ab192;
+        color: white;
+        text-align: left;
+        padding: 12px 15px;
+        font-weight: bold;
+    }
+
+    .anteproyecto-table td {
+        padding: 12px 15px;
+        border-bottom: 1px solid #ddd;
+        vertical-align: top;
+    }
+
+    .anteproyecto-table tr:hover {
+        background-color: #f5f5f5;
+    }
+
+/* Estilos para móviles */
+@media (max-width: 767px) {
+    .anteproyecto-table {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+        .anteproyecto-table thead {
+            display: none;
+        }
+
+        .anteproyecto-table tr {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 0;
+            background: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .anteproyecto-table td {
+            display: flex;
+            flex-direction: column;
+            text-align: left !important;
+            padding: 12px 15px;
+            font-size: 15px;
+            border: none;
+            border-bottom: 1px solid #eee;
+            word-break: break-word;
+            white-space: normal;
+            line-height: 1.6;
+        }
+
+            .anteproyecto-table td:last-child {
+                border-bottom: none;
+            }
+
+            .anteproyecto-table td::before {
+                content: attr(data-label);
+                font-weight: bold;
+                display: block;
+                margin-bottom: 8px;
+                color: #1ab192;
+                width: 100%;
+                font-size: 16px;
+            }
+
+        .anteproyecto-table .btn {
+            width: 100%;
+            margin-top: 10px;
+            padding: 10px;
+            font-size: 15px;
+        }
+
+        .anteproyecto-table td[data-label="Nombre"] {
+            padding: 15px;
+            line-height: 1.7;
+            font-size: 16px;
+            background-color: #f8f9fa;
+            border-left: 4px solid #1ab192;
+            order: -1;
+            margin-top: 0;
+        }
+
+    .long-text-container {
+        max-height: none;
+        overflow: visible;
+        padding: 0;
+    }
+}

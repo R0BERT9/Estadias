@@ -1,0 +1,123 @@
+﻿@model List<ProyectoIntegracion.Models.GestionUsuarios.Alumno>
+@{
+    ViewBag.Title = "Alumnos Vinculados";
+    var carreras = ViewBag.Carreras as List<EstadiasUTTN.Models.Carrera>;
+    int? selectedCarrera = ViewBag.SelectedCarrera as int?;
+    int usuarioPerfil = ViewBag.UsuarioPerfil != null ? (int)ViewBag.UsuarioPerfil : 0;
+    int usuarioArea = ViewBag.UsuarioArea != null ? (int)ViewBag.UsuarioArea : 0;
+    bool bloquearCarrera = (usuarioPerfil == 4) && (usuarioArea > 0);
+    int? selectedCarreraVal = selectedCarrera.HasValue ? selectedCarrera : (bloquearCarrera ? (int?)usuarioArea : null);
+}
+
+<link href="~/Content/AlumnosVinculados.css" rel="stylesheet" />
+
+<div class="preestadias">
+    <h2 class="pre-title">Alumnos Vinculados</h2>
+
+    @using (Html.BeginForm("AlumnosVinculados", "PreEstadias", FormMethod.Get, new { @class = "pre-filters", role = "form" }))
+    {
+        <div class="row">
+            <div class="col-md-3 form-group">
+                <label>Carrera</label>
+                @if (bloquearCarrera)
+                {
+                    <input type="text" class="form-control" value="@(carreras?.FirstOrDefault(c => c.IdArea == usuarioArea)?.Area ?? "")" disabled />
+                    <input type="hidden" name="idCarrera" value="@usuarioArea" />
+                }
+                else
+                {
+                    <select name="idCarrera" id="f_carrera" class="form-control">
+                        <option value="">-- Todas --</option>
+                        @if (carreras != null)
+                        {
+                            foreach (var c in carreras)
+                            {
+                                <option value="@c.IdArea" @(selectedCarreraVal.HasValue && selectedCarreraVal.Value == c.IdArea ? "selected" : "")>@c.Area</option>
+                            }
+                        }
+                    </select>
+                }
+            </div>
+            <div class="col-md-3 form-group">
+                <button type="submit" class="btn btn-primary"
+                        style="margin-top:24px;background-color:#1ab192; border-color:#18a184;">
+                    Filtrar
+                </button>
+            </div>
+        </div>
+    }
+
+    <div class="pre-table">
+        <div class="table-container table-responsive">
+            <table id="tablaAlumnos" class="table table-bordered table-striped table-condensed">
+                <thead>
+                    <tr>
+                        <th class="text-center">#</th>
+                        <th>Matrícula</th>
+                        <th>Nombre Completo</th>
+                        <th>Carrera</th>
+                        <th>Cuatrimestre</th>
+                        <th>Microsoft Identifier</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Count > 0)
+                    {
+                        foreach (var alumno in Model)
+                        {
+                            var nombreCompleto = string.Join(" ", new[] { alumno.ApellidoPaterno, alumno.ApellidoMaterno, alumno.Nombre }.Where(x => !string.IsNullOrWhiteSpace(x))); var carreraNombre = carreras?.FirstOrDefault(c => c.IdArea == alumno.IdCarrera)?.Area ?? "";
+                            <tr>
+                                <td class="text-center"></td>
+                                <td>@alumno.Matricula</td>
+                                <td>@nombreCompleto</td>
+                                <td>@carreraNombre</td>
+                                <td class="text-center">@(alumno.Cuatrimestre == 11 ? "10mo" : alumno.Cuatrimestre.ToString())</td>
+                                <td>@alumno.MicrosoftIdentifier</td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            var table = $('#tablaAlumnos').DataTable({
+                "pageLength": 30,
+                "lengthMenu": [[30, 50, 100], [30, 50, 100]],
+                "language": {
+                    "search": "Buscar:",
+                    "zeroRecords": "Sin registros correspondientes",
+                    "info": "Mostrando _START_ a _END_ de _TOTAL_ registros",
+                    "infoEmpty": "Mostrando 0 a 0 de 0 registros",
+                    "lengthMenu": "Mostrar",
+                    "paginate": {
+                        "first": "Primero",
+                        "last": "Ultimo",
+                        "next": "Siguiente",
+                        "previous": "Previo"
+                    },
+                    "aria": {
+                        "sortAscending": ": activar para ordenar la columna de manera ascendiente",
+                        "sortDescending": ": activar para ordenar la columna de manera descendente"
+                    }
+                },
+                "columnDefs": [{
+                    "searchable": false,
+                    "orderable": false,
+                    "targets": 0
+                }],
+                "order": [[1, 'asc']]
+            });
+            table.on('order.dt search.dt', function () {
+                table.column(0, { search: 'applied', order: 'applied' }).nodes().each(function (cell, i) {
+                    cell.innerHTML = i + 1;
+                });
+            }).draw();
+        });
+    </script>
+}

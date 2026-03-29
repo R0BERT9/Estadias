@@ -1,0 +1,114 @@
+﻿@model IEnumerable<EstadiasUTTN.Models.Asesor>
+@{
+    var carreras = ViewBag.Carreras as List<EstadiasUTTN.Models.Carrera> ?? new List<EstadiasUTTN.Models.Carrera>();
+}
+
+<link href="~/Content/asesores_index.css" rel="stylesheet" />
+<link href="~/Content/seg_coord_registro.css" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+
+
+<div class="container-fluid">
+    <h2>Alta de Asesores Acádemicos</h2>
+    <div class="row" style="margin-bottom: 10px;">
+        <div class="col-md-8">
+            <form method="get" action="@Url.Action("Index", "Asesores")">
+                <div class="search-bar-container">
+                    <input type="text" name="search" value="@ViewBag.Search" class="form-control" placeholder="Buscar por nombre...">
+                    <button type="submit" class="btn-search" title="Buscar">
+                        <i class="fa fa-search"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+        <div class="col-md-4 CrearAsesor" style="text-align:right;">
+            <a href="@Url.Action("Create", "Asesores")" class="btn-create align-items-center ">
+                <i class="fa fa-plus"></i> Agregar un nuevo asesor
+            </a>
+        </div>
+    </div>
+    <div class="asesores-table-container">
+        <table class="table table-striped" id="tblAsesores">
+            <thead>
+                <tr>
+                    <th>Nombre de Asesor Acádemico</th>
+                    <th>@Html.DisplayNameFor(model => model.Paterno)</th>
+                    <th>@Html.DisplayNameFor(model => model.Materno)</th>
+                    <th>@Html.DisplayNameFor(model => model.CorreoElectronico)</th>
+                    <th>@Html.DisplayNameFor(model => model.Telefono)</th>
+                    <th>@Html.DisplayNameFor(model => model.Carrera)</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => item.Nombre)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Paterno)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Materno)</td>
+                        <td>@Html.DisplayFor(modelItem => item.CorreoElectronico)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Telefono)</td>
+                        <td>@((carreras.FirstOrDefault(c => c.IdArea == item.IdArea)?.Area))</td>
+                        <td class="col-lg-2">
+                            <div class="btn-group d-flex flex-wrap" role="group">
+                                @Html.ActionLink(" ", "Edit", new { Id = item.IdAsesor }, new { @class = "btn btn-warning btn-sm glyphicon glyphicon-edit mb-1", @title = "Modificar" })
+                                @Html.ActionLink(" ", "Delete", new { id = item.IdAsesor }, new { @class = "btn btn-danger btn-sm glyphicon glyphicon-remove mb-1", @title = "Eliminar" })
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+  $(function () {
+  // valor inicial del buscador (seguro para JS)
+  var initialSearch = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.Search ?? ""));
+
+  var $searchInput = $('input[name="search"]');
+
+  var table = $('#tblAsesores').DataTable({
+    order: [[0, 'asc'], [1, 'asc']],      // Nombre, luego Paterno
+    pageLength: 10,
+    lengthMenu: [5, 10, 25, 50, 100],
+    columnDefs: [
+      { targets: 6, orderable: false, searchable: false } // Acciones
+    ],
+    language: {
+      decimal: "",
+      emptyTable: "No hay información disponible.",
+      info: "Mostrando _START_ a _END_ de _TOTAL_ registros",
+      infoEmpty: "Mostrando 0 a 0 de 0 registros",
+      infoFiltered: "(filtrado de _MAX_ registros totales)",
+      thousands: ",",
+      lengthMenu: "Mostrar _MENU_ registros",
+      loadingRecords: "Cargando...",
+      processing: "Procesando...",
+      search: "Buscar:",
+      zeroRecords: "Sin resultados",
+      paginate: { first: "Primero", last: "Último", next: "Siguiente", previous: "Anterior" }
+    },
+    autoWidth: false,     // respeta anchos CSS
+    responsive: false,    // evita reflujo/child-rows que cambian dimensiones
+    search: { search: initialSearch }
+  });
+
+  // Si llega prellenado desde el servidor, refleja en el input visual
+  if (initialSearch && !$searchInput.val()) {
+    $searchInput.val(initialSearch);
+  }
+
+  // Intercepta el submit y usa el filtro de DataTables (sin recargar)
+  $('form[action$="/Asesores/Index"]').on('submit', function (e) {
+    e.preventDefault();
+    table.search($searchInput.val()).draw();
+  });
+});
+</script>

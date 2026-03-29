@@ -1,0 +1,252 @@
+@model EstadiasUTTN.Models.ReporteDetallado
+@{
+    ViewBag.Title = "Reporte Detallado de Estadías - PDF";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Reporte Detallado de Estad&iacute;as por Carreras</title>
+    <style>
+        /* Usar DejaVu Sans (wkhtmltopdf) para soportar acentos y más glifos */
+        body {
+            font-family: "DejaVu Sans", Arial, Helvetica, sans-serif;
+            font-size: 12px;
+            margin: 20px;
+            line-height: 1.4;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #1ab192;
+            padding-bottom: 20px;
+        }
+
+        .header h1 {
+            color: #1ab192;
+            margin: 0;
+            font-size: 22px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .header h2 {
+            color: #333;
+            margin: 10px 0 5px 0;
+            font-size: 16px;
+            font-weight: normal;
+        }
+
+        .fecha-generacion {
+            text-align: right;
+            margin: 15px 0;
+            color: #666;
+            font-size: 10px;
+        }
+
+        .tabla-resumen {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0 30px 0;
+            background-color: #f8f9fa;
+        }
+
+        .tabla-resumen th {
+            background-color: #1ab192;
+            color: white;
+            padding: 12px 8px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .tabla-resumen td {
+            padding: 10px 8px;
+            text-align: center;
+            border: 1px solid #ddd;
+            font-weight: bold;
+        }
+
+        .tabla-resumen tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .seccion-carrera {
+            margin: 30px 0;
+            page-break-inside: avoid;
+        }
+
+        .titulo-carrera {
+            background-color: #1ab192;
+            color: white;
+            padding: 12px 15px;
+            font-size: 16px;
+            font-weight: bold;
+            margin: 0 0 15px 0;
+            border-radius: 5px;
+        }
+
+        .tabla-carrera {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0 25px 0; /* un poco más de separación */
+        }
+
+        .tabla-carrera th {
+            background-color: #e8f5f0;
+            color: #333;
+            padding: 8px;
+            text-align: center;
+            font-weight: bold;
+            border: 1px solid #1ab192;
+            font-size: 12px;
+        }
+
+        .tabla-carrera td {
+            padding: 6px 8px;
+            text-align: center;
+            border: 1px solid #ddd;
+            font-size: 11px;
+        }
+
+        .tabla-carrera tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .colocado {
+            background-color: #d4edda !important;
+            color: #155724;
+            font-weight: bold;
+        }
+
+        .pendiente {
+            background-color: #f8d7da !important;
+            color: #721c24;
+            font-weight: bold;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            font-size: 10px;
+            color: #666;
+            border-top: 1px solid #ddd;
+            padding-top: 10px;
+        }
+
+        .page-break {
+            page-break-before: always;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Universidad Tecnol&oacute;gica de Tamaulipas Norte</h1>
+        <h2>Reporte Detallado de Estad&iacute;as por Carreras</h2>
+    </div>
+
+    @if (Model.IncluirFecha)
+    {
+        <div class="fecha-generacion">
+            <strong>Fecha de generaci&oacute;n:</strong> @Model.FechaGeneracion.ToString("dddd, dd 'de' MMMM 'de' yyyy 'a las' HH:mm")
+        </div>
+    }
+
+    <!-- Título sin emojis -->
+    <h3 style="color: #1ab192; margin-bottom: 10px;">Resumen general por carreras</h3>
+
+    <table class="tabla-resumen">
+        <thead>
+            <tr>
+                <th>Carrera</th>
+                <th>Total de Alumnos</th>
+                <th>Colocados</th>
+                <th>Faltan</th>
+                <th>% Colocados</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var carrera in Model.DatosPorCarrera)
+            {
+                var porcentaje = carrera.TotalAlumnos > 0 ? (carrera.Colocados * 100.0 / carrera.TotalAlumnos) : 0;
+                <tr>
+                    <td style="text-align: left; font-weight: bold;">@carrera.NombreCarrera</td>
+                    <td>@carrera.TotalAlumnos</td>
+                    <td class="colocado">@carrera.Colocados</td>
+                    <td class="pendiente">@carrera.Faltan</td>
+                    <td>@porcentaje.ToString("F1")%</td>
+                </tr>
+            }
+            <tr style="background-color: #1ab192; color: white; font-weight: bold;">
+                <td>TOTAL GENERAL</td>
+                <td>@Model.TotalesGenerales.TotalAlumnos</td>
+                <td>@Model.TotalesGenerales.TotalColocados</td>
+                <td>@Model.TotalesGenerales.TotalFaltan</td>
+                <td>
+                    @{
+                        var porcentajeGeneral = Model.TotalesGenerales.TotalAlumnos > 0
+                            ? (Model.TotalesGenerales.TotalColocados * 100.0 / Model.TotalesGenerales.TotalAlumnos)
+                            : 0;
+                    }
+                    @porcentajeGeneral.ToString("F1")%
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    @foreach (var carrera in Model.DatosPorCarrera)
+    {
+        <div class="seccion-carrera page-break">
+            <div class="titulo-carrera">
+                Carrera: @carrera.NombreCarrera
+            </div>
+
+            <table class="tabla-carrera">
+                <thead>
+                    <tr>
+                        <th>Grado</th>
+                        <th>Grupo</th>
+                        <th>Total de Alumnos</th>
+                        <th>Colocados</th>
+                        <th>Faltan</th>
+                        <th>% Colocados</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var grupo in carrera.GradosYGrupos)
+                    {
+                        var porcentajeGrupo = grupo.TotalAlumnos > 0 ? (grupo.Colocados * 100.0 / grupo.TotalAlumnos) : 0;
+                        <tr>
+                            <td><strong>@grupo.Grado</strong></td>
+                            <td><strong>@grupo.Grupo</strong></td>
+                            <td>@grupo.TotalAlumnos</td>
+                            <td class="colocado">@grupo.Colocados</td>
+                            <td class="pendiente">@grupo.Faltan</td>
+                            <td>@porcentajeGrupo.ToString("F1")%</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    @if (Model.EsParaImprimir != true)
+    {
+        <div class="footer">
+            <p>
+                <strong>Universidad Tecnol&oacute;gica de Tamaulipas Norte</strong> |
+                Sistema de Gesti&oacute;n de Estad&iacute;as |
+                Reporte generado el @DateTime.Now.ToString("dd/MM/yyyy HH:mm")
+            </p>
+        </div>
+    }
+</body>
+</html>

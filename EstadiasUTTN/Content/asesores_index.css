@@ -1,0 +1,315 @@
+﻿/* Estilos generales y desktop */
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.btn-pdf {
+    background-color: #007bff !important;
+}
+
+    .btn-pdf:hover {
+        background-color: #0055CC !important;
+    }
+
+.table th {
+    background-color: #1ab192;
+    color: white;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 16px;
+    padding: 12px 8px;
+}
+
+.table td {
+    vertical-align: middle;
+    font-size: 15px;
+    padding: 10px 6px;
+    word-break: break-word;
+}
+
+/* Responsive: tabla con scroll horizontal */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Botones de acción */
+.btn-group .btn-sm {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    font-size: 16px;
+}
+
+.btn-group .btn-warning {
+    background-color: #f0ad4e;
+    border-color: #eea236;
+}
+
+.btn-group .btn-danger {
+    background-color: #d9534f;
+    border-color: #d43f3a;
+}
+
+.btn-group .btn-sm:hover {
+    transform: scale(1.1);
+    opacity: 0.9;
+}
+
+.glyphicon {
+    margin: 0;
+    font-size: 16px;
+    color: white;
+}
+
+/* Alineación central para toda la tabla */
+.table, .table th, .table td {
+    text-align: center;
+    vertical-align: middle !important;
+}
+
+    .table td.col-lg-2 {
+        white-space: nowrap;
+    }
+
+/* DataTables botones */
+.dt-buttons .btn {
+    margin-right: 5px;
+    margin-bottom: 5px;
+    padding: 7px 14px;
+    border-radius: 4px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+    .dt-buttons .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+.dt-buttons .btn-pdf {
+    background-color: #007bff !important;
+    color: white !important;
+    border: 1px solid #006fe6 !important;
+}
+
+    .dt-buttons .btn-pdf:hover {
+        background-color: #0055CC !important;
+    }
+
+.dt-buttons .btn i {
+    margin-right: 5px;
+}
+
+/* Mejoras para pantallas pequeñas */
+@media screen and (max-width: 991px) {
+    .table th, .table td {
+        font-size: 13px;
+        padding: 8px 4px;
+    }
+
+    .btn-group .btn-sm {
+        width: 30px;
+        height: 30px;
+        font-size: 14px;
+    }
+
+    .glyphicon {
+        font-size: 14px;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .container-fluid, .container {
+        padding-left: 5px;
+        padding-right: 5px;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+        .action-buttons p {
+            width: 100%;
+            margin-bottom: 0;
+        }
+
+    .table-responsive {
+        margin-bottom: 15px;
+    }
+
+    .table th, .table td {
+        font-size: 12px;
+        padding: 6px 2px;
+    }
+
+    .btn-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        justify-content: center;
+        margin-bottom: 5px;
+    }
+
+        .btn-group .btn-sm {
+            width: 28px;
+            height: 28px;
+            font-size: 12px;
+        }
+
+    .glyphicon {
+        font-size: 12px;
+    }
+    /* Opcional: celdas de acciones con scroll si hay muchos botones */
+    .table td.col-lg-2 {
+        min-width: 120px;
+        max-width: 180px;
+        overflow-x: auto;
+    }
+    /* Opcional: mejora el toque en móviles */
+    .btn, .btn-sm {
+        min-height: 36px;
+        min-width: 36px;
+    }
+    /* DataTables botones */
+    .dt-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+        .dt-buttons .btn {
+            font-size: 12px;
+            padding: 5px 8px;
+            margin-bottom: 8px;
+        }
+}
+
+/* ===== Tabla Asesores (fijar anchos y evitar saltos) ===== */
+#tblAsesores {
+    table-layout: fixed; /* columnas con ancho fijo */
+    width: 100%;
+}
+
+    /* 1) Nombre de Asesor Académico */
+    #tblAsesores th:nth-child(1),
+    #tblAsesores td:nth-child(1) {
+        width: 20%;
+    }
+
+    /* 2) Apellido Paterno */
+    #tblAsesores th:nth-child(2),
+    #tblAsesores td:nth-child(2) {
+        width: 14%;
+    }
+
+    /* 3) Apellido Materno */
+    #tblAsesores th:nth-child(3),
+    #tblAsesores td:nth-child(3) {
+        width: 14%;
+    }
+
+    /* 4) Correo Electrónico */
+    #tblAsesores th:nth-child(4),
+    #tblAsesores td:nth-child(4) {
+        width: 15%;
+    }
+
+    /* 5) Teléfono */
+    #tblAsesores th:nth-child(5),
+    #tblAsesores td:nth-child(5) {
+        width: 10%;
+    }
+
+    /* 6) Carrera */
+    #tblAsesores th:nth-child(6),
+    #tblAsesores td:nth-child(6) {
+        width: 14%;
+    }
+
+    /* 7) Acciones */
+    #tblAsesores th:nth-child(7),
+    #tblAsesores td:nth-child(7) {
+        width: 11%;
+    }
+
+    /* Encabezados: que SÍ se vea completo el texto y pueda hacer salto de línea */
+    #tblAsesores th {
+        white-space: normal; /* permite varias líneas */
+        overflow: visible; /* no recortar el contenido */
+        text-overflow: clip; /* sin “…” */
+    }
+
+    /* Celdas: sí recortamos con “…” para no romper el layout */
+    #tblAsesores td {
+        white-space: nowrap; /* una sola línea */
+        overflow: hidden;
+        text-overflow: inherit;
+    }
+
+        /* Los enlaces (correo) también con elipsis y sin romper layout */
+        #tblAsesores td a {
+            display: inline-block;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            vertical-align: middle;
+        }
+
+        /* Centrar acciones y evitar que crezcan */
+        #tblAsesores td:nth-child(7) .btn-group {
+            justify-content: center;
+        }
+
+
+/* Responsive: permite wrap en pantallas pequeñas */
+@media (max-width: 992px) {
+    #tblAsesores th, #tblAsesores td {
+        white-space: normal; /* ya no elipsis, deja hacer salto de línea */
+        text-overflow: clip;
+        word-break: break-word; /* mejor ajuste en móvil */
+    }
+}
+
+/* ===== Permitir que CORREO y CARRERA muestren todo su contenido ===== */
+
+/* Columna 4 = Correo Electrónico */
+#tblAsesores td:nth-child(4),
+#tblAsesores th:nth-child(4) {
+    white-space: normal !important; /* permite múltiples líneas */
+    overflow: visible !important; /* no recorta */
+    text-overflow: clip !important; /* sin “…” */
+    word-break: break-word; /* ajusta internamente */
+}
+
+/* Columna 6 = Carrera */
+#tblAsesores td:nth-child(6),
+#tblAsesores th:nth-child(6) {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    word-break: break-word;
+}
+
+.asesores-table-container {
+    width: 100%;
+    overflow-x: auto; /* scroll horizontal interno */
+    -webkit-overflow-scrolling: touch; /* scroll suave en móvil */
+}
+
+    /* Evitar que las columnas se aplasten demasiado */
+    .asesores-table-container table {
+        min-width: 900px; /* ajusta este valor si ves que sobra o falta espacio */
+    }

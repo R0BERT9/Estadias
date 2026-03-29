@@ -1,0 +1,145 @@
+﻿@model EstadiasUTTN.Models.CPA
+
+@{
+    ViewBag.Title = "Carta de presentación";
+
+    var periodoNombre = "";
+    var añoNombre = "";
+    if (ViewBag.Periodo != null)
+    {
+        foreach (var p in ViewBag.Periodo)
+        {
+            if (p.IdPeriodo == Model.IdPeriodo)
+            {
+                periodoNombre = p.Periodo;
+                break;
+            }
+        }
+    }
+    if (ViewBag.Año != null)
+    {
+        foreach (var a in ViewBag.Año)
+        {
+            if (a.IdAño == Model.IdAño)
+            {
+                añoNombre = a.Año;
+                break;
+            }
+        }
+    }
+}
+<link href="~/Content/carta_presentacion.css" rel="stylesheet" />
+
+<div class="container body-content">
+    <h2>Carta de presentación</h2>
+    <h4>Ingrese los datos para la generación de tu carta de presentación.</h4>
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.IdCPA)
+
+        <hr />
+        <div class="form-pair">
+            <div class="form-group">
+                @Html.LabelFor(m => m.Nombre, "Nombre del alumno")
+                @Html.TextBoxFor(m => m.Nombre, new { @class = "form-control text-box single-line", style = "text-transform:uppercase" })
+                @Html.ValidationMessageFor(m => m.Nombre, "", new { @class = "text-danger" })
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.IdArea, "Área")
+                @Html.DropDownListFor(m => m.IdArea, new SelectList(ViewBag.Area, "IdArea", "nombre"), "Selecciona un área", new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.IdArea, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-pair">
+            <div class="form-group">
+                @Html.LabelFor(m => m.IdGrado, "Grado")
+                @Html.DropDownListFor(m => m.IdGrado, new SelectList(ViewBag.Grado, "IdGrado", "grado"), "Selecciona un grado", new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.IdGrado, "", new { @class = "text-danger" })
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.IdGrupo, "Grupo")
+                @Html.DropDownListFor(m => m.IdGrupo, new SelectList(ViewBag.Grupo, "IdGrupo", "grupo"), "Selecciona un grupo", new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.IdGrupo, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-pair">
+            <div class="form-group">
+                @Html.LabelFor(m => m.IdTurno, "Turno")
+                @Html.DropDownListFor(m => m.IdTurno, new SelectList(ViewBag.Turno, "IdTurno", "turno"), "Selecciona un turno", new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.IdTurno, "", new { @class = "text-danger" })
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.IdUsuario, "Matrícula")
+                @Html.TextBoxFor(m => m.IdUsuario, new { @class = "form-control text-box single-line", style = "text-transform:uppercase" })
+                @Html.ValidationMessageFor(m => m.IdUsuario, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-pair">
+            <div class="form-group">
+                @Html.LabelFor(m => m.Celular, "Celular")
+                @Html.TextBoxFor(m => m.Celular, new { @class = "form-control text-box single-line", placeholder = "8991002030" })
+                @Html.ValidationMessageFor(m => m.Celular, "", new { @class = "text-danger" })
+                <h6 style="color:#a94442;"><i>10 dígitos</i></h6>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.Telefono, "Teléfono de Casa")
+                @Html.TextBoxFor(m => m.Telefono, new { @class = "form-control text-box single-line", placeholder = "8991002031" })
+                @Html.ValidationMessageFor(m => m.Telefono, "", new { @class = "text-danger" })
+                <h6 style="color:#a94442;"><i>10 dígitos, en caso de no tener colocar N/A</i></h6>
+            </div>
+        </div>
+        <div class="form-pair">
+            <div class="form-group">
+                @Html.LabelFor(m => m.NSS, "Número de Seguro Social")
+                @Html.TextBoxFor(m => m.NSS, new { @class = "form-control text-box single-line", style = "text-transform:uppercase" })
+                @Html.ValidationMessageFor(m => m.NSS, "", new { @class = "text-danger" })
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.CURP, "CURP")
+                @Html.TextBoxFor(m => m.CURP, new { @class = "form-control text-box single-line", style = "text-transform:uppercase" })
+                @Html.ValidationMessageFor(m => m.CURP, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-pair">
+            <div class="form-group">
+                @Html.LabelFor(m => m.CorreoElectronico, "Correo Institucional")
+                @Html.TextBoxFor(m => m.CorreoElectronico, new { @class = "form-control text-box single-line", style = "text-transform:uppercase" })
+                @Html.ValidationMessageFor(m => m.CorreoElectronico, "", new { @class = "text-danger" })
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.IdPeriodo, "Periodo")
+                @Html.DropDownListFor(m => m.IdPeriodo, new SelectList(ViewBag.Periodo, "IdPeriodo", "Periodo", Model.IdPeriodo), "Selecciona un periodo", new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.IdPeriodo, "", new { @class = "text-danger" })
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.IdAño, "Año")
+                @Html.DropDownListFor(m => m.IdAño, new SelectList(ViewBag.Año, "IdAño", "Año", Model.IdAño), "Selecciona un año", new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.IdAño, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <hr />
+        <div class="form-pair">
+            <div class="form-group">
+                @Html.LabelFor(m => m.NombreEmpresa, "Nombre de la empresa")
+                @Html.TextBoxFor(m => m.NombreEmpresa, new { @class = "form-control text-box single-line", style = "text-transform:uppercase" })
+                @Html.ValidationMessageFor(m => m.NombreEmpresa, "", new { @class = "text-danger" })
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.NombreEmpresario, "Nombre del Encargado")
+                @Html.TextBoxFor(m => m.NombreEmpresario, new { @class = "form-control text-box single-line", style = "text-transform:uppercase" })
+                @Html.ValidationMessageFor(m => m.NombreEmpresario, "", new { @class = "text-danger" })
+                <h6 style="color:#a94442;"><i>Iniciar con la abreviatura correcta Lic ó Ing.</i></h6>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.PuestoEmpresario, "Puesto del Encargado")
+                @Html.TextBoxFor(m => m.PuestoEmpresario, new { @class = "form-control text-box single-line", style = "text-transform:uppercase" })
+                @Html.ValidationMessageFor(m => m.PuestoEmpresario, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <hr />
+        <div class="form-group" style="text-align: center;">
+            <input type="submit" value="Generar carta" class="btn-generar" />
+        </div>
+    }
+</div>

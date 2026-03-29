@@ -1,0 +1,96 @@
+﻿﻿﻿
+@{
+    ViewBag.Title = "EstadiasIng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .body-content {
+        width: 100%;
+        padding: 0;
+    }
+
+    .btn-outline-danger {
+        border: 1px solid rgb(219, 75, 75);
+        border-radius: 100px;
+        background-color: transparent;
+        color: rgb(219, 75, 75);
+        font-size: 1.8vh;
+        margin-inline: 15px;
+    }
+
+        .btn-outline-danger:hover {
+            background-color: rgb(219, 75, 75);
+            color: white;
+        }
+
+    .btn-outline-dark {
+        border: 1px solid black;
+        border-radius: 100px;
+        background-color: transparent;
+        color: black;
+        font-size: 1.5vh;
+    }
+
+        .btn-outline-dark:hover {
+            background-color: darkgray;
+            color: white;
+        }
+
+    .return {
+        color: black;
+    }
+</style>
+<div class="intento" style="
+    margin-block: 20px;
+    background-color: lightgray;
+">
+    <div style="margin-inline: 7vw;display: ruby-text;">
+        @*<button class="btn btn-outline-dark" style="position: relative; justify-self: left;">Inicio <span class="glyphicon glyphicon-home" aria-hidden="true"></span></button>
+        <div style="padding-block: 10px; position: relative;justify-self: right; display:flex;">
+            <h4 style="font-size: 1.5vh;">Hola, Vinculador </h4><button class="btn btn-outline-danger">Cerrar Sesion</button>
+        </div>*@
+        <div class="card" style="
+    background-color: white;
+    padding-block: 8vw;
+    margin-inline: -7vw;
+    padding-inline: 13vw;
+">
+            <div class="row" style="
+    position: relative;
+    bottom: 4vw;
+    left: -1.3vh;
+">
+                <div>
+                    <a class="return" href="@Url.Action("SeguimientoEstadias", "Solicitud")"><span class="glyphicon glyphicon-chevron-left"></span>Regresar</a>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-4 mx-2">
+                    <a href="@Url.Action("AssignValueIde3", "Solicitud")" class="thumbnail" style="min-height: 47vh; box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, 0.2);">
+                        <img src="../images/college-students.png" alt="Alumnos_TSU" style="width: 50vw;">
+                        <div class="caption">
+                            <h3 style="text-align: center; font-weight: bold; font-size: 2.8vh;">En Proceso (por su cuenta)</h3>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-xs-12 col-sm-4 mx-2">
+                    <a href="@Url.Action("AssignValueIde2", "Solicitud")" class="thumbnail" style="min-height: 47vh; box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, 0.2);">
+                        <img src="../images/college-students.png" alt="Alumnos_TSU" style="width: 50vw;">
+                        <div class="caption">
+                            <h3 style="text-align: center; font-weight: bold; font-size: 2.8vh;">En proceso (con ayuda)</h3>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-xs-12 col-sm-4 mx-2">
+                    <a href="@Url.Action("AssignValueIde1", "Solicitud")" class="thumbnail" style="min-height: 47vh; box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, 0.2);">
+                        <img src="../images/college-students.png" alt="Alumnos_TSU" style="width: 50vw;">
+                        <div class="caption">
+                            <h3 style="text-align: center; font-weight: bold; font-size: 2.8vh;">Colocados</h3>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div></div>

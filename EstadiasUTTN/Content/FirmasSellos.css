@@ -1,0 +1,294 @@
+﻿/* Tamaño del modal de firmas/sellos */
+.modal-firmas-dialog {
+    width: 800px; /* un poco más chico que el default lg */
+    max-width: 95%;
+}
+
+@media (max-width: 900px) {
+    .modal-firmas-dialog {
+        width: 95%;
+    }
+}
+
+/* Header verde institucional */
+.modal-firmas .modal-header {
+    background-color: #1ab192;
+    color: #fff;
+    border-bottom: none;
+    padding: 12px 20px;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+}
+
+.modal-firmas .modal-title {
+    color: #fff !important;
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Cuerpo del modal */
+.modal-firmas .modal-body {
+    padding: 20px;
+}
+
+    /* Labels */
+    .modal-firmas .modal-body label {
+        font-weight: 600;
+        color: #333;
+        margin-top: 10px;
+        margin-bottom: 4px;
+        display: block;
+    }
+
+/* Inputs */
+.modal-firmas .form-control {
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    box-shadow: none;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+    .modal-firmas .form-control:focus {
+        border-color: #1ab192;
+        box-shadow: 0 0 0 2px rgba(26,177,146,0.2);
+    }
+
+.modal-firmas input[readonly] {
+    background-color: #f4f4f4;
+}
+
+/* Separadores */
+.modal-firmas hr {
+    border: 0;
+    border-top: 1px solid #e4e4e4;
+    margin: 18px 0;
+}
+
+/* Footer */
+.modal-firmas .modal-footer {
+    border-top: 1px solid #e4e4e4;
+    padding: 12px 20px;
+    background-color: #fafafa;
+}
+
+.modal-firmas .form-group-activo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 26px; /* para alinearlo con el select de Área */
+}
+
+.modal-firmas .activo-box {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 6px 12px;
+    background-color: #f9f9f9;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.modal-firmas .activo-text {
+    font-weight: 600;
+    margin: 0;
+}
+
+/* (ya los tienes, pero los dejo por claridad) */
+.modal-firmas .switch {
+    position: relative;
+    display: inline-block;
+    width: 46px;
+    height: 24px;
+}
+
+    .modal-firmas .switch input {
+        display: none;
+    }
+
+.modal-firmas .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .2s;
+    border-radius: 24px;
+}
+
+    .modal-firmas .slider:before {
+        position: absolute;
+        content: "";
+        height: 18px;
+        width: 18px;
+        left: 3px;
+        bottom: 3px;
+        background-color: #fff;
+        transition: .2s;
+        border-radius: 50%;
+    }
+
+.modal-firmas .switch input:checked + .slider {
+    background-color: #1ab192;
+}
+
+    .modal-firmas .switch input:checked + .slider:before {
+        transform: translateX(22px);
+    }
+
+
+.btn-uttn {
+    background-color: #1ab192 !important;
+    border-color: #179d82 !important;
+    color: white !important;
+}
+
+    .btn-uttn:hover {
+        background-color: #159b7e !important;
+        border-color: #128a71 !important;
+    }
+
+.btn-editar {
+    background-color: #1ab192;
+    border-color: #1ab192;
+    color: #fff;
+    padding: 6px 14px;
+    font-size: 14px;
+}
+
+    .btn-editar:hover {
+        background-color: #169e82;
+        border-color: #169e82;
+        color: #fff;
+    }
+
+/* ============================
+   Tabla responsive (scroll lateral)
+   ============================ */
+
+.firmas-table-container {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch; /* scroll suave en móvil */
+}
+
+    /* Evitar que las columnas se "aplasten" demasiado en pantallas pequeñas */
+    .firmas-table-container table {
+        min-width: 800px; /* puedes subir o bajar este valor según lo que veas mejor */
+    }
+
+/* Ajustes de controles de DataTables en pantallas pequeñas */
+@media (max-width: 768px) {
+
+    /* Botón Nuevo registro ocupar ancho completo en móvil */
+    #btnNuevo {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    /* Controles "Mostrar X registros" y "Buscar" uno debajo de otro */
+    .dataTables_length,
+    .dataTables_filter {
+        float: none !important;
+        text-align: left;
+        margin-bottom: 8px;
+    }
+
+        .dataTables_filter input {
+            width: 100%;
+            max-width: 260px;
+        }
+}
+
+/* ============================
+   Vista previa de carta
+   ============================ */
+
+.preview-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* Vista previa de carta RESPONSIVA */
+.preview-carta {
+    position: relative;
+    width: 100%; /* ocupa todo el ancho disponible */
+    max-width: 800px; /* límite cómodo en escritorio */
+    aspect-ratio: 216 / 279; /* proporción de hoja carta (21.6 x 27.9 cm) */
+    margin: 0 auto;
+    background-repeat: no-repeat;
+    background-size: contain; /* que se vea completa dentro del contenedor */
+    background-position: top center;
+    overflow: hidden;
+    border: 1px solid #ddd;
+}
+
+
+
+
+
+/* Firma y sello colocados encima */
+.preview-item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    /* el JS ya se encargará de cambiar top/left/height */
+}
+
+/* En pantallas pequeñas, hacerla un poco más compacta */
+@media (max-width: 768px) {
+    .preview-carta {
+        width: 100%;
+    }
+}
+
+/* Línea donde va la firma en la vista previa */
+.preview-linea-firma {
+    position: absolute;
+    /* mismas coordenadas que en el PrintView (puedes ajustarlas si quieres afinar) */
+    top: 20.5cm;
+    left: 4.5cm;
+    width: 12.5cm;
+    border-top: 1px solid #595959;
+    pointer-events: none; /* para que no estorbe clicks en la firma */
+}
+
+/* Nota de advertencia bajo la vista previa */
+.modal-firmas .preview-note {
+    display: inline-block;
+    background-color: #fff3cd; /* amarillo suave tipo alert-warning */
+    color: #856404; /* texto marrón */
+    border: 1px solid #ffeeba;
+    border-left-width: 4px;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+/* Columnas Fija para Firma y Sello */
+#tblFirmasSellos {
+    table-layout: fixed; /* respeta los widths que definamos */
+}
+
+    #tblFirmasSellos th:nth-child(3),
+    #tblFirmasSellos td:nth-child(3),
+    #tblFirmasSellos th:nth-child(4),
+    #tblFirmasSellos td:nth-child(4) {
+        width: 110px; /* ajusta a gusto: 90–130px */
+        max-width: 110px;
+        text-align: center;
+    }
+
+/* Miniaturas de firma y sello dentro de la celda fija */
+.img-firma-sello {
+    display: block;
+    max-width: 100%; /* nunca excede el ancho de la celda */
+    max-height: 50px; /* alto máximo visible */
+    height: auto;
+    margin: 0 auto; /* centrada */
+    object-fit: contain;
+}

@@ -1,0 +1,193 @@
+﻿@model IEnumerable<EstadiasUTTNCore.ViewModel.IndexValidacion>
+
+@{
+    ViewBag.Title = "Alumnos Validados";
+}
+
+<link href="~/Content/busqueda_alumno_validacipn.css" rel="stylesheet" />
+
+<style>
+    :after, :before {
+        box-sizing: border-box;
+    }
+
+    a {
+        color: #337ab7;
+        text-decoration: none;
+    }
+
+    i {
+        margin-bottom: 4px;
+    }
+
+    /* Botones base (puedes dejarlo igual si ya lo usas en otros lados) */
+    .btn {
+        display: inline-block;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.42857143;
+        text-align: center;
+        white-space: nowrap;
+        vertical-align: middle;
+        cursor: pointer;
+        user-select: none;
+        background-image: none;
+        border: 1px solid transparent;
+    }
+
+    /* Estilo específico para los botones de DataTables */
+    .btn-app {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 26px;
+        margin-right: 12px;
+        font-size: 15px;
+        font-weight: 600;
+        border-radius: 4px;
+        border: none;
+        background-color: #1ab192 !important;
+        color: #fff !important;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.16);
+        text-transform: none;
+        min-width: 130px; /* 👈 AUMENTA EL ANCHO MÍNIMO */
+    }
+
+
+        /* Icono dentro del botón */
+        .btn-app i,
+        .btn-app .fa,
+        .btn-app .glyphicon,
+        .btn-app .ion {
+            display: inline-block; /* <-- ya NO block */
+            margin-right: 8px; /* separación icono-texto */
+            font-size: 12px;
+        }
+
+    /* Último botón sin margen extra */
+    .dt-buttons .btn-app:last-child {
+        margin-right: 0;
+    }
+
+    /* Ya no necesitas colores distintos, pero si quieres puedes mantenerlos así: */
+    .excel,
+    .imprimir,
+    .barras {
+        background-color: #1ab192 !important;
+    }
+
+
+
+
+    .selectTable {
+        height: 40px;
+        float: right;
+    }
+
+    div.dataTables_wrapper div.dataTables_filter {
+        text-align: left;
+        margin-top: 15px;
+    }
+
+    .titulo-tabla {
+        color: #606263;
+        text-align: center;
+        margin-top: 15px;
+        margin-bottom: 15px;
+        font-weight: bold;
+    }
+
+    .inline {
+        display: inline-block;
+        padding: 0;
+    }
+
+    /* Que los botones ocupen toda la fila */
+    .dataTables_wrapper .dt-buttons {
+        float: left;
+        width: 100%;
+        margin-bottom: 10px; /* separación con el "Mostrar X registros" */
+    }
+
+    /* Que el "Mostrar X registros" baje a la siguiente línea */
+    .dataTables_wrapper .dataTables_length {
+        clear: both;
+    }
+</style>
+
+<div class="container-fluid">
+    <h2>Alumnos Validados</h2>
+    <h4>
+        A continuación se genera una lista con los alumnos que han finalizado correctamente su proceso de estadías.
+    </h4>
+    <br />
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered" id="TablaCPAS">
+            <thead>
+                <tr>
+                    <th>Matrícula</th>
+                    <th>Nombre del Alumno</th>
+                    <th>Grado</th>
+                    <th>Grupo</th>
+                    <th>Carrera</th>
+                    <th>Turno</th>
+                    <th>Proyecto</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Matricula</td>
+                            <td>@item.Nombre</td>
+                            <td>@item.Grado</td>
+                            <td>@item.Grupo</td>
+                            <td>@item.Area</td>
+                            <td>@item.Turno</td>
+                            <td>@item.Proyecto</td>
+                        </tr>
+                    }
+                }
+
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            $('#TablaCPAS').DataTable({
+                ordering: true,
+                language: {
+                    url: "//cdn.datatables.net/plug-ins/1.10.16/i18n/Spanish.json",
+                    emptyTable: "No hay registros para mostrar."
+                },
+                dom: '<"top"B>lfrtip',
+                lengthMenu: [[10, 25, 50, -1], [10, 25, 50, "Todos"]],
+                buttons: [
+                    {
+                        extend: 'excelHtml5',
+                        text: '<i class="fa fa-file-excel-o"></i> Excel',
+                        title: 'Desarrollo Tecnológico Estancias y Estadias',
+                        titleAttr: 'Exportar a Excel',
+                        className: 'btn btn-app export excel',
+                        exportOptions: { columns: [0, 1, 2, 3, 4, 5, 6] }
+                    },
+                    {
+                        extend: 'print',
+                        text: '<i class="fa fa-print"></i> Imprimir',
+                        title: 'Desarrollo Tecnológico Estancias y Estadias',
+                        titleAttr: 'Imprimir',
+                        className: 'btn btn-app export imprimir',
+                        exportOptions: { columns: [0, 1, 2, 3, 4, 5, 6] }
+                    }
+                ]
+            });
+
+        });
+    </script>
+
+}

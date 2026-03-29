@@ -1,0 +1,37 @@
+﻿
+@{
+    ViewBag.Title = "Iniciar Sesión";
+}
+<div class="row">
+    <div class="col-md-4 col-sm-3">&nbsp;</div>
+    <div class="col-md-4 col-sm-6">
+        <form id="form1" method="post">
+            <br />
+            <div align='center'>
+                <h2>Iniciar sesión</h2>
+            </div>
+            <hr />
+            <label class="control-label">Matrícula:</label>
+            <input type="text" class="form-control" id="Username" name="Username" required />
+            <br />
+            <label class="control-label">Contraseña:</label>
+            <input type="password" class="form-control" id="Password" name="Contraseña" required />
+            <hr />
+            <div align='center'>
+                <input type="submit" class="btn  btn-primary" value="Iniciar Sesión" style="background-color:#1ab192; border-color:transparent;" />
+            </div>
+            <hr />
+            <div align='center'>
+                @Html.ActionLink("Recuperar Contraseña", "Recovery", null, new { @class = "btn btn-default" })
+                @*<input type="button" onclick="" class="btn  btn-default" value="Recuperar Contraseña" style="background-color:#1ab192; border-color:transparent;" />*@
+            </div>
+            <hr />
+            @if (ViewBag.Message != null)
+            {
+                <div class="alert alert-warning">
+                    @ViewBag.Message
+                </div>
+            }
+        </form>
+    </div>
+</div>

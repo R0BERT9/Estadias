@@ -1,0 +1,487 @@
+@model IEnumerable<EstadiasUTTNCore.Models.FirmaSelloArea>
+
+<link rel="stylesheet" href="~/Content/FirmasSellos.css" />
+
+@{
+    ViewBag.Title = "Firmas y Sellos por área / carrera";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    // Usamos la tabla Carrera
+    var carreras = ViewBag.Carreras as List<EstadiasUTTNCore.Models.Carrera>
+                   ?? new List<EstadiasUTTNCore.Models.Carrera>();
+
+    Func<int, string> nombreCarrera = id =>
+    {
+        var c = carreras.FirstOrDefault(x => x.IdArea == id);
+        return c != null ? c.Area : id.ToString();   // Area = "Tecnologías de la Información", etc.
+    };
+}
+
+<h2 class="page-title">Firmas y sellos de cartas por área / carrera</h2>
+
+<p class="text-muted">
+    Desde este módulo el Máster puede configurar qué firma y qué sello se usan
+    en las cartas de presentación con firma para cada área/carrera.
+</p>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div id="alertMensaje" class="alert alert-success">@TempData["Mensaje"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div id="alertError" class="alert alert-danger">@TempData["Error"]</div>
+}
+
+@if (TempData["ModelErrors"] != null)
+{
+    var errs = TempData["ModelErrors"] as List<string>;
+    if (errs != null && errs.Any())
+    {
+        <div class="alert alert-warning">
+            <b>Detalle de errores de validación (diagnóstico):</b>
+            <ul>
+                @foreach (var e in errs)
+                {
+                    <li>@e</li>
+                }
+            </ul>
+        </div>
+    }
+}
+
+<div class="mb-3">
+    <button class="btn btn-uttn" id="btnNuevo">
+        <i class="fa fa-plus"></i> Nuevo registro
+    </button>
+</div>
+
+<div class="table-responsive">
+    <div class="firmas-table-container">
+        <table class="table table-striped table-bordered" id="tblFirmasSellos">
+            <thead>
+                <tr>
+                    <th>Id Área</th>
+                    <th>Área / Carrera</th>
+                    <th>Firma</th>
+                    <th>Sello</th>
+                    <th>Firma (top / left / alto)</th>
+                    <th>Sello (top / left / alto)</th>
+                    <th>Activo</th>
+                    <th>Última modificación</th>
+                    <th>Usuario</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.IdArea</td>
+                        <td>@nombreCarrera(item.IdArea)</td>
+
+                        <td>
+                            @if (!string.IsNullOrEmpty(item.RutaFirma))
+                            {
+                                var firmaSrc = Url.Content(item.RutaFirma)
+                                               + "?v=" + item.UltimaModificacion.Ticks;
+
+                                <img src="@firmaSrc"
+                                     alt="Firma @nombreCarrera(item.IdArea)"
+                                     class="img-firma-sello" />
+                            }
+                            else
+                            {
+                                <span class="text-muted">Sin firma</span>
+                            }
+                        </td>
+
+
+                        <td>
+                            @if (!string.IsNullOrEmpty(item.RutaSello))
+                            {
+                                var selloSrc = Url.Content(item.RutaSello)
+                                               + "?v=" + item.UltimaModificacion.Ticks;
+
+                                <img src="@selloSrc"
+                                     alt="Sello @nombreCarrera(item.IdArea)"
+                                     class="img-firma-sello" />
+                            }
+                            else
+                            {
+                                <span class="text-muted">Sin sello</span>
+                            }
+                        </td>
+
+
+                        <td>@item.FirmaTop / @item.FirmaLeft / @item.FirmaHeight</td>
+                        <td>@item.SelloTop / @item.SelloLeft / @item.SelloHeight</td>
+
+                        <td>
+                            @if (item.Activo)
+                            {
+                                <span class="label label-success">Activo</span>
+                            }
+                            else
+                            {
+                                <span class="label label-default">Inactivo</span>
+                            }
+                        </td>
+
+                        <td>@item.UltimaModificacion.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@item.UsuarioModifico</td>
+
+                        <td>
+                            <button class="btn btn-editar btn-sm btnEditar"
+                                    data-idarea="@item.IdArea">
+                                Editar
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ============= MODAL NUEVO ============= -->
+<div class="modal fade" id="modalNuevo" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-firmas-dialog">
+        <div class="modal-content modal-firmas">
+
+            <form id="formNuevo" method="post" enctype="multipart/form-data"
+                  action="@Url.Action("Guardar","FirmaSelloArea")">
+
+                @Html.AntiForgeryToken()
+
+                <div class="modal-header">
+                    <h4 class="modal-title">Nueva configuración de firma y sello</h4>
+                </div>
+
+                <div class="modal-body">
+
+                    <input type="hidden" id="IdFirmaSelloNuevo" name="IdFirmaSello" value="0" />
+                    <div id="msgErrorModalNuevo" class="alert alert-danger" style="display:none;"></div>
+
+                    <!-- Área / Carrera + Activo en la misma fila -->
+                    <div class="row">
+                        <div class="col-md-9">
+                            <div class="form-group">
+                                <label for="IdAreaNuevo">Área / Carrera</label>
+                                <select class="form-control" id="IdAreaNuevo" name="IdArea">
+                                    @foreach (var c in carreras)
+                                    {
+                                        <option value="@c.IdArea">@c.Area</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group form-group-activo">
+                                <div class="activo-box">
+                                    <label for="ActivoNuevo" class="activo-text">Activo</label>
+                                    <!-- hidden para enviar false si no se marca -->
+                                    <input type="hidden" name="Activo" value="false" />
+                                    <label class="switch">
+                                        <input type="checkbox"
+                                               id="ActivoNuevo"
+                                               name="Activo"
+                                               value="true"
+                                               checked="checked" />
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <hr />
+
+                    <!-- Firma y Sello lado a lado -->
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="archivoFirmaNuevo">Firma (solo archivo png)</label>
+                                <input type="file" name="archivoFirma" id="archivoFirmaNuevo" class="form-control" accept="image/png" />
+                                <img id="previewFirmaNuevo"
+                                     alt="Vista previa firma"
+                                     style="margin-top:8px;max-height:120px;display:none;" />
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="archivoSelloNuevo">Sello (solo archivo png)</label>
+                                <input type="file" name="archivoSello" id="archivoSelloNuevo" class="form-control" accept="image/png" />
+                                <img id="previewSelloNuevo"
+                                     alt="Vista previa sello"
+                                     style="margin-top:8px;max-height:120px;display:none;" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <!-- Coordenadas firma -->
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="FirmaTopNuevo">Firma Top</label>
+                            <input class="form-control" id="FirmaTopNuevo" name="FirmaTop"
+                                   type="number" step="1" />
+                        </div>
+                        <div class="col-md-4">
+                            <label for="FirmaLeftNuevo">Firma Left</label>
+                            <input class="form-control" id="FirmaLeftNuevo" name="FirmaLeft"
+                                   type="number" step="1" />
+                        </div>
+                        <div class="col-md-4">
+                            <label for="FirmaHeightNuevo">Tamaño de Firma</label>
+                            <input class="form-control" id="FirmaHeightNuevo" name="FirmaHeight"
+                                   type="number" step="1" />
+                        </div>
+                    </div>
+
+                    <br />
+
+                    <!-- Coordenadas sello -->
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="SelloTopNuevo">Sello Top</label>
+                            <input class="form-control" id="SelloTopNuevo" name="SelloTop"
+                                   type="number" step="1" />
+                        </div>
+                        <div class="col-md-4">
+                            <label for="SelloLeftNuevo">Sello Left</label>
+                            <input class="form-control" id="SelloLeftNuevo" name="SelloLeft"
+                                   type="number" step="1" />
+                        </div>
+                        <div class="col-md-4">
+                            <label for="SelloHeightNuevo">Tamaño de Sello</label>
+                            <input class="form-control" id="SelloHeightNuevo" name="SelloHeight"
+                                   type="number" step="1" />
+                        </div>
+                    </div>
+
+                </div>
+
+                <hr />
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <h4 class="preview-title">Vista previa (aproximada)</h4>
+
+                        <div id="previewCartaNuevo"
+                             class="preview-carta"
+                             style="background-image:url('@Url.Content("~/images/formato_carta.jpg")');">
+
+                            <!-- Firma -->
+                            <img id="previewCartaNuevoFirma"
+                                 class="preview-item"
+                                 alt="Firma" />
+
+                            <!-- Sello -->
+                            <img id="previewCartaNuevoSello"
+                                 class="preview-item"
+                                 alt="Sello" />
+                            <div class="preview-linea-firma"></div>
+                        </div>
+
+                        <small class="preview-note">
+                            Nota: la vista previa es aproximada, pero usa las mismas posiciones
+                            (top/left/altura) que la carta PDF.
+                        </small>
+                    </div>
+                </div>
+
+
+                <div class="modal-footer">
+                    <button class="btn btn-default" data-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-success">Guardar</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<!-- ============= MODAL EDITAR ============= -->
+<div class="modal fade" id="modalEditar" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-firmas-dialog">
+        <div class="modal-content modal-firmas">
+
+            <form id="formEditar" method="post" enctype="multipart/form-data"
+                  action="@Url.Action("Guardar","FirmaSelloArea")">
+
+                @Html.AntiForgeryToken()
+
+                <div class="modal-header">
+                    <h4 class="modal-title">Editar configuración de firma y sello</h4>
+                </div>
+
+                <div class="modal-body">
+
+                    <input type="hidden" id="IdFirmaSelloEditar" name="IdFirmaSello" value="0" />
+                    <input type="hidden" id="IdAreaEditar" name="IdArea" value="" />
+                    <div id="msgErrorModalEditar" class="alert alert-danger" style="display:none;"></div>
+
+                    <!-- Área solo lectura + Activo en la misma fila -->
+                    <div class="row">
+                        <div class="col-md-9">
+                            <div class="form-group">
+                                <label>Área / Carrera</label>
+                                <input type="text" id="NombreAreaEditar" class="form-control" readonly />
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group form-group-activo">
+                                <div class="activo-box">
+                                    <label for="ActivoEditar" class="activo-text">Activo</label>
+                                    <input type="hidden" name="Activo" value="false" />
+                                    <label class="switch">
+                                        <input type="checkbox"
+                                               id="ActivoEditar"
+                                               name="Activo"
+                                               value="true"
+                                               checked="checked" />
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <hr />
+
+                    <!-- Firma y Sello lado a lado -->
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="archivoFirmaEditar">Firma (solo archivo png)</label>
+                                <input type="file" name="archivoFirma" id="archivoFirmaEditar" class="form-control" accept="image/png" />
+                                <img id="previewFirmaEditar"
+                                     alt="Vista previa firma"
+                                     style="margin-top:8px;max-height:120px;display:none;" />
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="archivoSelloEditar">Sello (solo archivo png)</label>
+                                <input type="file" name="archivoSello" id="archivoSelloEditar" class="form-control" accept="image/png" />
+                                <img id="previewSelloEditar"
+                                     alt="Vista previa sello"
+                                     style="margin-top:8px;max-height:120px;display:none;" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <!-- Coordenadas firma -->
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="FirmaTopEditar">Firma Top</label>
+                            <input class="form-control" id="FirmaTopEditar" name="FirmaTop"
+                                   type="number" step="1" />
+                        </div>
+                        <div class="col-md-4">
+                            <label for="FirmaLeftEditar">Firma Left</label>
+                            <input class="form-control" id="FirmaLeftEditar" name="FirmaLeft"
+                                   type="number" step="1" />
+                        </div>
+                        <div class="col-md-4">
+                            <label for="FirmaHeightEditar">Tamaño de Firma</label>
+                            <input class="form-control" id="FirmaHeightEditar" name="FirmaHeight"
+                                   type="number" step="1" />
+                        </div>
+                    </div>
+
+                    <br />
+
+                    <!-- Coordenadas sello -->
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="SelloTopEditar">Sello Top</label>
+                            <input class="form-control" id="SelloTopEditar" name="SelloTop"
+                                   type="number" step="1" />
+                        </div>
+                        <div class="col-md-4">
+                            <label for="SelloLeftEditar">Sello Left</label>
+                            <input class="form-control" id="SelloLeftEditar" name="SelloLeft"
+                                   type="number" step="1" />
+                        </div>
+                        <div class="col-md-4">
+                            <label for="SelloHeightEditar">Tamaño de Sello</label>
+                            <input class="form-control" id="SelloHeightEditar" name="SelloHeight"
+                                   type="number" step="1" />
+                        </div>
+                    </div>
+
+                </div>
+
+                <hr />
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <h4 class="preview-title">Vista previa (aproximada)</h4>
+
+                        <div id="previewCartaEditar"
+                             class="preview-carta"
+                             style="background-image:url('@Url.Content("~/images/formato_carta.jpg")');">
+
+                            <img id="previewCartaEditarFirma"
+                                 class="preview-item"
+                                 alt="Firma" />
+
+                            <img id="previewCartaEditarSello"
+                                 class="preview-item"
+                                 alt="Sello" />
+                            <div class="preview-linea-firma"></div>
+                        </div>
+
+                        <small class="preview-note">
+                            Nota: la vista previa es aproximada, pero usa las mismas posiciones
+                            (top/left/altura) que la carta PDF.
+                        </small>
+                    </div>
+                </div>
+
+
+                <div class="modal-footer">
+                    <button class="btn btn-default" data-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-success">Guardar</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+
+@section Scripts {
+    <script>
+
+            setTimeout(function () {
+                $('#alertMensaje').fadeOut('slow');
+                $('#alertError').fadeOut('slow');
+            }, 4500);
+        // Variables que vienen del servidor (Razor -> JS)
+        var modalError = '@(TempData["ModalError"] as string ?? "")';
+        var modalEsEdicion = '@(TempData["ModalEsEdicion"] ?? "")';
+        var modalIdArea = '@(TempData["ModalIdArea"] ?? "")';
+
+        // Areas que ya tienen configuracion (lista generada en servidor)
+        var areasConConfig = @Html.Raw("[" + string.Join(",", Model.Select(m => m.IdArea).Distinct()) + "]");
+
+        // URL para obtener datos por area (Razor -> JS)
+        var urlObtenerPorArea = '@Url.Action("ObtenerPorArea", "FirmaSelloArea")';
+    </script>
+
+    <!-- Script externo con toda la logica de este modulo -->
+    <script src="~/Scripts/FirmasSellos.js"></script>
+}

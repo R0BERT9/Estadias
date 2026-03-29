@@ -1,0 +1,124 @@
+﻿@model EstadiasUTTN.ViewModel.IndexVM
+@{
+    Layout = null;
+    // Obtener la fecha actual con formato en español
+    var today = DateTime.Now;
+    string[] meses = { "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre" };
+    string fechaFormateada = $"Ciudad Reynosa, Tamaulipas a {today.Day} de {meses[today.Month - 1]} de {today.Year}";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta de Presentación - @Model.Nombre</title>
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            margin: 50px;
+            font-size: 14pt;
+            font-family: Calibri, Arial, sans-serif;
+            line-height: 1.5;
+        }
+
+        .header-image {
+            width: auto;
+            height: 100px;
+            display: block;
+            margin: 0 auto 20px;
+        }
+
+        .fecha {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        .asunto {
+            text-align: right;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .destinatario {
+            margin-bottom: 20px;
+        }
+
+        .contenido {
+            text-align: justify;
+            margin-bottom: 20px;
+        }
+
+        .datos-alumno {
+            margin-bottom: 20px;
+        }
+
+            .datos-alumno b {
+                display: inline-block;
+                width: 200px;
+            }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .firma {
+            text-align: center;
+            margin-top: 40px;
+            border-top: 1px solid #000;
+            width: 300px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Utiliza una URL absoluta para la imagen en producción -->
+    <img class="header-image" src="@Url.Content("~/images/PDF.jpg")" alt="Logo UTTN">
+
+    <div class="fecha">
+        @fechaFormateada
+    </div>
+
+    <div class="asunto">
+        <span>Asunto:</span> <span style="font-family:Tahoma; color: black;"> CARTA PRESENTACIÓN</span>
+    </div>
+
+    <div class="destinatario">
+        <b>ING. MYRIAM BENITEZ CORTEZ</b><br />
+        <b>DIRECTORA DE LA CARRERA DE TI</b><br />
+        <b>UNIVERSIDAD TECNOLOGICA DE TAMAULIPAS NORTE</b><br />
+        <span>P r e s e n t e.</span>
+    </div>
+
+    <div class="contenido">
+        <p>
+            De acuerdo con el programa de TSU TECNOLOGÍAS DE LA INFORMACIÓN Y COMUNICACIÓN área DESARROLLO DE SOFTWARE MULTIPLATAFORMA que realizan los alumnos de la Universidad Tecnológica de Tamaulipas Norte en su empresa, nos permitimos presentarle al alumno:
+        </p>
+    </div>
+
+    <div class="datos-alumno">
+        <p><b>Nombre:</b> @Model.Nombre</p>
+        <p><b>Carrera:</b> @Model.area</p>
+        <p><b>Asesor Académico:</b> @Model.NombreEmpresario</p>
+        <p><b>Número de Seguro social:</b> @Model.NSS</p>
+        <p><b>Fecha de terminación:</b> 520 HORAS</p>
+    </div>
+
+    <div class="contenido">
+        <p>
+            Le solicitamos hacernos saber, a través de la carta de aceptación del alumno, el nombre de la persona que será el jefe directo por parte de la empresa, cuya responsabilidad consiste en apoyar, orientar y guiar al alumno, durante el periodo correspondiente.
+        </p>
+    </div>
+
+    <div class="footer">
+        <p>FLEXIBILIDAD • POLIVALENCIA • PERTINENCIA</p>
+        <div class="firma">
+            <b>A T E N T A M E N T E</b>
+        </div>
+    </div>
+</body>
+</html>

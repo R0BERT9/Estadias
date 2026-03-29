@@ -1,0 +1,150 @@
+﻿@model EstadiasUTTNCore.Models.Asesor
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <hr />
+
+    <div class="form-horizontal">
+        <h4>Ingresa los datos solicitados para crear un nuevo asesor academico.</h4>
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        <div class="form-group">
+            @Html.LabelFor(model => model.Nombre, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.EditorFor(model => model.Nombre, new { htmlAttributes = new { @class = "form-control", @style = "text-transform:uppercase", @required = "required", @id = "NombreInput", @readonly = "readonly" } })
+                @Html.ValidationMessageFor(model => model.Nombre, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Paterno, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.EditorFor(model => model.Paterno, new { htmlAttributes = new { @class = "form-control", @style = "text-transform:uppercase", @required = "required", @id = "PaternoInput", @readonly = "readonly" } })
+                @Html.ValidationMessageFor(model => model.Paterno, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Materno, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.EditorFor(model => model.Materno, new { htmlAttributes = new { @class = "form-control", @style = "text-transform:uppercase", @required = "required", @id = "MaternoInput", @readonly = "readonly" } })
+                @Html.ValidationMessageFor(model => model.Materno, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.CorreoElectronico, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.DropDownList("CorreoElectronico", new SelectList(ViewBag.CorreosDocentes), "Selecciona un correo", new { @class = "form-control", @id = "CorreoInput" })
+                @Html.ValidationMessageFor(model => model.CorreoElectronico, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Telefono, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.EditorFor(model => model.Telefono, new { htmlAttributes = new { @class = "form-control", @required = "required", @type = "text", @maxlength = "10", @minlength = "10", @id = "TelefonoInput" } })
+                @Html.ValidationMessageFor(model => model.Telefono, "", new { @class = "text-danger" })
+                <h6 style="color:#a94442;"><i>10 digitos ejemplo 8991002030</i></h6>
+
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Username, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.EditorFor(model => model.Username, new { htmlAttributes = new { @class = "form-control", @style = "text-transform:uppercase", @required = "required", @id = "UsernameInput", @readonly = "readonly" } })
+                @Html.ValidationMessageFor(model => model.Username, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Password1, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.EditorFor(model => model.Password1, new { htmlAttributes = new { @class = "form-control", @required = "required", @id = "PasswordInput", @readonly = "readonly" } })
+                @Html.ValidationMessageFor(model => model.Password1, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.IdArea, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @if (ViewBag.PerfilSesion != null && (int)ViewBag.PerfilSesion == 4 && ViewBag.AreaSesion != null)
+                {
+                    var areaId = (int)ViewBag.AreaSesion;
+                    var areaObj = ((List<EstadiasUTTNCore.Models.Carrera>)ViewBag.Carreras).FirstOrDefault(c => c.IdArea == areaId);
+                    <input type="text" class="form-control" value="@(areaObj != null ? areaObj.Area : "")" disabled />
+                    <input type="hidden" name="IdArea" value="@areaId" />
+                }
+                else
+                {
+                    @Html.DropDownListFor(model => model.IdArea,
+                        new SelectList(ViewBag.Carreras, "IdArea", "Area"),
+                        new { @class = "form-control", @required = "required" })
+                }
+                @Html.ValidationMessageFor(model => model.IdArea, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.Label("MicrosoftIdentifier", "Microsoft Identifier", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.TextBoxFor(model => model.MicrosoftIdentifier, new { @class = "form-control", @id = "MicrosoftIdentifierInput", @readonly = "readonly", @required = "required" })
+                @Html.ValidationMessageFor(model => model.MicrosoftIdentifier, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-4">
+                <button type="submit" value="Editar" class="btn btn-primary btn-sm" style=" background-color:#1ab192; color:#fff; border-color:transparent">
+                    <span class="glyphicon glyphicon-user"></span> Guardar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <input type="hidden" id="MicrosoftIdentifierInput" name="MicrosoftIdentifier" />
+}
+
+<p>
+    @Html.ActionLink("Regresar", "Index", null, new { @class = "btn btn-primary btn-md" })
+</p>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script>
+    function getRandomInt() {
+        return Math.floor(10000 + Math.random() * 90000); // 5 dígitos
+    }
+
+    $(document).on('change', '#CorreoInput', function(){
+        var correo = $(this).val();
+        if (correo) {
+            $.ajax({
+                url: '@Url.Action("BuscarDocentePorCorreo", "Asesores")',
+                type: 'GET',
+                data: { correo: correo },
+                success: function(data) {
+                    if(data && data.success){
+                        $('#NombreInput').val(data.nombre);
+                        $('#PaternoInput').val(data.paterno);
+                        $('#MaternoInput').val(data.materno);
+                        $('#TelefonoInput').val(data.telefono);
+                        $('#MicrosoftIdentifierInput').val(data.microsoftIdentifier || '');
+
+                        var primerNombre = data.nombre.split(' ')[0];
+                        var usuario = primerNombre.toUpperCase() + Math.floor(10000 + Math.random() * 90000);
+                        $('#UsernameInput').val(usuario);
+                        $('#PasswordInput').val(usuario);
+                    } else {
+                        alert('No se encontró docente autorizado y habilitado con ese correo.');
+                        $('#NombreInput,#PaternoInput,#MaternoInput,#TelefonoInput,#UsernameInput,#PasswordInput').val('');
+                        $('#MicrosoftIdentifierInput').val('');
+                    }
+                }
+            });
+        }
+    });
+    </script>
+}

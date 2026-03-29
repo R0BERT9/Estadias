@@ -1,0 +1,662 @@
+﻿@model IEnumerable<EstadiasUTTNCore.Models.SeguimientoAdministrativo>
+
+@{
+    ViewBag.Title = "Seguimiento Administrativo";
+}
+
+<style>
+    /* Contenedor de filtros */
+    .segadmin-filters {
+        margin-bottom: 20px;
+        padding: 15px 20px;
+        background-color: #f8f9fa;
+        border-radius: 10px;
+        border: 1px solid #e0e0e0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 25px;
+        align-items: flex-end;
+    }
+
+        .segadmin-filters .form-group {
+            margin-bottom: 10px;
+        }
+
+        .segadmin-filters label {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .segadmin-filters .form-control {
+            border-radius: 6px;
+            border: 1px solid #ced4da;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+            min-width: 180px;
+        }
+
+        .segadmin-filters .btn-buscar {
+            background-color: #1ab192;
+            color: #fff;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 24px;
+            font-weight: 600;
+            box-shadow: 0 2px 6px rgba(26,177,146,0.3);
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+
+            .segadmin-filters .btn-buscar:hover {
+                background-color: #17a085;
+                transform: translateY(-1px);
+            }
+
+    /* Tabla principal */
+    .segadmin-table-wrapper {
+        margin-top: 10px;
+    }
+
+    #tblSegAdmin {
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        overflow: hidden;
+        width: 100% !important;
+    }
+
+        #tblSegAdmin thead th {
+            background-color: #fff; /* encabezado blanco */
+            color: #333; /* texto oscuro */
+            border-bottom: 2px solid #1ab192; /* solo una línea verde inferior */
+            vertical-align: middle;
+            text-align: center;
+            font-weight: 600;
+            white-space: normal; /* <--- deja que el texto se haga varias líneas */
+            word-wrap: break-word;
+            word-break: break-word;
+            font-size: 0.9rem; /* un pelín más pequeño para que quepa mejor */
+            max-width: 180px;
+        }
+
+
+        #tblSegAdmin tbody td {
+            vertical-align: middle;
+            border-color: #e3e6ea;
+            font-size: 1.5rem;
+        }
+
+        #tblSegAdmin tbody tr:nth-child(even) {
+            background-color: #fdfefe;
+        }
+
+        #tblSegAdmin tbody tr:hover {
+            background-color: #f1fbf8;
+        }
+
+    /* Ajustes DataTables */
+    div.dataTables_wrapper div.dataTables_filter label {
+        font-weight: 500;
+    }
+
+    div.dataTables_wrapper div.dataTables_length select {
+        border-radius: 6px;
+    }
+
+    @@media (max-width: 768px) {
+        .segadmin-filters {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+            .segadmin-filters .form-control {
+                width: 100%;
+            }
+    }
+</style>
+
+
+<h2>Historial Seguimiento Administrativo</h2>
+<br />
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="segadmin-filters">
+        <div class="form-group">
+            @Html.Label("ida", "Año")
+            @Html.DropDownList(
+                "ida",
+                new SelectList(ViewBag.lAño, "IdAño", "Año"),
+                "Seleccionar Año",
+                htmlAttributes: new { @class = "form-control" }
+            )
+        </div>
+
+        <div class="form-group">
+            @Html.Label("idp", "Periodo")
+            @Html.DropDownList(
+                "idp",
+                new SelectList(ViewBag.lPeriodo, "IdPeriodo", "Periodo"),
+                "Seleccionar Periodo",
+                htmlAttributes: new { @class = "form-control" }
+            )
+        </div>
+
+        <div class="form-group">
+            <button type="submit" class="btn btn-buscar">
+                Buscar
+            </button>
+        </div>
+    </div>
+}
+
+<br />
+@*<p>
+        @Html.ActionLink("Create New", "Create")
+    </p>*@
+<div class="table-responsive segadmin-table-wrapper">
+    <table class="table table-striped" id="tblSegAdmin">
+        <thead>
+            <tr>
+                @*<th></th>*@
+                <th>
+                    @Html.DisplayNameFor(model => model.Grado)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Grupo)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Turno)
+                </th>
+                @*<th>
+                        @Html.DisplayNameFor(model => model.Nombre)
+                    </th>*@
+                <th>
+                    @Html.DisplayNameFor(model => model.Username)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Paterno)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Materno)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.NombreAlumno)
+                </th>
+                @*<th>
+                        @Html.DisplayNameFor(model => model.Id_SegimientoAdmin)
+                    </th>*@
+                @*<th>
+                        @Html.DisplayNameFor(model => model.Matricula)
+                    </th>*@
+                <th>
+                    @Html.DisplayNameFor(model => model.cv)
+                </th>
+                @*<th>
+                        @Html.DisplayNameFor(model => model.cv_fecha)
+                    </th>*@
+                <th>
+                    @Html.DisplayNameFor(model => model.sf)
+                </th>
+                @*<th>
+                        @Html.DisplayNameFor(model => model.sf_fecha)
+                    </th>*@
+                <th>
+                    @Html.DisplayNameFor(model => model.cpa)
+                </th>
+                @*<th>
+                        @Html.DisplayNameFor(model => model.cpa_fecha)
+                    </th>*@
+                <th>
+                    @Html.DisplayNameFor(model => model.caa)
+                </th>
+                @*<th>
+                        @Html.DisplayNameFor(model => model.caa_fecha)
+                    </th>*@
+                <th>
+                    @Html.DisplayNameFor(model => model.rp)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.re)
+                </th>
+                @*<th>
+                        @Html.DisplayNameFor(model => model.re_fecha)
+                    </th>*@
+                <th>
+                    @Html.DisplayNameFor(model => model.dic)
+                </th>
+                @*<th>
+                        @Html.DisplayNameFor(model => model.dic_fecha)
+                    </th>*@
+                <th>
+                    @Html.DisplayNameFor(model => model.prot)
+                </th>
+                @*<th>
+                        @Html.DisplayNameFor(model => model.prot_fecha)
+                    </th>*@
+
+                @*<th>
+                        @Html.DisplayNameFor(model => model.rp_fecha)
+                    </th>*@
+                <th>
+                    @Html.DisplayNameFor(model => model.cta)
+                </th>
+                @*<th>
+                        @Html.DisplayNameFor(model => model.cta_fecha)
+                    </th>*@
+                @*<th>
+                        @Html.DisplayNameFor(model => model.Año)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Periodo)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.IdArea)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Area)
+                    </th>*@
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null)
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        @*<td class="details-control"></td>*@
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Grado)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Grupo)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Turno)
+                        </td>
+                        @*<td>
+                                @Html.DisplayFor(modelItem => item.Nombre)
+                            </td>*@
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Username)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Paterno)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Materno)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.NombreAlumno)
+                        </td>
+                        @*<td>
+                                @Html.DisplayFor(modelItem => item.Id_SegimientoAdmin)
+                            </td>*@
+                        @*<td>
+                                @Html.DisplayFor(modelItem => item.Matricula)
+                            </td>*@
+                        <td>
+                            @*@using (Html.BeginForm())
+                                {*@
+                            <input type="hidden" name="IdSeguimientoAdministrativo" value="@item.Id_SegimientoAdmin" />
+                            <input type="hidden" name="matricula" value="@item.Username" />
+                            <input type="hidden" name="campo" value="cv" />
+
+                            @if (item.cv)
+                            {
+                                <button type="button" class="btn btn-success">Entregado</button>
+                                <br />
+                                <p>@item.cv_fecha</p>
+                            }
+                            else
+                            {
+                                <button type="button" class="btn btn-danger">Pendiente</button>
+                                <br />
+                            }
+
+                            @*if (item.cv)
+                                {
+                                    <button id="validadoante" type="submit" formaction="@Url.Action("RemoveDocumentStatus")" class="btn btn-success">Entregado</button>
+                                    <br>
+                                    @item.cv_fecha
+                                }
+                                else
+                                {
+                                    <button id="validadoante" type="submit" formaction="@Url.Action("Index")" class="btn btn-danger">Pendiente</button>
+                                }*@
+                            @*}*@
+                        </td>
+                        @*<td>
+                                @Html.DisplayFor(modelItem => item.cv_fecha)
+                            </td>*@
+                        <td>
+                            @*@using (Html.BeginForm())
+                                {*@
+                            <input type="hidden" name="IdSeguimientoAdministrativo" value="@item.Id_SegimientoAdmin" />
+                            <input type="hidden" name="matricula" value="@item.Username" />
+                            <input type="hidden" name="campo" value="sf" />
+
+                            @if (item.sf)
+                            {
+                                <button type="button" class="btn btn-success">Entregado</button>
+                                <br />
+                                <p>@item.sf_fecha</p>
+                            }
+                            else
+                            {
+                                <button type="button" class="btn btn-danger">Pendiente</button>
+                                <br />
+                            }
+
+                            @*if (item.sf)
+                                    {
+                                        <button id="validadoante" type="submit" formaction="@Url.Action("RemoveDocumentStatus")" class="btn btn-success">Entregado</button>
+                                        <br>
+                                        @item.sf_fecha
+                                    }
+                                    else
+                                    {
+                                        <button id="validadoante" type="submit" formaction="@Url.Action("Index")" class="btn btn-danger">Pendiente</button>
+                                    }
+                                }*@
+                        </td>
+                        @*<td>
+                                @Html.DisplayFor(modelItem => item.sf_fecha)
+                            </td>*@
+                        <td>
+                            @*@using (Html.BeginForm())
+                                {*@
+                            <input type="hidden" name="IdSeguimientoAdministrativo" value="@item.Id_SegimientoAdmin" />
+                            <input type="hidden" name="matricula" value="@item.Username" />
+                            <input type="hidden" name="campo" value="cpa" />
+
+                            @if (item.cpa)
+                            {
+                                <button type="button" class="btn btn-success">Entregado</button>
+                                <br />
+                                <p>@item.cpa_fecha</p>
+                            }
+                            else
+                            {
+                                <button type="button" class="btn btn-danger">Pendiente</button>
+                                <br />
+                            }
+
+                            @*if (item.cpa)
+                                    {
+                                        <button id="validadoante" type="submit" formaction="@Url.Action("RemoveDocumentStatus")" class="btn btn-success">Entregado</button>
+                                        <br>
+                                        @item.cpa_fecha
+                                    }
+                                    else
+                                    {
+                                        <button id="validadoante" type="submit" formaction="@Url.Action("Index")" class="btn btn-danger">Pendiente</button>
+                                    }
+                                }*@
+                            @*@Html.DisplayFor(modelItem => item.cpa)*@
+                        </td>
+                        @*<td>
+                                @Html.DisplayFor(modelItem => item.cpa_fecha)
+                            </td>*@
+                        <td>
+                            @*@using (Html.BeginForm())
+                                {*@
+                            <input type="hidden" name="IdSeguimientoAdministrativo" value="@item.Id_SegimientoAdmin" />
+                            <input type="hidden" name="matricula" value="@item.Username" />
+                            <input type="hidden" name="campo" value="caa" />
+
+                            @if (item.caa)
+                            {
+                                <button type="button" class="btn btn-success">Entregado</button>
+                                <br />
+                                <p>@item.caa_fecha</p>
+                            }
+                            else
+                            {
+                                <button type="button" class="btn btn-danger">Pendiente</button>
+                                <br />
+                            }
+
+                            @*if (item.caa)
+                                    {
+                                        <button id="validadoante" type="submit" formaction="@Url.Action("RemoveDocumentStatus")" class="btn btn-success">Entregado</button>
+                                        <br>
+                                        @item.caa_fecha
+                                    }
+                                    else
+                                    {
+                                        <button id="validadoante" type="submit" formaction="@Url.Action("Index")" class="btn btn-danger">Pendiente</button>
+                                    }
+                                }*@
+                            @*@Html.DisplayFor(modelItem => item.caa)*@
+                        </td>
+                        @*<td>
+                                @Html.DisplayFor(modelItem => item.caa_fecha)
+                            </td>*@
+                        <td>
+                            @*@using (Html.BeginForm())
+                                {*@
+                            <input type="hidden" name="IdSeguimientoAdministrativo" value="@item.Id_SegimientoAdmin" />
+                            <input type="hidden" name="matricula" value="@item.Username" />
+                            <input type="hidden" name="campo" value="rp" />
+
+                            @if (item.rp)
+                            {
+                                <button type="button" class="btn btn-success">Entregado</button>
+                                <br />
+                                <p>@item.rp_fecha</p>
+                            }
+                            else
+                            {
+                                <button type="button" class="btn btn-danger">Pendiente</button>
+                                <br />
+                            }
+
+                            @*if (item.rp)
+                                    {
+                                        <button id="validadoante" type="submit" formaction="@Url.Action("RemoveDocumentStatus")" class="btn btn-success">Entregado</button>
+                                        <br>
+                                        @item.rp_fecha
+                                    }
+                                    else
+                                    {
+                                        <button id="validadoante" type="submit" formaction="@Url.Action("Index")" class="btn btn-danger">Pendiente</button>
+                                    }
+                                }*@
+                            @*@Html.DisplayFor(modelItem => item.rp)*@
+                        </td>
+
+                        <td>
+                            @*@using (Html.BeginForm())
+                                {*@
+                            <input type="hidden" name="IdSeguimientoAdministrativo" value="@item.Id_SegimientoAdmin" />
+                            <input type="hidden" name="matricula" value="@item.Username" />
+                            <input type="hidden" name="campo" value="re" />
+
+                            @if (item.re)
+                            {
+                                <button type="button" class="btn btn-success">Entregado</button>
+                                <br />
+                                <p>@item.re_fecha</p>
+                            }
+                            else
+                            {
+                                <button type="button" class="btn btn-danger">Pendiente</button>
+                                <br />
+                            }
+
+                            @*if (item.re)
+                                    {
+                                        <button id="validadoante" type="submit" formaction="@Url.Action("RemoveDocumentStatus")" class="btn btn-success">Entregado</button>
+                                        <br>
+                                        @item.re_fecha
+                                    }
+                                    else
+                                    {
+                                        <button id="validadoante" type="submit" formaction="@Url.Action("Index")" class="btn btn-danger">Pendiente</button>
+                                    }
+                                }*@
+                            @*@Html.DisplayFor(modelItem => item.re)*@
+                        </td>
+                        @*<td>
+                                @Html.DisplayFor(modelItem => item.re_fecha)
+                            </td>*@
+                        <td>
+                            @*@using (Html.BeginForm())
+                                {*@
+                            <input type="hidden" name="IdSeguimientoAdministrativo" value="@item.Id_SegimientoAdmin" />
+                            <input type="hidden" name="matricula" value="@item.Username" />
+                            <input type="hidden" name="campo" value="dic" />
+
+                            @if (item.dic)
+                            {
+                                <button type="button" class="btn btn-success">Entregado</button>
+                                <br />
+                                <p>@item.dic_fecha</p>
+                            }
+                            else
+                            {
+                                <button type="button" class="btn btn-danger">Pendiente</button>
+                                <br />
+                            }
+
+                            @*if (item.dic)
+                                    {
+                                        <button id="validadoante" type="submit" formaction="@Url.Action("RemoveDocumentStatus")" class="btn btn-success">Entregado</button>
+                                        <br>
+                                        @item.dic_fecha
+                                    }
+                                    else
+                                    {
+                                        <button id="validadoante" type="submit" formaction="@Url.Action("Index")" class="btn btn-danger">Pendiente</button>
+                                    }
+                                }*@
+                            @*@Html.DisplayFor(modelItem => item.dic)*@
+                        </td>
+                        @*<td>
+                                @Html.DisplayFor(modelItem => item.dic_fecha)
+                            </td>*@
+                        <td>
+                            @*@using (Html.BeginForm())
+                                {*@
+                            <input type="hidden" name="IdSeguimientoAdministrativo" value="@item.Id_SegimientoAdmin" />
+                            <input type="hidden" name="matricula" value="@item.Username" />
+                            <input type="hidden" name="campo" value="prot" />
+
+                            @if (item.prot)
+                            {
+                                <button type="button" class="btn btn-success">Entregado</button>
+                                <br />
+                                <p>@item.prot_fecha</p>
+                            }
+                            else
+                            {
+                                <button type="button" class="btn btn-danger">Pendiente</button>
+                                <br />
+                            }
+
+                            @*if (item.prot)
+                                    {
+                                        <button id="validadoante" type="submit" formaction="@Url.Action("RemoveDocumentStatus")" class="btn btn-success">Entregado</button>
+                                        <br>
+                                        @item.prot_fecha
+                                    }
+                                    else
+                                    {
+                                        <button id="validadoante" type="submit" formaction="@Url.Action("Index")" class="btn btn-danger">Pendiente</button>
+                                    }
+                                }*@
+                            @*@Html.DisplayFor(modelItem => item.prot)*@
+                        </td>
+                        @*<td>
+                                @Html.DisplayFor(modelItem => item.prot_fecha)
+                            </td>*@
+                        @*<td>
+                                @Html.DisplayFor(modelItem => item.rp_fecha)
+                            </td>*@
+                        <td>
+                            @*@using (Html.BeginForm())
+                                {*@
+                            <input type="hidden" name="IdSeguimientoAdministrativo" value="@item.Id_SegimientoAdmin" />
+                            <input type="hidden" name="matricula" value="@item.Username" />
+                            <input type="hidden" name="campo" value="cta" />
+
+                            @if (item.cta)
+                            {
+                                <button type="button" class="btn btn-success">Entregado</button>
+                                <br />
+                                <p>@item.cta_fecha</p>
+                            }
+                            else
+                            {
+                                <button type="button" class="btn btn-danger">Pendiente</button>
+                                <br />
+                            }
+
+                            @*if (item.cta)
+                                    {
+                                        <button id="validadoante" type="submit" formaction="@Url.Action("RemoveDocumentStatus")" class="btn btn-success">Entregado</button>
+                                        <br>
+                                        @item.cta_fecha
+                                    }
+                                    else
+                                    {
+                                        <button id="validadoante" type="submit" formaction="@Url.Action("Index")" class="btn btn-danger">Pendiente</button>
+                                    }
+                                }*@
+                            @*@Html.DisplayFor(modelItem => item.cta)*@
+                        </td>
+                        @*<td>
+                                @Html.DisplayFor(modelItem => item.cta_fecha)
+                            </td>*@
+                        @*<td>
+                                @Html.DisplayFor(modelItem => item.Año)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Periodo)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.IdArea)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Area)
+                            </td>*@
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('#tblSegAdmin').DataTable({
+            responsive: true,
+            autoWidth: false,
+            scrollX: true,
+            language: {
+                decimal: "",
+                emptyTable: "No hay información disponible.",
+                info: "Mostrando _START_ a _END_ de _TOTAL_ registros",
+                infoEmpty: "Mostrando 0 a 0 de 0 registros",
+                infoFiltered: "(filtrado de _MAX_ registros en total)",
+                infoPostFix: "",
+                thousands: ",",
+                lengthMenu: "Mostrar _MENU_ registros",
+                loadingRecords: "Cargando...",
+                processing: "Procesando...",
+                search: "Buscar:",
+                zeroRecords: "No se encontraron registros coincidentes",
+                paginate: {
+                    first: "Primero",
+                    last: "Último",
+                    next: "Siguiente",
+                    previous: "Previo"
+                },
+                aria: {
+                    sortAscending: ": activar para ordenar la columna de forma ascendente",
+                    sortDescending: ": activar para ordenar la columna de forma descendente"
+                }
+            }
+        });
+
+    });
+</script>

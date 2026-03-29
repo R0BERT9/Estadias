@@ -1,0 +1,231 @@
+﻿:root {
+	--verde: #1ab192;
+}
+
+/* ——— Fuente y base ——— */
+body, .container, .row, [class^="col-md-"], .form-control, table, th, td, h1, h2, h3, label, input, button, select {
+	font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+/* ——— Título ——— */
+.page-title {
+	font-weight: 700;
+	font-size: 2.2rem;
+	color: #000;
+	margin: 20px 0 18px;
+}
+
+/* ——— Barra de filtros ——— */
+.filters-bar {
+	margin-bottom: 15px;
+}
+
+/* Filtros en línea, compactos */
+.condensed-filters .form-group {
+	margin-right: 12px;
+	margin-bottom: 10px;
+}
+
+.condensed-filters .form-control {
+	min-width: 160px;
+}
+
+/* Botón aplicar filtros */
+.btn-filter-apply {
+	background-color: #1ab192 !important;
+	border-color: #1ab192 !important;
+	color: #fff !important;
+}
+
+	.btn-filter-apply:hover {
+		background-color: #159a7a !important;
+		border-color: #159a7a !important;
+	}
+
+/* ——— Buscador tipo getSolicitudes ——— */
+.custom-search-container {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	max-width: 460px;
+	width: 100%;
+	margin-bottom: 10px;
+}
+
+.custom-search-input {
+	flex: 1 1 220px !important;
+	min-width: 240px !important;
+	max-width: 460px;
+	width: 100% !important;
+	padding: 8px 36px 8px 40px;
+	border: 2px solid #e0e0e0;
+	border-radius: 25px;
+	font-size: 15px;
+	background-color: white;
+	transition: all 0.2s ease;
+	outline: none;
+}
+
+	.custom-search-input:focus {
+		border-color: #1ab192;
+		box-shadow: 0 0 0 3px rgba(26,177,146,.1);
+	}
+
+	.custom-search-input::placeholder {
+		color: #999;
+		font-style: italic;
+	}
+
+.custom-search-icon {
+	position: absolute;
+	left: 12px;
+	top: 50%;
+	transform: translateY(-50%);
+	color: #999;
+	font-size: 16px;
+	pointer-events: none;
+}
+
+.custom-search-clear {
+	position: absolute;
+	right: 10px;
+	top: 50%;
+	transform: translateY(-50%);
+	background: none;
+	border: none;
+	color: #999;
+	cursor: pointer;
+	font-size: 18px;
+	display: none;
+}
+
+	.custom-search-clear:hover {
+		color: #666;
+	}
+
+/* Ocultar buscador nativo de DataTables (si lo hay en layout) */
+.dataTables_filter {
+	display: none !important;
+}
+
+/* ——— Tabla ——— */
+.styled-table {
+	border-collapse: collapse;
+	width: 100%;
+}
+
+	.styled-table thead th {
+		background-color: #1ab192;
+		color: #fff;
+		font-weight: 700;
+		text-align: center;
+		padding: 10px;
+		box-shadow: -1px 0px 3px rgba(0,0,0,.18);
+	}
+
+		.styled-table thead th:first-child {
+			border-radius: 10px 0 0 0;
+		}
+
+		.styled-table thead th:last-child {
+			border-radius: 0 10px 0 0;
+		}
+
+	.styled-table tbody td {
+		text-align: center;
+		vertical-align: middle;
+		padding: 10px;
+	}
+
+	.styled-table tbody tr:nth-child(even) {
+		background-color: #f9f9f9;
+	}
+
+	.styled-table tbody tr:hover {
+		background-color: #f3f6f6 !important;
+		transition: background-color .2s ease;
+	}
+
+/* ——— Responsivo ——— */
+@media (max-width: 768px) {
+	.condensed-filters .form-group {
+		display: block;
+		margin-right: 0;
+	}
+
+	.custom-search-container {
+		max-width: 100%;
+	}
+
+	.custom-search-input {
+		min-width: 0 !important;
+	}
+}
+
+/* ---- Corrección visual del formulario de filtros ---- */
+.condensed-filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 12px;
+	margin-bottom: 20px;
+}
+
+	.condensed-filters .form-group {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.condensed-filters label {
+		font-weight: 600;
+		margin-bottom: 5px;
+	}
+
+	.condensed-filters .form-control {
+		min-width: 180px;
+	}
+
+.table-responsive {
+	width: 100%;
+	overflow-x: auto;
+}
+
+/* Centrar la tabla y asegurar ancho completo */
+#tblVinc {
+	width: 100% !important;
+	margin: 0 auto;
+}
+
+/* Contenedor real de DataTables Buttons */
+#tblVinc_wrapper .dt-buttons {
+	margin-bottom: 16px !important; /* espacio con la tabla */
+	display: flex;
+	gap: 8px; /* espacio entre botones */
+	justify-content: flex-start; /* o center / flex-end */
+}
+
+/* Botón 'Detalles' en la última columna */
+.btn-details {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 12px;
+	font-size: .875rem;
+	font-weight: 600;
+	line-height: 1;
+	border-radius: 9999px; /* pill */
+	background: var(--verde);
+	color: #fff !important;
+	text-decoration: none !important;
+	border: none;
+	box-shadow: 0 2px 6px rgba(0,0,0,.08);
+	transition: transform .06s ease, box-shadow .2s ease, background .2s ease;
+	white-space: nowrap; /* que no se parta en 2 líneas */
+}
+
+	.btn-details:hover {
+		background: #159a7a;
+		box-shadow: 0 4px 12px rgba(26,177,146,.25);
+		color: #fff !important;
+	}

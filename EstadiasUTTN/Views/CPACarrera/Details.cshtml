@@ -1,0 +1,109 @@
+﻿@model EstadiasUTTN.ViewModel.CPACarrera
+
+@{
+    ViewBag.Title = "Detalles del Estudiante";
+}
+
+<div class="container">
+    <div class="row mb-3">
+        <div class="col-md-12">
+            <h2>Detalles del Estudiante</h2>
+            <hr />
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="fw-bold">@Html.DisplayNameFor(model => model.IdCPA)</label>
+                                <p>@Html.DisplayFor(model => model.IdCPA)</p>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="fw-bold">@Html.DisplayNameFor(model => model.Nombre)</label>
+                                <p>@Html.DisplayFor(model => model.Nombre)</p>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="fw-bold">@Html.DisplayNameFor(model => model.area)</label>
+                                <p>@Html.DisplayFor(model => model.area)</p>
+                            </div>
+
+                            @*<div class="mb-3">
+                                <label class="fw-bold">@Html.DisplayNameFor(model => model.Matricula)</label>
+                                <p>@Html.DisplayFor(model => model.Matricula)</p>
+                            </div>*@
+
+                            <div class="mb-3">
+                                <label class="fw-bold">@Html.DisplayNameFor(model => model.grado)</label>
+                                <p>@Html.DisplayFor(model => model.grado)</p>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="fw-bold">@Html.DisplayNameFor(model => model.grupo)</label>
+                                <p>@Html.DisplayFor(model => model.grupo)</p>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="fw-bold">@Html.DisplayNameFor(model => model.turno)</label>
+                                <p>@Html.DisplayFor(model => model.turno)</p>
+                            </div>
+
+                            @*<div class="mb-3">
+                                <label class="fw-bold">@Html.DisplayNameFor(model => model.CorreoElectronico)</label>
+                                <p>@Html.DisplayFor(model => model.CorreoElectronico)</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="fw-bold">@Html.DisplayNameFor(model => model.NombreEmpresa)</label>
+                                <p>@Html.DisplayFor(model => model.NombreEmpresa)</p>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="fw-bold">@Html.DisplayNameFor(model => model.NombreEmpresario)</label>
+                                <p>@Html.DisplayFor(model => model.NombreEmpresario)</p>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="fw-bold">@Html.DisplayNameFor(model => model.PuestoEmpresario)</label>
+                                <p>@Html.DisplayFor(model => model.PuestoEmpresario)</p>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="fw-bold">@Html.DisplayNameFor(model => model.Celular)</label>
+                                <p>@Html.DisplayFor(model => model.Celular)</p>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="fw-bold">@Html.DisplayNameFor(model => model.Telefono)</label>
+                                <p>@Html.DisplayFor(model => model.Telefono)</p>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="fw-bold">@Html.DisplayNameFor(model => model.NSS)</label>
+                                <p>@Html.DisplayFor(model => model.NSS)</p>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="fw-bold">@Html.DisplayNameFor(model => model.CURP)</label>
+                                <p>@Html.DisplayFor(model => model.CURP)</p>
+                            </div>*@
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col-md-12">
+            @Html.ActionLink("Regresar", "Index", null, new { @class = "btn btn-primary" })
+        </div>
+    </div>
+</div>

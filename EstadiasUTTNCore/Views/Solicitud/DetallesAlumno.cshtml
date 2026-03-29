@@ -1,0 +1,229 @@
+﻿@model EstadiasUTTNCore.Models.Solicitud
+
+@{
+    ViewBag.Title = "DetallesAlumno";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+
+    .drop-zone {
+        max-width: 140px;
+        height: 140px;
+        padding: 25px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-family: "Quicksand", sans-serif;
+        font-weight: 500;
+        font-size: 35px;
+        cursor: pointer;
+        color: #cccccc;
+        border: 4px dashed #009578;
+        border-radius: 10px;
+        margin-bottom: 60px;
+    }
+
+    .drop-zone--over {
+        border-style: solid;
+    }
+
+    .drop-zone__input {
+        display: none;
+    }
+
+    .drop-zone__thumb {
+        width: 100%;
+        height: 100%;
+        border-radius: 10px;
+        overflow: hidden;
+        background-color: #cccccc;
+        background-size: cover;
+        position: relative;
+    }
+
+    .selected {
+        border: 5px solid #72faff; /* Initial border color */
+        animation: colorChange 3s infinite; /* 5s animation duration, infinite loop */
+    }
+
+    select.invalid {
+        background-color: #ffdddd;
+    }
+
+    .btn-login-form {
+        background-color: #5cb85c !important;
+    }
+
+    #prevBtn {
+        background-color: grey;
+        font-weight: bold !important;
+        color: white;
+    }
+
+    .drop-zone__thumb::after {
+        content: attr(data-label);
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        padding: 5px 0;
+        color: #ffffff;
+        background: rgba(0, 0, 0, 0.75);
+        font-size: 14px;
+        text-align: center;
+    }
+
+    /* Multi-Step Form */
+    * {
+        box-sizing: border-box;
+    }
+
+    h1 {
+        text-align: center;
+    }
+
+    .step-title {
+        font-weight: bold;
+        margin: 15px 0px;
+    }
+
+    .line-dec {
+        width: 140px;
+        margin-top: 0;
+        margin-bottom: 15px;
+        height: 5px;
+        background: rgb(255, 217, 0);
+    }
+
+    .step-question {
+        font-weight: bold;
+    }
+
+    /* Mark input boxes that get errors during validation: */
+    input.invalid {
+        background-color: #ffdddd;
+    }
+
+    button {
+        background-color: #4CAF50;
+        color: #ffffff;
+        border: none;
+        padding: 10px 20px;
+        font-size: 17px;
+        cursor: pointer;
+    }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+    .nombre {
+        font-weight: bold;
+        color: #07846a;
+        font-size: 200%;
+        margin-bottom: 15px;
+    }
+</style>
+
+<div class="row" style="margin-top: 30px">
+    <div class="col-sm-12">
+        <div class="panel">
+            <h3 class="step-title">Detalles Alumno</h3>
+        </div>
+        <div class="panel-body">
+            <h2 class="nombre">Alumno: @Html.DisplayTextFor(m => m.Nombre) @Html.DisplayTextFor(m => m.Paterno) @Html.DisplayTextFor(m => m.Materno)</h2>
+            <form action="@Url.Action("FiltrarDesdeVista","Solicitud")" method="post">
+                <div>
+                    <label>Contacto</label>
+                    <p> @Html.DisplayTextFor(m => m.CorreoElectronico)</p>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label>Matricula</label>
+                        <p> @Html.DisplayTextFor(m => m.Username)</p>
+                    </div>
+                    <div class="col-md-3">
+                        <label>Carrera</label>
+                        <p> @Html.DisplayTextFor(m => m.Carrera)</p>
+                    </div>
+                    <div class="col-md-3">
+                        <label>Nivel</label>
+                        <p> @Html.DisplayTextFor(m => m.NombreNivel)</p>
+                    </div>
+                    <div class="col-md-3">
+                        <label>Estado</label>
+                        <p> @Html.DisplayTextFor(m => m.NombreEstado)</p>
+                    </div>
+                </div>
+                <div>
+                    <label>Empresa(s)</label>
+                    <p> @Html.DisplayTextFor(m => m.Preferencias)</p>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label>Grado</label>
+                        <p> @Html.DisplayTextFor(m => m.NombreGrado)</p>
+                    </div>
+                    <div class="col-md-3">
+                        <label>Grupo</label>
+                        <p> @Html.DisplayTextFor(m => m.NombreGrupo)</p>
+                    </div>
+                    <div class="col-md-3">
+                        <label>Año</label>
+                        <p> @Html.DisplayTextFor(m => m.Año)</p>
+                    </div>
+                    <div class="col-md-3">
+                        <label>Periodo</label>
+                        <p> @Html.DisplayTextFor(m => m.Periodo)</p>
+                    </div>
+                </div>
+                <div>
+                    <label>Observaciones</label>
+                    <p> @Html.DisplayTextFor(m => m.Observaciones)</p>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label>CV Español</label>
+                        @if (Model.CV_español_ruta.ToString().Length > 1)
+                        {
+                            <p><a target="_blank" href="@Url.Action("openFile","Solicitud",new { filePath = Model.CV_español_ruta})">CV Español</a></p>
+                        }
+                        else
+                        {
+                            <p>Pendiente</p>
+                        }
+                    </div>
+
+                    <div class="col-md-3">
+                        <label>CV Ingles</label>
+                        @if (Model.CV_ingles_ruta.ToString().Length > 1)
+                        {
+                            <p><a target="_blank" href="@Url.Action("openFile","Solicitud",new { filePath = Model.CV_ingles_ruta})">CV Inglés</a></p>
+                        }
+                        else
+                        {
+                            <p>Pendiente</p>
+                        }
+                    </div>
+                    <div class="col-md-3">
+                        <label>Constancia de Vigencia de Derechos del Seguro Social</label>
+                        @if (Model.Constancia_IMSS_ruta.ToString().Length > 1)
+                        {
+                            <p><a target="_blank" href="@Url.Action("openFile","Solicitud",new { filePath = Model.Constancia_IMSS_ruta})">Constancia de Vigencia de Derechos del Seguro Social</a></p>
+                        }
+                        else
+                        {
+                            <p>Pendiente</p>
+                        }
+                    </div>
+                </div>
+
+
+                <button type="submit" class=" btn btn-success">Regresar</button>
+            </form>
+        </div>
+    </div>
+</div>
+

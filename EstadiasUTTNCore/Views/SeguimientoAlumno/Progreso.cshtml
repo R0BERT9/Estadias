@@ -1,0 +1,94 @@
+﻿@model IEnumerable<EstadiasUTTNCore.ViewModel.IndexAsesorAlumno>
+
+@{
+    ViewBag.Title = "Progreso";
+}
+<link href="~/Content/alumnos_asesor.css" rel="stylesheet" />
+<h2>Progreso</h2>
+
+
+<h4> En esta sección puedes revisar el proceso actual de tu Seguimiento de Estancias y Estadías.</h4>
+<br />
+<br />
+<div class="progreso-table-container">
+    <table class="table table-striped table-hover">
+        <tr>
+
+            <th>
+                Progreso
+            </th>
+
+
+
+
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                @*<td>
+                        @Html.DisplayFor(modelItem => item.Nombre)
+                    </td>*@
+                @*<td>
+                        @Html.DisplayFor(modelItem => item.Grado)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Grupo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Turno)
+                    </td>*@
+
+
+
+                <td>
+                    <div class="etapas">
+                        <span class="etapa @(item.Etapa.Progreso >= 1 ? "active" : "")" data-stage="Anteproyecto"
+                              title="Anteproyecto">
+                            Anteproyecto
+                            @if (item.Etapa.Progreso >= 1)
+                            {
+                                <br /><small>@item.Etapa.Etapa1Fecha</small>
+                            }
+                        </span>
+                        <span class="etapa @(item.Etapa.Progreso >= 2 ? "active" : "")" data-stage="25"
+                              title="25%">
+                            25%
+                            @if (item.Etapa.Progreso >= 2)
+                            {
+                                <br /><small>@item.Etapa.Etapa2Fecha</small>
+                            }
+                        </span>
+                        <span class="etapa @(item.Etapa.Progreso >= 3 ? "active" : "")" data-stage="50"
+                              title="50%">
+                            50%
+                            @if (item.Etapa.Progreso >= 3)
+                            {
+                                <br /><small>@item.Etapa.Etapa3Fecha</small>
+                            }
+                        </span>
+                        <span class="etapa @(item.Etapa.Progreso >= 4 ? "active" : "")" data-stage="75"
+                              title="75%">
+                            75%
+                            @if (item.Etapa.Progreso >= 4)
+                            {
+                                <br /><small>@item.Etapa.Etapa4Fecha</small>
+                            }
+                        </span>
+                        <span class="etapa @(item.Etapa.Progreso >= 5 ? "active" : "")" data-stage="100"
+                              title="100%">
+                            100%
+                            @if (item.Etapa.Progreso >= 5)
+                            {
+                                <br /><small>@item.Etapa.Etapa5Fecha</small>
+                            }
+                        </span>
+                    </div>
+                </td>
+
+            </tr>
+        }
+
+    </table>
+</div>

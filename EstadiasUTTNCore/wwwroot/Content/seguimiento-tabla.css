@@ -1,0 +1,1362 @@
+﻿/* ============================================
+   TABLA SEGUIMIENTO ADMINISTRATIVO - ESTRUCTURA DE DOS CONTENEDORES
+   ============================================ */
+
+/* ✅ PRIMER CONTENEDOR: HEADER, FILTROS Y BOTONES */
+.header-controls-container {
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    margin: 20px 0 10px 0; /* ✅ MARGEN INFERIOR REDUCIDO */
+    border: 1px solid #e0e6ed;
+    overflow: visible;
+}
+
+    /* ✅ ENCABEZADO */
+    .header-controls-container .table-header {
+        background: linear-gradient(135deg, #1ab192 0%, #16967a 100%);
+        color: white;
+        padding: 20px;
+        border-bottom: 3px solid #16967a;
+        border-radius: 8px 8px 0 0;
+        position: relative;
+        z-index: 20;
+    }
+
+        .header-controls-container .table-header h2 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .header-controls-container .table-header .subtitle {
+            margin: 5px 0 0 0;
+            font-size: 14px;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+    /* ✅ FILTROS DENTRO DEL PRIMER CONTENEDOR */
+    .header-controls-container .filtros-container {
+        background: #ffffff;
+        padding: 0 20px;
+        border-bottom: 1px solid #e0e6ed;
+        position: relative;
+        z-index: 15;
+    }
+
+    /* ✅ BOTONES DE EXPORTACIÓN DENTRO DEL PRIMER CONTENEDOR */
+    .header-controls-container .export-buttons-container {
+        background: #ffffff;
+        padding: 15px 20px;
+        border-radius: 0 0 8px 8px; /* ✅ REDONDEADO INFERIOR */
+        position: relative;
+        z-index: 15;
+        overflow: visible;
+    }
+
+        /* ✅ CONTENEDOR DE LOS BOTONES */
+        .header-controls-container .export-buttons-container #dataTableButtons {
+            margin: 0;
+            padding: 0;
+            display: block;
+        }
+
+        /* ✅ ESTILO PARA LOS BOTONES DE EXPORTACIÓN */
+        .header-controls-container .export-buttons-container .dt-buttons,
+        .header-controls-container #dataTableButtons .dt-buttons {
+            display: inline-flex;
+            gap: 10px;
+            justify-content: flex-start;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 0;
+            padding: 0;
+        }
+
+            .header-controls-container .export-buttons-container .dt-buttons .btn,
+            .header-controls-container #dataTableButtons .dt-buttons .btn {
+                background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%) !important;
+                color: #495057 !important;
+                border: 2px solid #dee2e6 !important;
+                border-radius: 8px !important;
+                font-size: 12px !important;
+                font-weight: 600 !important;
+                text-transform: uppercase !important;
+                letter-spacing: 0.5px !important;
+                padding: 10px 20px !important;
+                min-width: 120px !important;
+                height: 40px !important;
+                transition: all 0.3s ease !important;
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1) !important;
+                cursor: pointer;
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                gap: 8px !important;
+                margin: 0 5px 0 0 !important;
+            }
+
+                /* ✅ BOTÓN EXCEL - VERDE */
+                .header-controls-container .export-buttons-container .dt-buttons .btn.btn-success,
+                .header-controls-container #dataTableButtons .dt-buttons .btn.btn-success {
+                    background: #1ab192 !important;
+                    color: white !important;
+                    border-color: #1ab192 !important;
+                }
+
+                    .header-controls-container .export-buttons-container .dt-buttons .btn.btn-success:hover,
+                    .header-controls-container #dataTableButtons .dt-buttons .btn.btn-success:hover {
+                        background: #15997d !important;
+                        transform: translateY(-2px) !important;
+                        box-shadow: 0 4px 12px rgba(26, 177, 146, 0.3) !important;
+                    }
+
+                /* ✅ BOTÓN IMPRIMIR - AZUL */
+                .header-controls-container .export-buttons-container .dt-buttons .btn.btn-primary,
+                .header-controls-container #dataTableButtons .dt-buttons .btn.btn-primary {
+                    background: #2e6da4 !important;
+                    color: white !important;
+                    border-color: #2e6da4 !important;
+                }
+
+                    .header-controls-container .export-buttons-container .dt-buttons .btn.btn-primary:hover,
+                    .header-controls-container #dataTableButtons .dt-buttons .btn.btn-primary:hover {
+                        background: #2e6da4 !important;
+                        transform: translateY(-2px) !important;
+                        box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3) !important;
+                    }
+
+                /* ✅ ICONOS EN BOTONES */
+                .header-controls-container .export-buttons-container .dt-buttons .btn i,
+                .header-controls-container #dataTableButtons .dt-buttons .btn i {
+                    font-size: 14px !important;
+                    margin-right: 5px !important;
+                }
+
+/* ✅ SEGUNDO CONTENEDOR: TABLA Y PAGINACIÓN */
+.table-data-container {
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    margin: 10px 0 20px 0; /* ✅ MARGEN SUPERIOR REDUCIDO */
+    border: 1px solid #e0e6ed;
+    overflow: visible;
+}
+
+    /* ✅ CONTENEDOR SOLO PARA LA TABLA - SIN ESPACIO IZQUIERDO */
+    .table-data-container .table-scroll-container {
+        overflow-x: auto;
+        overflow-y: visible;
+        background: #ffffff;
+        margin: 0;
+        padding: 0;
+        border-radius: 8px 8px 0 0; /* ✅ REDONDEADO SUPERIOR */
+    }
+
+    /* ✅ CONTENEDOR DE PAGINACIÓN DENTRO DEL SEGUNDO CONTENEDOR */
+    .table-data-container .pagination-container {
+        background: #ffffff;
+        padding: 20px;
+        border-top: 1px solid #e0e6ed;
+        border-radius: 0 0 8px 8px; /* ✅ REDONDEADO INFERIOR */
+        position: relative;
+        z-index: 15;
+        overflow: visible;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+        /* ✅ INFORMACIÓN DE REGISTROS */
+        .table-data-container .pagination-container #dataTableInfo {
+            color: #6c757d;
+            font-size: 14px;
+            font-weight: 500;
+            margin: 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 1px solid #dee2e6;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        /* ✅ CONTROLES DE PAGINACIÓN */
+        .table-data-container .pagination-container #dataTablePagination {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+            .table-data-container .pagination-container #dataTablePagination .dataTables_paginate {
+                margin: 0;
+            }
+
+                .table-data-container .pagination-container #dataTablePagination .dataTables_paginate .paginate_button {
+                    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%) !important;
+                    color: #495057 !important;
+                    border: 2px solid #dee2e6 !important;
+                    border-radius: 8px !important;
+                    padding: 8px 12px !important;
+                    margin: 0 2px !important;
+                    font-size: 12px !important;
+                    font-weight: 600 !important;
+                    transition: all 0.3s ease !important;
+                    min-width: 40px !important;
+                    text-align: center !important;
+                    cursor: pointer !important;
+                    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05) !important;
+                }
+
+                    .table-data-container .pagination-container #dataTablePagination .dataTables_paginate .paginate_button:hover {
+                        background: linear-gradient(135deg, #1ab192 0%, #16967a 100%) !important;
+                        color: white !important;
+                        border-color: #1ab192 !important;
+                        transform: translateY(-1px) !important;
+                        box-shadow: 0 4px 8px rgba(26, 177, 146, 0.2) !important;
+                    }
+
+                    .table-data-container .pagination-container #dataTablePagination .dataTables_paginate .paginate_button.current {
+                        background: linear-gradient(135deg, #1ab192 0%, #16967a 100%) !important;
+                        color: white !important;
+                        border-color: #1ab192 !important;
+                        box-shadow: 0 3px 8px rgba(26, 177, 146, 0.3) !important;
+                    }
+
+                    .table-data-container .pagination-container #dataTablePagination .dataTables_paginate .paginate_button.disabled {
+                        background: #f8f9fa !important;
+                        color: #adb5bd !important;
+                        border-color: #dee2e6 !important;
+                        cursor: not-allowed !important;
+                        opacity: 0.6 !important;
+                    }
+
+                        .table-data-container .pagination-container #dataTablePagination .dataTables_paginate .paginate_button.disabled:hover {
+                            transform: none !important;
+                            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05) !important;
+                        }
+
+/* ✅ TABLA PRINCIPAL - SIN MÁRGENES NI PADDING ADICIONALES */
+#tblSegAdmin {
+    margin: 0 !important;
+    background: #ffffff;
+    border: none;
+    font-size: 13px;
+    width: 100%;
+    min-width: 1400px;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+    /* ✅ ENCABEZADOS DE COLUMNA - CORREGIDO PARA MOSTRAR NOMBRES COMPLETOS */
+    #tblSegAdmin thead th {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        color: #495057;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 10px; /* ✅ Reducido ligeramente para dar más espacio */
+        letter-spacing: 0.3px; /* ✅ Reducido para compactar */
+        padding: 12px 6px; /* ✅ Reducido padding horizontal */
+        border-bottom: 2px solid #1ab192;
+        border-right: 1px solid #dee2e6;
+        text-align: center;
+        vertical-align: middle;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        white-space: normal; /* ✅ CAMBIO: permitir salto de línea */
+        word-wrap: break-word; /* ✅ AGREGADO: permitir corte de palabras largas */
+        line-height: 1.2; /* ✅ AGREGADO: altura de línea compacta */
+        overflow: visible; /* ✅ AGREGADO: mostrar contenido completo */
+        text-overflow: unset; /* ✅ AGREGADO: anular corte con ellipsis */
+        height: auto; /* ✅ AGREGADO: altura automática para encabezados largos */
+        min-height: 50px; /* ✅ AGREGADO: altura mínima uniforme */
+    }
+
+        #tblSegAdmin thead th:last-child {
+            width: 160px !important; /* O más si lo necesitas */
+            min-width: 140px !important;
+            max-width: 200px;
+        }
+
+        /* ✅ ANCHOS ESPECÍFICOS PARA COLUMNAS - AJUSTADOS PARA NOMBRES LARGOS */
+        #tblSegAdmin thead th:nth-child(1) {
+            width: 80px;
+        }
+        /* Grado */
+        #tblSegAdmin thead th:nth-child(2) {
+            width: 80px;
+        }
+        /* Grupo */
+        #tblSegAdmin thead th:nth-child(3) {
+            width: 80px;
+        }
+        /* Turno */
+        #tblSegAdmin thead th:nth-child(4) {
+            width: 120px;
+        }
+        /* Matrícula */
+        #tblSegAdmin thead th:nth-child(5) {
+            width: 120px;
+        }
+        /* Paterno */
+        #tblSegAdmin thead th:nth-child(6) {
+            width: 120px;
+        }
+        /* Materno */
+        #tblSegAdmin thead th:nth-child(7) {
+            width: 120px;
+        }
+        /* Nombre */
+        #tblSegAdmin thead th:nth-child(8) {
+            width: 130px; /* ✅ AUMENTADO para nombres largos */
+        }
+        /* CV - Curriculum Vitae */
+        #tblSegAdmin thead th:nth-child(9) {
+            width: 120px; /* ✅ AUMENTADO para nombre completo */
+        }
+        /* SF - Seguro Facultativo */
+        #tblSegAdmin thead th:nth-child(10) {
+            width: 120px; /* ✅ AUMENTADO para nombre completo */
+        }
+        /* CPA - Carta de Presentación */
+        #tblSegAdmin thead th:nth-child(11) {
+            width: 130px; /* ✅ AUMENTADO para nombre completo */
+        }
+        /* CAA - Carta de Aceptación */
+        #tblSegAdmin thead th:nth-child(12) {
+            width: 130px; /* ✅ AUMENTADO para nombre completo */
+        }
+        /* RP - Reporte de Proyecto */
+        #tblSegAdmin thead th:nth-child(13) {
+            width: 130px; /* ✅ AUMENTADO para nombre completo */
+        }
+        /* RE - Reporte de Evaluación */
+        #tblSegAdmin thead th:nth-child(14) {
+            width: 130px; /* ✅ AUMENTADO para nombre completo */
+        }
+        /* DIC - Dictamen */
+        #tblSegAdmin thead th:nth-child(15) {
+            width: 120px; /* ✅ AUMENTADO para nombre completo */
+        }
+        /* PROT - Protocolo */
+        #tblSegAdmin thead th:nth-child(16) {
+            width: 120px; /* ✅ AUMENTADO para nombre completo */
+        }
+        /* CTA - Carta de Terminación */
+        #tblSegAdmin thead th:nth-child(17) {
+            width: 140px;
+        }
+    /* Acciones */
+
+    /* Filas de la tabla */
+    #tblSegAdmin tbody tr {
+        transition: all 0.3s ease;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+        #tblSegAdmin tbody tr:hover {
+            background-color: #f8fffe !important;
+            transform: translateY(-1px);
+            box-shadow: 0 3px 8px rgba(26, 177, 146, 0.1);
+        }
+
+        #tblSegAdmin tbody tr:nth-child(even) {
+            background-color: #fafbfc;
+        }
+
+            #tblSegAdmin tbody tr:nth-child(even):hover {
+                background-color: #f8fffe !important;
+            }
+
+    /* ✅ CONFIGURACIÓN BASE PARA TODAS LAS CELDAS */
+    #tblSegAdmin tbody td {
+        padding: 15px 8px;
+        border-right: 1px solid #f0f0f0;
+        text-align: center;
+        font-size: 12px;
+        color: #495057;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-height: 60px;
+        position: relative;
+        /* ✅ NO ESTABLECER vertical-align AQUÍ - se maneja por columna específica */
+    }
+
+        #tblSegAdmin tbody td:last-child {
+            border-right: none;
+        }
+
+        /* ✅ COLUMNAS GRADO, GRUPO Y TURNO - ALINEACIÓN SUPERIOR */
+        #tblSegAdmin tbody td:nth-child(1),
+        #tblSegAdmin tbody td:nth-child(2),
+        #tblSegAdmin tbody td:nth-child(3) {
+            vertical-align: top !important;
+            text-align: center !important;
+            font-weight: 600 !important;
+            padding-top: 18px !important; /* ✅ PADDING ESPECÍFICO PARA ALINEAR CON BOTONES */
+        }
+
+        /* ✅ INFORMACIÓN DEL ESTUDIANTE - CENTRADO VERTICAL */
+        #tblSegAdmin tbody td:nth-child(4),
+        #tblSegAdmin tbody td:nth-child(5),
+        #tblSegAdmin tbody td:nth-child(6),
+        #tblSegAdmin tbody td:nth-child(7) {
+            text-align: left !important;
+            font-weight: 500 !important;
+            vertical-align: middle !important; /* ✅ MANTENER CENTRADO PARA DATOS DE ESTUDIANTE */
+        }
+
+        /* ✅ COLUMNAS CON BOTONES - ALINEACIÓN SUPERIOR PARA BOTONES */
+        #tblSegAdmin tbody td:nth-child(8),
+        #tblSegAdmin tbody td:nth-child(9),
+        #tblSegAdmin tbody td:nth-child(10),
+        #tblSegAdmin tbody td:nth-child(11),
+        #tblSegAdmin tbody td:nth-child(12),
+        #tblSegAdmin tbody td:nth-child(13),
+        #tblSegAdmin tbody td:nth-child(14),
+        #tblSegAdmin tbody td:nth-child(15),
+        #tblSegAdmin tbody td:nth-child(16),
+        #tblSegAdmin tbody td:nth-child(17) {
+            vertical-align: top !important;
+            text-align: center !important;
+            padding-top: 15px !important; /* ✅ PADDING ESPECÍFICO PARA COLUMNAS DE BOTONES */
+        }
+
+    /* ✅ BOTONES UNIFORMES - TODOS CON EL MISMO TAMAÑO */
+    #tblSegAdmin .btn {
+        /border-radius: 18px !important;
+        / font-size: 9px !important;
+        font-weight: 600 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.3px !important;
+        padding: 6px 10px !important;
+        border: 2px solid !important;
+        cursor: pointer;
+        /transition: all 0.3s ease !important;
+        / min-width: 90px !important;
+        max-width: 90px !important;
+        height: 32px !important;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+        position: relative;
+        overflow: hidden;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        white-space: nowrap !important;
+        margin-top: 0 !important; /* ✅ ASEGURAR POSICIÓN INICIAL UNIFORME */
+        margin-bottom: 8px !important; /* ✅ ESPACIO PARA FECHAS */
+    }
+
+        /* Efecto hover uniforme */
+        #tblSegAdmin .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            transition: left 0.5s;
+        }
+
+        #tblSegAdmin .btn:hover::before {
+            left: 100%;
+        }
+
+    /* ✅ ESTADOS ESPECÍFICOS - COLORES UNIFORMES */
+    #tblSegAdmin .btn-success {
+        background: #1dac52 !important;
+        color: white !important;
+        border-color: #1dac52 !important;
+    }
+
+        #tblSegAdmin .btn-success:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: #1dac52 !important;
+        }
+
+    #tblSegAdmin .btn-warning {
+        background: #2d76ff !important;
+        color: #212529 !important;
+        border-color: #ffc107 !important;
+    }
+
+        #tblSegAdmin .btn-warning:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: #2d76ff !important;
+        }
+
+    #tblSegAdmin .btn-danger {
+        background: #dc3545 !important;
+        color: white !important;
+        border-color: #dc3545 !important;
+        opacity: 0.8 !important;
+        cursor: not-allowed !important;
+    }
+
+        #tblSegAdmin .btn-danger:hover {
+            transform: none !important;
+            box-shadow: #dc3545 !important;
+        }
+
+    #tblSegAdmin .btn-secondary {
+        background: #777777 !important;
+        color: white !important;
+        border-color: #777777 !important;
+    }
+
+        #tblSegAdmin .btn-secondary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: #777777 !important;
+        }
+
+    /* ✅ BOTÓN DE DESCARGA - TAMBIÉN UNIFORME */
+    #tblSegAdmin .btn-primary {
+        white-space: normal !important;
+        word-break: break-word !important;
+        min-width: 120px !important;
+        max-width: 160px !important;
+        height: auto !important;
+        padding: 6px 10px !important;
+        line-height: 1.1 !important;
+    }
+
+        #tblSegAdmin .btn-primary:hover {
+            background: #1b7c6a !important;
+            color: white !important;
+            transform: translateY(-2px);
+            box-shadow: #1b7c6a !important;
+            text-decoration: none;
+        }
+
+        #tblSegAdmin .btn-primary i {
+            font-size: 10px;
+        }
+
+    /* ✅ FECHAS DE ACEPTACIÓN - POSICIONAMIENTO UNIFORME ABSOLUTO */
+    #tblSegAdmin tbody td p {
+        margin: 0 !important;
+        font-size: 9px;
+        color: #6c757d;
+        font-style: italic;
+        font-weight: 400;
+        white-space: nowrap;
+        line-height: 1.1;
+        position: absolute !important;
+        bottom: 8px !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        width: 100% !important;
+        text-align: center !important;
+    }
+
+    /* ✅ OCULTAR BR PARA CONTROL ABSOLUTO DE POSICIONAMIENTO */
+    #tblSegAdmin tbody td br {
+        display: none !important;
+    }
+
+/* Panel de filtros */
+.panel-default {
+    border: 1px solid #e0e6ed;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    margin: 0;
+}
+
+.panel-heading {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-bottom: 2px solid #1ab192;
+    border-radius: 8px 8px 0 0;
+}
+
+.panel-title a {
+    color: #495057;
+    font-weight: 600;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+    .panel-title a:hover {
+        color: #1ab192;
+        text-decoration: none;
+    }
+
+    .panel-title a i {
+        color: #1ab192;
+    }
+
+/* ✅ SCROLL BAR PERSONALIZADA SOLO PARA LA TABLA */
+.table-scroll-container::-webkit-scrollbar {
+    height: 12px;
+}
+
+.table-scroll-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 6px;
+}
+
+.table-scroll-container::-webkit-scrollbar-thumb {
+    background: #1ab192;
+    border-radius: 6px;
+    transition: background 0.3s ease;
+}
+
+    .table-scroll-container::-webkit-scrollbar-thumb:hover {
+        background: #16967a;
+    }
+
+/* Estilos para DataTables - SOLO LOS QUE NO ESTÁN EN CONTENEDORES ESPECÍFICOS */
+.dataTables_wrapper .dataTables_length select,
+.dataTables_wrapper .dataTables_filter input {
+    border: 2px solid #e9ecef;
+    border-radius: 6px;
+    padding: 6px 12px;
+    transition: border-color 0.3s ease;
+}
+
+    .dataTables_wrapper .dataTables_length select:focus,
+    .dataTables_wrapper .dataTables_filter input:focus {
+        border-color: #1ab192;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(26, 177, 146, 0.1);
+    }
+
+/* ✅ OVERRIDE FORZADO PARA TODOS LOS BOTONES DE DATATABLES - GENERAL */
+.dt-buttons .btn,
+.dt-button,
+.buttons-excel,
+.buttons-print {
+    margin: 0 5px 0 0 !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    font-size: 11px !important;
+    padding: 8px 16px !important;
+    transition: all 0.3s ease !important;
+    position: relative !important;
+    float: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+    .dt-buttons .btn:hover,
+    .dt-button:hover,
+    .buttons-excel:hover,
+    .buttons-print:hover {
+        transform: translateY(-2px) !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+    }
+
+/* ✅ FORZAR POSICIONAMIENTO EN CUALQUIER ESTADO */
+.dataTables_wrapper .dt-buttons {
+    position: relative !important;
+    left: 0 !important;
+    transform: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    float: none !important;
+    display: inline-flex !important;
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+    .header-controls-container,
+    .table-data-container {
+        margin: 10px;
+        border-radius: 6px;
+    }
+
+        .header-controls-container .filtros-container {
+            padding: 0 10px;
+        }
+
+        /* ✅ CONTENEDORES EN MÓVILES */
+        .header-controls-container .export-buttons-container,
+        .table-data-container .pagination-container {
+            padding: 10px;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+            .header-controls-container .export-buttons-container .dt-buttons,
+            .header-controls-container #dataTableButtons .dt-buttons {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+                .header-controls-container .export-buttons-container .dt-buttons .btn,
+                .header-controls-container #dataTableButtons .dt-buttons .btn {
+                    min-width: 100px !important;
+                    font-size: 11px !important;
+                    padding: 8px 15px !important;
+                }
+
+        .table-data-container .pagination-container {
+            justify-content: center;
+            text-align: center;
+        }
+
+    #tblSegAdmin {
+        font-size: 11px;
+        min-width: 1500px; /* ✅ AUMENTADO para acomodar columnas más anchas */
+    }
+
+        #tblSegAdmin thead th,
+        #tblSegAdmin tbody td {
+            padding: 8px 4px;
+        }
+
+        #tblSegAdmin .btn {
+            font-size: 8px !important;
+            padding: 4px 8px !important;
+            min-width: 80px !important;
+            max-width: 80px !important;
+            height: 28px !important;
+        }
+
+        #tblSegAdmin .btn-primary {
+            min-width: 100px !important;
+            max-width: 100px !important;
+        }
+
+        /* ✅ FECHAS EN MÓVILES */
+        #tblSegAdmin tbody td p {
+            bottom: 4px !important;
+            font-size: 8px !important;
+        }
+}
+
+/* Override para Bootstrap */
+.table > thead > tr > th,
+.table > tbody > tr > th,
+.table > tfoot > tr > th,
+.table > thead > tr > td,
+.table > tbody > tr > td,
+.table > tfoot > tr > td {
+    border-top: none;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: #fafbfc;
+}
+
+/* Animaciones de carga */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.header-controls-container,
+.table-data-container {
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* Estados de carga */
+.loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #1ab192;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* ✅ ESTILOS ADICIONALES PARA ASEGURAR SEPARACIÓN COMPLETA */
+
+/* Ocultar controles de DataTables que puedan aparecer automáticamente */
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dataTables_filter,
+.dataTables_info,
+.dataTables_wrapper .dataTables_paginate {
+    display: none !important;
+}
+
+/* Solo mostrar cuando están en sus contenedores específicos */
+.header-controls-container #dataTableButtons,
+.table-data-container #dataTableInfo,
+.table-data-container #dataTablePagination {
+    display: block !important;
+}
+
+    .table-data-container #dataTablePagination .dataTables_paginate {
+        display: inline-block !important;
+    }
+
+/* Limpiar cualquier margen residual */
+.dataTables_wrapper {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Asegurar que los botones estén visibles en su contenedor */
+.header-controls-container .dt-buttons {
+    visibility: visible !important;
+    display: inline-flex !important;
+}
+
+/* Eliminar cualquier posicionamiento absoluto residual */
+.dt-buttons,
+.dataTables_info,
+.dataTables_paginate {
+    position: static !important;
+}
+
+/* ✅ ============================================
+   CORRECCIÓN CRÍTICA: ANULAR PADDING DE LAYOUT.CSHTML
+   ============================================ */
+
+/* Anular el padding que viene del _Layout.cshtml que causa el espacio en blanco */
+.body-content {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+/* Asegurar que nuestros contenedores tengan el ancho completo */
+.header-controls-container,
+.table-data-container {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+    /* Forzar que la tabla use todo el ancho disponible sin espacios */
+    .table-data-container .table-scroll-container {
+        overflow-x: auto;
+        overflow-y: visible;
+        background: #ffffff;
+        margin: 0;
+        padding: 0;
+        border-radius: 8px 8px 0 0;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+/* Asegurar que no haya márgenes en el contenedor de DataTables */
+.dataTables_wrapper {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Forzar que la tabla principal ocupe todo el espacio */
+#tblSegAdmin {
+    margin: 0 !important;
+    background: #ffffff;
+    border: none;
+    font-size: 13px;
+    min-width: 1400px;
+    width: auto !important; /* <-- Cambia esto */
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+/* ============================================
+   CORRECCIÓN: RESTAURAR BARRA DE BÚSQUEDA DE DATATABLES
+   ============================================ */
+
+/* Crear un contenedor específico para la búsqueda de DataTables */
+.table-data-container .search-container {
+    background: #ffffff;
+    padding: 15px 20px;
+    border-bottom: 1px solid #e0e6ed;
+    position: relative;
+    z-index: 15;
+    display: flex;
+    justify-content: flex-end; /* Alinear a la derecha como es tradicional */
+    align-items: center;
+}
+
+/* Mostrar solo la búsqueda de DataTables en nuestro contenedor personalizado */
+.table-data-container #dataTableSearch .dataTables_filter {
+    display: block !important;
+    margin: 0 !important;
+}
+
+    .table-data-container #dataTableSearch .dataTables_filter label {
+        display: flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+        margin: 0 !important;
+        font-weight: 600 !important;
+        color: #495057 !important;
+        font-size: 14px !important;
+    }
+
+    .table-data-container #dataTableSearch .dataTables_filter input {
+        margin-left: 0 !important;
+        border: 2px solid #e9ecef !important;
+        border-radius: 6px !important;
+        padding: 8px 12px !important;
+        transition: border-color 0.3s ease !important;
+        min-width: 250px !important;
+        font-size: 14px !important;
+    }
+
+        .table-data-container #dataTableSearch .dataTables_filter input:focus {
+            border-color: #1ab192 !important;
+            outline: none !important;
+            box-shadow: 0 0 0 3px rgba(26, 177, 146, 0.1) !important;
+        }
+
+        /* Aplicar el mismo estilo que otros elementos del sistema */
+        .table-data-container #dataTableSearch .dataTables_filter input::placeholder {
+            color: #6c757d;
+            font-style: italic;
+        }
+
+/* ============================================
+   ALERTAS PERSONALIZADAS - CORREGIDO PARA ESTABILIDAD MÓVIL
+   ============================================ */
+
+/* Estilo base para todas las alertas - POSICIONAMIENTO FIJO MEJORADO */
+.alert-custom {
+    position: fixed !important;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10000; /* Aumentado para estar por encima de todo */
+    min-width: 320px;
+    max-width: 500px;
+    padding: 16px 20px;
+    border-radius: 8px;
+    border: none;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+    backdrop-filter: blur(10px);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    animation: slideInDown 0.4s ease-out;
+    /* PROPIEDADES CRÍTICAS PARA ESTABILIDAD */
+    pointer-events: auto !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    display: block !important;
+}
+
+/* Alerta de información (estilo principal) - Color gris "no encontrado" */
+.alert-info-custom {
+    background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+    color: white;
+    border-left: 4px solid #343a40;
+}
+
+/* Alerta de éxito */
+.alert-success-custom {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    color: white;
+    border-left: 4px solid #1e7e34;
+}
+
+/* Alerta de advertencia */
+.alert-warning-custom {
+    background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+    color: #212529;
+    border-left: 4px solid #e0a800;
+}
+
+/* Alerta de error */
+.alert-error-custom {
+    background: linear-gradient(135deg, #dc3545 0%, #e83e8c 100%);
+    color: white;
+    border-left: 4px solid #bd2130;
+}
+
+/* Contenido de la alerta */
+.alert-custom .alert-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.alert-custom .alert-icon {
+    font-size: 18px;
+    opacity: 0.9;
+}
+
+.alert-custom .alert-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: 0.5px;
+}
+
+.alert-custom .alert-message {
+    font-size: 14px;
+    margin: 0;
+    opacity: 0.95;
+    line-height: 1.4;
+}
+
+/* Botón de cerrar */
+.alert-custom .alert-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: 20px;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+    padding: 4px;
+    line-height: 1;
+}
+
+    .alert-custom .alert-close:hover {
+        opacity: 1;
+    }
+
+/* Animaciones SIN TRANSFORM para evitar conflictos móviles */
+@keyframes slideInDown {
+    0% {
+        top: 30px;
+        opacity: 0;
+    }
+
+    100% {
+        top: 70px;
+        opacity: 1;
+    }
+}
+
+@keyframes slideOutUp {
+    0% {
+        top: 70px;
+        opacity: 1;
+    }
+
+    100% {
+        top: 30px;
+        opacity: 0;
+    }
+}
+
+.alert-custom.fade-out {
+    animation: slideOutUp 0.3s ease-in forwards;
+}
+
+/* RESPONSIVIDAD COMPLETAMENTE REESCRITA PARA MÓVILES */
+@media screen and (max-width: 768px) {
+    .alert-custom {
+        position: fixed !important;
+        top: 80px !important;
+        left: 10px !important;
+        right: 10px !important;
+        transform: none !important; /* CRÍTICO: Sin transform */
+        min-width: auto !important;
+        max-width: none !important;
+        width: auto !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+        z-index: 10000 !important;
+    }
+
+    /* Animaciones móviles SIN transform */
+    @keyframes slideInDownMobile {
+        0% {
+            top: 40px;
+            opacity: 0;
+        }
+
+        100% {
+            top: 80px;
+            opacity: 1;
+        }
+    }
+
+    @keyframes slideOutUpMobile {
+        0% {
+            top: 80px;
+            opacity: 1;
+        }
+
+        100% {
+            top: 40px;
+            opacity: 0;
+        }
+    }
+
+    .alert-custom {
+        animation: slideInDownMobile 0.4s ease-out !important;
+    }
+
+        .alert-custom.fade-out {
+            animation: slideOutUpMobile 0.3s ease-in forwards !important;
+        }
+
+        .alert-custom .alert-title {
+            font-size: 15px;
+        }
+
+        .alert-custom .alert-message {
+            font-size: 13px;
+            line-height: 1.3;
+        }
+}
+
+/* Pantallas muy pequeñas */
+@media screen and (max-width: 480px) {
+    .alert-custom {
+        top: 85px !important;
+        left: 5px !important;
+        right: 5px !important;
+        padding: 14px 16px !important;
+    }
+
+        .alert-custom .alert-title {
+            font-size: 14px;
+        }
+
+        .alert-custom .alert-message {
+            font-size: 12px;
+        }
+}
+
+/* ============================================
+   MODAL PDF - DISEÑO RESPONSIVE MEJORADO
+   ============================================ */
+
+/* Estilos base para el modal */
+#modalPDF .modal-dialog {
+    max-width: 90%;
+    width: 1000px;
+    margin: 30px auto;
+}
+
+#modalPDF .modal-content {
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border: none;
+}
+
+#modalPDF .modal-header {
+    background: linear-gradient(135deg, #1ab192 0%, #16967a 100%);
+    color: white;
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    padding: 15px 20px;
+}
+
+#modalPDF .modal-title {
+    font-weight: 600;
+    font-size: 18px;
+}
+
+#modalPDF .modal-header .close {
+    color: white;
+    opacity: 0.8;
+    font-size: 24px;
+    font-weight: normal;
+    text-shadow: none;
+}
+
+    #modalPDF .modal-header .close:hover {
+        opacity: 1;
+        color: white;
+    }
+
+#modalPDF .modal-body {
+    padding: 0;
+    background: #f8f9fa;
+}
+
+    #modalPDF .modal-body .text-center {
+        margin: 0;
+    }
+
+#modalPDF #pdfViewer {
+    width: 100%;
+    height: 500px;
+    border: none;
+    background: white;
+    display: block;
+}
+
+#modalPDF .modal-footer {
+    background: #f8f9fa;
+    border-top: 1px solid #e9ecef;
+    border-radius: 0 0 8px 8px;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+    #modalPDF .modal-footer .btn {
+        border-radius: 6px;
+        font-weight: 600;
+        padding: 8px 16px;
+        min-width: 100px;
+        transition: all 0.3s ease;
+    }
+
+        #modalPDF .modal-footer .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+/* RESPONSIVE PARA MÓVILES */
+@media (max-width: 768px) {
+    #modalPDF .modal-dialog {
+        max-width: 95%;
+        width: auto;
+        margin: 10px auto;
+        height: calc(100vh - 20px);
+        display: flex;
+        flex-direction: column;
+    }
+
+    #modalPDF .modal-content {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        border-radius: 8px;
+    }
+
+    #modalPDF .modal-header {
+        flex-shrink: 0;
+        padding: 12px 15px;
+    }
+
+    #modalPDF .modal-title {
+        font-size: 16px;
+    }
+
+    #modalPDF .modal-body {
+        flex: 1;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+        #modalPDF .modal-body .text-center {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+    #modalPDF #pdfViewer {
+        flex: 1;
+        height: auto;
+        min-height: 400px;
+    }
+
+    #modalPDF .modal-footer {
+        flex-shrink: 0;
+        padding: 10px 15px;
+        gap: 8px;
+    }
+
+        #modalPDF .modal-footer .btn {
+            font-size: 12px;
+            padding: 6px 12px;
+            min-width: 80px;
+            flex: 1;
+            max-width: 120px;
+        }
+}
+
+/* Pantallas muy pequeñas */
+@media (max-width: 480px) {
+    #modalPDF .modal-dialog {
+        margin: 5px auto;
+        height: calc(100vh - 10px);
+        max-width: 98%;
+    }
+
+    #modalPDF .modal-header {
+        padding: 10px 12px;
+    }
+
+    #modalPDF .modal-title {
+        font-size: 14px;
+    }
+
+    #modalPDF .modal-footer {
+        padding: 8px 12px;
+    }
+
+        #modalPDF .modal-footer .btn {
+            font-size: 11px;
+            padding: 5px 8px;
+            min-width: 60px;
+        }
+
+    #modalPDF #pdfViewer {
+        min-height: 350px;
+    }
+}
+
+/* Asegurar que el modal esté por encima de las alertas */
+#modalPDF {
+    z-index: 10050;
+}
+
+    #modalPDF .modal-backdrop {
+        z-index: 10040;
+    }
+
+/* Mejorar la visibilidad del PDF en dispositivos táctiles */
+@media (max-width: 768px) {
+    #modalPDF #pdfViewer {
+        -webkit-overflow-scrolling: touch;
+        overflow: auto;
+    }
+}
+
+/* Ajustes adicionales para landscape en móviles */
+@media (max-width: 768px) and (orientation: landscape) {
+    #modalPDF .modal-dialog {
+        height: calc(100vh - 10px);
+        margin: 5px auto;
+    }
+
+    #modalPDF #pdfViewer {
+        min-height: 300px;
+    }
+
+    #modalPDF .modal-header,
+    #modalPDF .modal-footer {
+        padding: 8px 15px;
+    }
+}

@@ -1,0 +1,569 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+@{
+    var session = HttpContextAccessor.HttpContext.Session;
+    
+    // ESTA ES LA CLAVE: Si "Mat" no existe, usuario será null y no se verá nada
+    var usuario = session.GetString("Mat");
+    
+    // Usamos el operador ?? 0 para que si no hay sesión, valgan cero y no truene
+    int idPerfil = session.GetInt32("IdPerfil") ?? 0;
+    int idArea = session.GetInt32("Area") ?? 0;
+    int idCPA = session.GetInt32("IdCPA") ?? 0;
+    int idSeguimiento = session.GetInt32("IdSeguimiento") ?? 0;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="@Url.Content("~/favicon.ico")" />
+    <link rel="shortcut icon" type="image/x-icon" href="@Url.Content("~/favicon.ico")" />
+    <title>
+        @ViewBag.Title - UTTN
+    </title>
+    @* Reemplazo de Bundles por rutas directas *@
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+    
+    <script src="https://kit.fontawesome.com/3f03b0875e.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="~/Content/prueba.css">
+    <link href="~/Content/Layout.css?v=4" rel="stylesheet" />
+    <style>
+        /* Margen para que la barra no tape el contenido en móviles */
+        body { padding-top: 70px; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-md navbar-dark fixed-top" style="background-color:#1ab192;">
+        <div class="container">
+            
+            <a href="@Url.Action("Index", "Home")" class="navbar-brand">
+                <img src="~/Images/NewCanvas2.png" alt="Logo" class="navbar-logo" style="height:40px;">
+            </a>
+
+          <button class="navbar-toggler" type="button" id="btnMenuMovil" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+</button>
+
+
+<div class="collapse navbar-collapse" id="navbarCollapseMain">
+                <ul class="navbar-nav me-auto mb-2 mb-md-0">
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="@EstadiasUTTNCore.Functionalities.LinkGenerator.Create("login", "Home/Index")">Inicio</a>
+                    </li>
+
+                    @if (usuario != null)
+                    {
+                        if (idPerfil == 1)
+                        {
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Cartas de Presentación<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>@Html.ActionLink("Cartas de Presentación", "Index", "CPACarrera", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Historial Cartas de Presentación", "Index", "HistCPACarrera", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Firmas y Sellos por Área", "Index", "FirmaSelloArea", null, new { @class = "dropdown-item" })</li>
+                                </ul>
+                            </li>
+
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Seg. Academico<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>@Html.ActionLink("Alta de Asesores Académicos", "Index", "Asesores", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Seguimiento Anteproyecto", "Registro", "SeguimientoCoordinador", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Historial Seguimiento Anteproyecto", "Registro", "HistSegCoordinador", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Seguimiento Al Avance", "IndexCoordinador", "IndexCoordinadorAlumno", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Historial Seguimiento Al Avance", "IndexCoordinador", "HistIndexCoordAlum", null, new { @class = "dropdown-item" })</li>
+                                </ul>
+                            </li>
+
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Seg. Administrativo<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>@Html.ActionLink("Seg. Administrativo", "Index", "SeguimientoAdministrativoMaster", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Historial Seg. Administrativo", "Index", "HistSegAdmin", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Pre-Estadias", "Index", "PreEstadias", null, new { @class = "dropdown-item" })</li>
+                                </ul>
+                            </li>
+
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Alumnos Liberados<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>@Html.ActionLink("Alumnos Liberados", "Busqueda", "AlumnoValidacion", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Historial Alumnos Liberados", "Busqueda", "HistAlumVal", null, new { @class = "dropdown-item" })</li>
+                                </ul>
+                            </li>
+
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Otro<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>@Html.ActionLink("Contraseñas alumnos", "Alumnos", "Usuario", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Carreras", "Index", "Area", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Grados", "Index", "Grado", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Grupos", "Index", "Grupo", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Turnos", "Index", "Turno", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Perfiles", "Index", "Perfil", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Usuarios", "Index", "Usuario", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Asesores Academicos", "Index", "Asesores", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Alumnos", "Alumnos", "Usuario", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Areas", "Index", "Area", null, new { @class = "dropdown-item" })</li>
+                                </ul>
+                            </li>
+                        }
+                        else if (idPerfil == 1014)
+                        {
+                            <li class="nav-item">@Html.ActionLink("Carta de Presentación", "FiltroIndex", "Vinculacion", null, new { @class = "nav-link text-white" })</li>
+                            <li class="nav-item">@Html.ActionLink("Seguimiento a colocación de estadías", "getAllSolicitudes", "Solicitud", null, new { @class = "nav-link text-white" })</li>
+                        }
+                       else if (idPerfil == 2)
+{
+    @*if (idCPA > 0)
+    {
+        <li class="nav-item"> @Html.ActionLink("Carta de Presentación", "Edit", "CPAAlumno", new { id = idCPA }, new { @class = "nav-link text-white" }) </li>
+    }
+    else
+    {*@
+    @*<li class="nav-item"> @Html.ActionLink("Información General", "CreateSinCPA", "CPAAlumno", null, new { @class = "nav-link text-white" }) </li>*@
+    @*Accion para hacer nueva solicitud*@
+    @*//}*@
+    @*<li class="nav-item"> @Html.ActionLink("Seg. Administrativo", "Index", "Home", null, new { @class = "nav-link text-white" }) </li>*@
+    @*<li class="nav-item"> @Html.ActionLink("Anteproyecto", "Index", "SeguimientoAlumno", null, new { @class = "nav-link text-white" }) </li>
+    <li class="nav-item"> @Html.ActionLink("Ver", "Registro", "SeguimientoAlumno", null, new { @class = "nav-link text-white" }) </li>
+    <li class="nav-item"> @Html.ActionLink("Avances", "Progreso", "SeguimientoAlumno", null, new { @class = "nav-link text-white" }) </li>*@
+    
+    <li class="nav-item"> @Html.ActionLink("Apoyo a Colocación", "CrearSolicitud", "Solicitud", null, new { @class = "nav-link text-white" }) </li>
+    <li class="nav-item"> @Html.ActionLink("Carta de Presentación", "Create", "CPAAlumno", null, new { @class = "nav-link text-white" }) </li>
+    
+    @* AQUÍ ESTABA EL ERROR: Faltaba el arroba antes del if *@
+    @if (idCPA > 0)
+    {
+        <li class="nav-item dropdown">
+            <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Seg. Academico<b class="caret"></b></a>
+            <ul class="dropdown-menu dropdown-menu-dark">
+                @if (idSeguimiento > 0)
+                {
+                    <li> @Html.ActionLink("Ver Anteproyecto", "Registro", "SeguimientoAlumno", null, new { @class = "dropdown-item" }) </li>
+                    <li> @Html.ActionLink("Ver Avance", "Progreso", "SeguimientoAlumno", null, new { @class = "dropdown-item" }) </li>
+                }
+                else
+                {
+                    <li> @Html.ActionLink("Crear Anteproyecto", "Index", "SeguimientoAlumno", null, new { @class = "dropdown-item" }) </li>
+                }
+            </ul>
+        </li>
+    }
+    
+    <li class="nav-item">@Html.ActionLink("Seg. Administrativo", "Index", "SeguimientoAdministrativoAlumno", null, new { @class = "nav-link text-white" })</li>
+}
+                        else if (idPerfil == 3)
+                        {
+                            <li class="nav-item">@Html.ActionLink("Alumnos Asesorados", "Index", "IndexAsesorAlumno", null, new { @class = "nav-link text-white" })</li>
+                        }
+                        else if (idPerfil == 2014)
+                        {
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Cartas de Presentación<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li> @Html.ActionLink("Carta de Presentación", "Index", "CPACarrera", null, new { @class = "dropdown-item" }) </li>
+                                    <li> @Html.ActionLink("Historial Cartas de Presentación", "Index", "HistTI", null, new { @class = "dropdown-item" }) </li>
+                                </ul>
+                            </li>
+
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Seg. Academico<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>@Html.ActionLink("Alta de Asesores Académicos", "Index", "Asesores", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Seguimiento Anteproyecto", "Registro", "SeguimientoCoordinador", null, new { @class = "dropdown-item" }) </li>
+                                    <li>@Html.ActionLink("Historial Seguimiento Anteproyecto", "Registro", "HistSegCoordinador", null, new { @class = "dropdown-item" }) </li>
+                                    <li>@Html.ActionLink("Seguimiento Al Avance", "IndexCoordinador", "IndexCoordinadorAlumno", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Historial Seguimiento Al Avance", "IndexCoordinador", "HistIndexCoordAlum", null, new { @class = "dropdown-item" })</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Seg. Administrativo<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>@Html.ActionLink("Seg. Administrativo", "Index", "SeguimientoAdministrativo", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Historial Seg. Administrativo", "Index", "HistSegAdmin", null, new { @class = "dropdown-item" })</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Alumnos Liberados<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>@Html.ActionLink("Alumnos Liberados", "Busqueda", "AlumnoValidacion", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Historial Alumnos Liberados", "Busqueda", "HistAlumVal", null, new { @class = "dropdown-item" })</li>
+                                </ul>
+                            </li>
+                        }
+                        else if (idPerfil == 4 || idArea == 1014)
+                        {
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Cartas de Presentación<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li> @Html.ActionLink("Cartas de Presentación", "Index", "CPACarrera", null, new { @class = "dropdown-item" }) </li>
+                                    <li> @Html.ActionLink("Historial Cartas de Presentación", "Index", "HistCPACarrera", null, new { @class = "dropdown-item" }) </li>
+                                </ul>
+                            </li>
+
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Seg. Academico<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>@Html.ActionLink("Alta de Asesores Académicos", "Index", "Asesores", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Seguimiento Anteproyecto", "Registro", "SeguimientoCoordinador", null, new { @class = "dropdown-item" }) </li>
+                                    <li>@Html.ActionLink("Historial Seguimiento Anteproyecto", "Registro", "HistSegCoordinador", null, new { @class = "dropdown-item" }) </li>
+                                    <li>@Html.ActionLink("Seguimiento Al Avance", "IndexCoordinador", "IndexCoordinadorAlumno", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Historial Seguimiento Al Avance", "IndexCoordinador", "HistIndexCoordAlum", null, new { @class = "dropdown-item" })</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Seg. Administrativo<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>@Html.ActionLink("Seg. Administrativo", "Index", "SeguimientoAdministrativo", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Historial Seg. Administrativo", "Index", "HistSegAdmin", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Pre-Estadias", "Index", "PreEstadias", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Solicitudes", "SolicitudesCoordinador", "Solicitud", null, new { @class = "dropdown-item" })</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Alumnos Liberados<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>@Html.ActionLink("Alumnos Liberados", "Busqueda", "AlumnoValidacion", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Historial Alumnos Liberados", "Busqueda", "HistAlumVal", null, new { @class = "dropdown-item" })</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Otro<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>@Html.ActionLink("Contraseñas alumnos", "Alumnos", "Usuario", null, new { @class = "dropdown-item" })</li>
+                                </ul>
+                            </li>
+                        }
+                        else if (idPerfil == 4 && idArea == 2)
+                        {
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Cartas de Presentación<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li> @Html.ActionLink("Cartas de Presentación", "Index", "PRO", null, new { @class = "dropdown-item" }) </li>
+                                    <li> @Html.ActionLink("Historial Cartas de Presentación", "Index", "HistPRO", null, new { @class = "dropdown-item" }) </li>
+                                </ul>
+                            </li>
+
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Seg. Academico<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>@Html.ActionLink("Alta de Asesores Académicos", "Index", "Asesores", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Seguimiento Anteproyecto", "Registro", "SeguimientoCoordinador", null, new { @class = "dropdown-item" }) </li>
+                                    <li>@Html.ActionLink("Historial Seguimiento Anteproyecto", "Registro", "HistSegCoordinador", null, new { @class = "dropdown-item" }) </li>
+                                    <li>@Html.ActionLink("Seguimiento Al Avance", "IndexCoordinador", "IndexCoordinadorAlumno", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Historial Seguimiento Al Avance", "IndexCoordinador", "HistIndexCoordAlum", null, new { @class = "dropdown-item" })</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Seg. Administrativo<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>@Html.ActionLink("Seg. Administrativo", "Index", "SeguimientoAdministrativo", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Historial Seg. Administrativo", "Index", "HistSegAdmin", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Pre-Estadias", "Index", "PreEstadias", null, new { @class = "dropdown-item" })</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Alumnos Liberados<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>@Html.ActionLink("Alumnos Liberados", "Busqueda", "AlumnoValidacion", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Historial Alumnos Liberados", "Busqueda", "HistAlumVal", null, new { @class = "dropdown-item" })</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Otro<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>@Html.ActionLink("Contraseñas alumnos", "Alumnos", "Usuario", null, new { @class = "dropdown-item" })</li>
+                                </ul>
+                            </li>
+                        }
+                        else if (idPerfil == 4 && idArea == 5)
+                        {
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Cartas de Presentación<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li> @Html.ActionLink("Cartas de Presentación", "Index", "Administracion", null, new { @class = "dropdown-item" }) </li>
+                                    <li> @Html.ActionLink("Historial Cartas de Presentación", "Index", "HistAdministracion", null, new { @class = "dropdown-item" }) </li>
+                                </ul>
+                            </li>
+
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Seg. Academico<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>@Html.ActionLink("Alta de Asesores Académicos", "Index", "Asesores", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Seguimiento Anteproyecto", "Registro", "SeguimientoCoordinador", null, new { @class = "dropdown-item" }) </li>
+                                    <li>@Html.ActionLink("Historial Seguimiento Anteproyecto", "Registro", "HistSegCoordinador", null, new { @class = "dropdown-item" }) </li>
+                                    <li>@Html.ActionLink("Seguimiento Al Avance", "IndexCoordinador", "IndexCoordinadorAlumno", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Historial Seguimiento Al Avance", "IndexCoordinador", "HistIndexCoordAlum", null, new { @class = "dropdown-item" })</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Seg. Administrativo<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>@Html.ActionLink("Seg. Administrativo", "Index", "SeguimientoAdministrativo", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Historial Seg. Administrativo", "Index", "HistSegAdmin", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("PRE-ESTADIAS", "Index", "PreEstadias", null, new { @class = "dropdown-item" })</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Alumnos Liberados<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>@Html.ActionLink("Alumnos Liberados", "Busqueda", "AlumnoValidacion", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Historial Alumnos Liberados", "Busqueda", "HistAlumVal", null, new { @class = "dropdown-item" })</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Otro<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>@Html.ActionLink("Contraseñas alumnos", "Alumnos", "Usuario", null, new { @class = "dropdown-item" })</li>
+                                </ul>
+                            </li>
+                        }
+                        else if (idPerfil == 4 && idArea == 3)
+                        {
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Cartas de Presentación<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li> @Html.ActionLink("Cartas de Presentación", "Index", "MAN", null, new { @class = "dropdown-item" }) </li>
+                                    <li> @Html.ActionLink("Historial Cartas de Presentación", "Index", "HistMAN", null, new { @class = "dropdown-item" }) </li>
+                                </ul>
+                            </li>
+
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Seg. Academico<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>@Html.ActionLink("Alta de Asesores Académicos", "Index", "Asesores", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Seguimiento Anteproyecto", "Registro", "SeguimientoCoordinador", null, new { @class = "dropdown-item" }) </li>
+                                    <li>@Html.ActionLink("Historial Seguimiento Anteproyecto", "Registro", "HistSegCoordinador", null, new { @class = "dropdown-item" }) </li>
+                                    <li>@Html.ActionLink("Seguimiento Al Avance", "IndexCoordinador", "IndexCoordinadorAlumno", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Historial Seguimiento Al Avance", "IndexCoordinador", "HistIndexCoordAlum", null, new { @class = "dropdown-item" })</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Seg. Administrativo<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>@Html.ActionLink("Seg. Administrativo", "Index", "SeguimientoAdministrativo", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Historial Seg. Administrativo", "Index", "HistSegAdmin", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("PRE-ESTADIAS", "Index", "PreEstadias", null, new { @class = "dropdown-item" })</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Alumnos Liberados<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>@Html.ActionLink("Alumnos Liberados", "Busqueda", "AlumnoValidacion", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Historial Alumnos Liberados", "Busqueda", "HistAlumVal", null, new { @class = "dropdown-item" })</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Otro<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>@Html.ActionLink("Contraseñas alumnos", "Alumnos", "Usuario", null, new { @class = "dropdown-item" })</li>
+                                </ul>
+                            </li>
+                        }
+                        else if (idPerfil == 4 && idArea == 4)
+                        {
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Cartas de Presentación<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li> @Html.ActionLink("Cartas de Presentación", "Index", "Mecatronica", null, new { @class = "dropdown-item" }) </li>
+                                    <li> @Html.ActionLink("Historial Cartas de Presentación", "Index", "HistMecatronica", null, new { @class = "dropdown-item" }) </li>
+                                </ul>
+                            </li>
+
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Seg. Academico<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>@Html.ActionLink("Alta de Asesores Académicos", "Index", "Asesores", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Seguimiento Anteproyecto", "Registro", "SeguimientoCoordinador", null, new { @class = "dropdown-item" }) </li>
+                                    <li>@Html.ActionLink("Historial Seguimiento Anteproyecto", "Registro", "HistSegCoordinador", null, new { @class = "dropdown-item" }) </li>
+                                    <li>@Html.ActionLink("Seguimiento Al Avance", "IndexCoordinador", "IndexCoordinadorAlumno", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Historial Seguimiento Al Avance", "IndexCoordinador", "HistIndexCoordAlum", null, new { @class = "dropdown-item" })</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Seg. Administrativo<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>@Html.ActionLink("Seg. Administrativo", "Index", "SeguimientoAdministrativo", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Historial Seg. Administrativo", "Index", "HistSegAdmin", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("PRE-ESTADIAS", "Index", "PreEstadias", null, new { @class = "dropdown-item" })</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Alumnos Liberados<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>@Html.ActionLink("Alumnos Liberados", "Busqueda", "AlumnoValidacion", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Historial Alumnos Liberados", "Busqueda", "HistAlumVal", null, new { @class = "dropdown-item" })</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Otro<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>@Html.ActionLink("Contraseñas alumnos", "Alumnos", "Usuario", null, new { @class = "dropdown-item" })</li>
+                                </ul>
+                            </li>
+                        }
+                        else if (idPerfil == 4 && idArea == 6)
+                        {
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Cartas de Presentación<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li> @Html.ActionLink("Cartas de Presentación", "Index", "Energias", null, new { @class = "dropdown-item" }) </li>
+                                    <li> @Html.ActionLink("Historial Cartas de Presentación", "Index", "HistEnergias", null, new { @class = "dropdown-item" }) </li>
+                                </ul>
+                            </li>
+
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Seg. Academico<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>@Html.ActionLink("Alta de Asesores Académicos", "Index", "Asesores", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Seguimiento Anteproyecto", "Registro", "SeguimientoCoordinador", null, new { @class = "dropdown-item" }) </li>
+                                    <li>@Html.ActionLink("Historial Seguimiento Anteproyecto", "Registro", "HistSegCoordinador", null, new { @class = "dropdown-item" }) </li>
+                                    <li>@Html.ActionLink("Seguimiento Al Avance", "IndexCoordinador", "IndexCoordinadorAlumno", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Historial Seguimiento Al Avance", "IndexCoordinador", "HistIndexCoordAlum", null, new { @class = "dropdown-item" })</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Seg. Administrativo<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>@Html.ActionLink("Seg. Administrativo", "Index", "SeguimientoAdministrativo", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Historial Seg. Administrativo", "Index", "HistSegAdmin", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("PRE-ESTADIAS", "Index", "PreEstadias", null, new { @class = "dropdown-item" })</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Alumnos Liberados<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>@Html.ActionLink("Alumnos Liberados", "Busqueda", "AlumnoValidacion", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Historial Alumnos Liberados", "Busqueda", "HistAlumVal", null, new { @class = "dropdown-item" })</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Otro<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>@Html.ActionLink("Contraseñas alumnos", "Alumnos", "Usuario", null, new { @class = "dropdown-item" })</li>
+                                </ul>
+                            </li>
+                        }
+                        else if (idPerfil == 4 && idArea == 1002)
+                        {
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Cartas de Presentación<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li> @Html.ActionLink("Cartas de Presentación", "Index", "CPACarrera", null, new { @class = "dropdown-item" }) </li>
+                                    <li> @Html.ActionLink("Historial Cartas de Presentación", "Index", "HistTI", null, new { @class = "dropdown-item" }) </li>
+                                </ul>
+                            </li>
+
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Seg. Academico<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>@Html.ActionLink("Alta de Asesores Académicos", "Index", "Asesores", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Seguimiento Anteproyecto", "Registro", "SeguimientoCoordinador", null, new { @class = "dropdown-item" }) </li>
+                                    <li>@Html.ActionLink("Historial Seguimiento Anteproyecto", "Registro", "HistSegCoordinador", null, new { @class = "dropdown-item" }) </li>
+                                    <li>@Html.ActionLink("Seguimiento Al Avance", "IndexCoordinador", "IndexCoordinadorAlumno", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Historial Seguimiento Al Avance", "IndexCoordinador", "HistIndexCoordAlum", null, new { @class = "dropdown-item" })</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Seg. Administrativo<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>@Html.ActionLink("Seg. Administrativo", "Index", "SeguimientoAdministrativo", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Historial Seg. Administrativo", "Index", "HistSegAdmin", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("PRE-ESTADIAS", "Index", "PreEstadias", null, new { @class = "dropdown-item" })</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Alumnos Liberados<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>@Html.ActionLink("Alumnos Liberados", "Busqueda", "AlumnoValidacion", null, new { @class = "dropdown-item" })</li>
+                                    <li>@Html.ActionLink("Historial Alumnos Liberados", "Busqueda", "HistAlumVal", null, new { @class = "dropdown-item" })</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle text-white" role="button" data-bs-toggle="dropdown" aria-expanded="false">Otro<b class="caret"></b></a>
+                                <ul class="dropdown-menu dropdown-menu-dark">
+                                    <li>@Html.ActionLink("Contraseñas alumnos", "Alumnos", "Usuario", null, new { @class = "dropdown-item" })</li>
+                                </ul>
+                            </li>
+                        }
+                    }
+                </ul>
+                
+                @await Html.PartialAsync("_login")
+
+            </div>
+        </div>
+    </nav>
+
+    <div class="contact-circle" id="contactButton">?</div>
+    <div class="custom-modal" id="supportModal">
+        <span class="modal-close" id="modalClose">&times;</span>
+        <div class="modal-header">Para soporte y aclaraciones</div>
+        <div class="modal-email">soporte.sistemas@uttn.mx</div>
+    </div>
+
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+        <footer style="text-align:center; line-height:1.6; font-size:14px;">
+
+            <p style="margin:4px 0;">
+                Innovación tecnológica impulsada por la
+                <a href="https://login.uttn.app/Home/Creditos" target="_blank"
+                   style="color:#1ab192; text-decoration:none; font-weight:bold;">
+                    Carrera de Tecnologías de la Información
+                </a>
+                y el Departamento de Sistemas
+            </p>
+
+            <p style="margin:4px 0;">
+                2025 | Universidad Tecnológica de Tamaulipas Norte |
+                <a href="https://www.uttn.edu.mx/aviso-de-privacidad/" target="_blank"
+                   style="color:#1ab192; text-decoration:none; font-weight:bold;">
+                    Aviso de Privacidad
+                </a>
+            </p>
+
+        </footer>
+   </div>
+   
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/datatables/1.10.21/js/jquery.dataTables.min.js"></script>
+
+    <script>
+        // Usamos una función anónima autoejecutable para aislar el código
+        (function() {
+            var btnMenu = document.getElementById('btnMenuMovil');
+            var menu = document.getElementById('navbarCollapseMain');
+
+            if (btnMenu && menu) {
+                // Al hacer clic...
+                btnMenu.onclick = function(e) {
+                    e.preventDefault(); 
+                    console.log("¡Forzando menú móvil!");
+                    
+                    // Verificamos el estado actual
+                    var estaAbierto = menu.style.getPropertyValue('display') === 'block';
+
+                    if (estaAbierto) {
+                        // Lo ocultamos inyectando un !important en la etiqueta HTML
+                        menu.style.setProperty('display', 'none', 'important');
+                    } else {
+                        // Lo mostramos a la fuerza ganándole a cualquier regla CSS
+                        menu.style.setProperty('display', 'block', 'important');
+                    }
+                };
+            }
+        })();
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

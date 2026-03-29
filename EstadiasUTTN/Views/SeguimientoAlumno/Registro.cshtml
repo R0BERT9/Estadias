@@ -1,0 +1,60 @@
+﻿@model IEnumerable<EstadiasUTTN.Models.Seguimiento>
+
+@{
+    ViewBag.Title = "Registro";
+}
+
+<link href="~/Content/ver_anteproyecto_alumno.css" rel="stylesheet" />
+<h2>Ver Anteproyecto</h2>
+
+<table class="table anteproyecto-table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Nombre)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdUsuario)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdAsesor)
+            </th>
+            <th>
+                Asesor Empresarial
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Proyecto)
+            </th>
+            <th>
+                Acciones
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td data-label="@Html.DisplayNameFor(model => model.Nombre)">
+                    @Html.DisplayFor(modelItem => item.Nombre)
+                </td>
+                <td data-label="@Html.DisplayNameFor(model => model.IdUsuario)">
+                    @Html.DisplayFor(modelItem => item.IdUsuario)
+                </td>
+                <td data-label="@Html.DisplayNameFor(model => model.IdAsesor)">
+                    @Html.DisplayFor(modelItem => item.Asesor.Nombre)
+                    @Html.DisplayFor(modelItem => item.Asesor.Paterno)
+                    @Html.DisplayFor(modelItem => item.Asesor.Materno)
+                </td>
+                <td data-label="Asesor Empresarial">
+                    @Html.DisplayFor(modelItem => item.AsesorEmpresarial)
+                </td>
+                <td data-label="@Html.DisplayNameFor(model => model.Proyecto)">
+                    @Html.DisplayFor(modelItem => item.Proyecto)
+                </td>
+                <td>
+                    @Html.ActionLink("Editar", "EditarAnteproyecto", new { id = item.IdSeguimiento }, new { @class = "btn btn-primary btn-sm", @style = "color:fff; border-color:transparent" })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

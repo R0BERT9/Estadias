@@ -1,0 +1,153 @@
+@model EstadiasUTTNCore.ViewModel.Administracion
+
+@{ Layout = null; }
+
+
+<html>
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@100..900&display=swap" rel="stylesheet">
+</head>
+<body style="color: #595959; background: url('../../EstadiasUTTN/images/formato_carta.jpg'); background-repeat: no-repeat; background-size: cover; padding-top: 3cm;">
+
+    <div style="width: 15cm; line-height: 1.6; letter-spacing: 1px; text-align: right; font-family: 'Encode Sans', sans-serif; font-size:13.5pt; top: 4.65cm; right: 2.5cm; position:fixed;">
+        <p>Ciudad Reynosa, Tamaulipas a <span id="date">Enero 29, 2024</span><br /><b>ASUNTO: CARTA DE PRESENTACIÓN DE ESTADÍAS.</b></p>
+        <p></p>
+        <script>
+            const monthNames = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+            n = new Date();
+            y = n.getFullYear();
+            m = monthNames[n.getMonth()];
+            d = n.getDate();
+            document.getElementById("date").innerHTML = d + " de " + m + " de " + y;
+        </script>
+    </div>
+    <div style="width: 22cm; line-height: 0.5; letter-spacing: 1px; text-align: justify; font-family: 'Encode Sans', sans-serif; font-size: 12pt; top: 7.4cm; left: 2.5cm; position: fixed;">
+        <p style="font-size:12pt"><b>@Html.DisplayFor(model => model.NombreEmpresario)</b></p>
+        <p style="font-size:12pt">@Html.DisplayFor(model => model.PuestoEmpresario)</p>
+        <p style="font-size:12pt">@Html.DisplayFor(model => model.NombreEmpresa)</p>
+        <p style="font-size:12pt;">P r e s e n t e.</p>
+    </div>
+
+
+    <div style="width: 22cm; line-height: 1.3; letter-spacing: 2px; text-align: justify; font-family: 'Encode Sans', sans-serif; font-size: 12pt; top: 10.75cm; left: 2.5cm; position: fixed;">
+        <p>De acuerdo con el programa de @Html.DisplayFor(model => model.descripcion) área @Html.DisplayFor(model => model.descripcion2) que realizan los alumnos de la Universidad Tecnológica de Tamaulipas Norte en su empresa, nos permitimos presentarle al alumno:</p>
+        <p></p>
+    </div>
+    <div style="width: 22cm; line-height: 0.6; letter-spacing: 1px; text-align: justify; font-family: 'Encode Sans', sans-serif; font-size: 12pt; top: 13.25cm; left: 2.5cm; position: fixed;">
+        <p style="line-height: 1.3">
+            <b>Nombre: </b>@Html.DisplayFor(model => model.Nombre)<br />
+            <b>Carrera: </b>@Html.DisplayFor(model => model.descripcion)<br />
+            <b>Número de seguro social: </b>@Html.DisplayFor(model => model.NSS)<br />
+            @if (Model.descripcion.Contains("INGE") || Model.descripcion.Contains("LICEN"))
+            {
+                <span><b>Fecha de terminación: </b>480 HORAS</span>
+            }
+            else
+            {
+                <span><b>Fecha de terminación: </b>525 HORAS</span>
+            }
+        </p>
+    </div>
+
+    <div style="width: 22cm; line-height: 1.3; letter-spacing: 1px; text-align: justify; font-family: 'Encode Sans', sans-serif; font-size: 12pt; top: 16.25cm; left: 2.5cm; position: fixed;">
+        <p>Le solicitamos hacernos saber, a través de la carta de aceptación del alumno, el nombre de la persona que será el jefe directo por parte de la empresa, cuya responsabilidad consiste en apoyar, orientar y guiar al alumno, durante el periodo correspondiente.</p>
+    </div>
+
+    @if (Context.Request.Path.Value.Contains("PrintPartialViewToPdf2") || Context.Request.Path.Value.Contains("PrintPartialViewToPdf4"))
+    {
+        if (Context.Request.Path.Value.Contains("TI"))
+        {
+            <div style="width: 16cm; text-align: center; top: 22cm; left: 5.5cm; position: fixed;">
+                <img style="width:auto; height:150px;" src="../../EstadiasUTTN/images/Firma_TI.png">
+            </div>
+            <div style="width: 16cm; text-align: center; top: 21cm; left: 14cm; position: fixed;">
+                <img style="width:auto; height:150px;" src="../../EstadiasUTTN/images/Sello_TI.png">
+            </div>
+        }
+        if (Context.Request.Path.Value.Contains("PRO"))
+        {
+            <div style="width: 16cm; text-align: center; top: 23cm; left: 5.5cm; position: fixed; ">
+                <img style="width:auto; height:60px;" src="../../EstadiasUTTN/images/firma_pro.jpg">
+            </div>
+            <div style="width: 16cm; text-align: center; top: 21cm; left: 14cm; position: fixed;">
+                <img style="width:auto; height:120px;" src="../../EstadiasUTTN/images/sello_pro.jpg">
+            </div>
+        }
+        if (Context.Request.Path.Value.Contains("Mecatronica"))
+        {
+            <div style="width: 16cm; text-align: center; top: 22cm; left: 5.5cm; position: fixed; ">
+                <img style="width:auto; height:90px;" src="../../EstadiasUTTN/images/firma_ENE_MECA.png">
+            </div>
+            <div style="width: 16cm; text-align: center; top: 21cm; left: 14cm; position: fixed;">
+                <img style="width:auto; height:150px;" src="../../EstadiasUTTN/images/sello_mecatronica.png">
+            </div>
+        }
+        if (Context.Request.Path.Value.Contains("MAN"))
+        {
+            <div style="width: 16cm; text-align: center; top: 23cm; left: 5.5cm; position: fixed; ">
+                <img style="width:auto; height:60px;" src="../../EstadiasUTTN/images/firma_man.png">
+            </div>
+            <div style="width: 16cm; text-align: center; top: 21cm; left: 14cm; position: fixed;">
+                <img style="width:auto; height:120px;" src="../../EstadiasUTTN/images/sello_mantenimiento2.png">
+            </div>
+        }
+        if (Context.Request.Path.Value.Contains("Energias"))
+        {
+            <div style="width: 16cm; text-align: center; top: 22cm; left: 5.5cm; position: fixed; ">
+                <img style="width:auto; height:90px;" src="../../EstadiasUTTN/images/firma_ENE_MECA.png">
+            </div>
+            <div style="width: 16cm; text-align: center; top: 21cm; left: 14cm; position: fixed;">
+                <img style="width:auto; height:150px;" src="../../EstadiasUTTN/images/sello_energias.png">
+            </div>
+        }
+        if (Context.Request.Path.Value.Contains("Administracion"))
+        {
+            <div style="width: 16cm; text-align: center; top: 22cm; left: 5.5cm; position: fixed; ">
+                <img style="width:auto; height:130px;" src="../../EstadiasUTTN/images/firma_admin.png">
+            </div>
+            <div style="width: 16cm; text-align: center; top: 21cm; left: 14cm; position: fixed;">
+                <img style="width:auto; height:130px;" src="../../EstadiasUTTN/images/sello_admin.png">
+            </div>
+        }
+    }
+
+    <div style="width: 16cm; line-height: 1.2; letter-spacing: 1px; text-align: center; font-family: 'Encode Sans', sans-serif; font-size: 12pt; top: 25cm; left: 5.5cm; position: fixed;">
+        <p style="font-size: 12pt; border-top: solid 1px;">
+            <b style="font-size: 14pt;">@Html.DisplayFor(model => model.DirectorNombre)</b><br />
+            @Html.DisplayFor(model => model.DirectorCarrera)
+        </p>
+    </div>
+
+    <div style="width: 22cm; line-height: 0.3; letter-spacing: 1px; text-align: left; font-family: 'Encode Sans', sans-serif; font-size: 8pt; top: 31.43cm; left: 0.8cm; position: fixed;">
+        @if (Model.DirectorCarrera.Contains("DIRECTORA"))
+        {
+            <p>@Model.DirectorCarrera.Replace("DIRECTORA DE LA CARRERA DE ", "")</p>
+        }
+        else
+        {
+            <p>@Model.DirectorCarrera.Replace("DIRECTOR DE LA CARRERA DE ", "");</p>
+        }
+    </div>
+    <div style="width: 22cm; line-height: 0.3; letter-spacing: 1px; text-align: left; font-family: 'Encode Sans', sans-serif; font-size: 11pt; top: 32.72cm; left: 5cm; position: fixed;">
+        @if (Model.DirectorCarrera.Contains("TECNOLO"))
+        {
+            <p>direccionti@uttn.mx</p>
+        }
+        @if (Model.DirectorCarrera.Contains("ADMINISTR"))
+        {
+            <p>direccionadmon@uttn.mx</p>
+        }
+        @if (Model.DirectorCarrera.Contains("MECATR") || Model.area.Contains("ENERG"))
+        {
+            <p>direccionermt@uttn.mx</p>
+        }
+        @if (Model.DirectorCarrera.Contains("PROCESO") || Model.area.Contains("MANTENI"))
+        {
+            <p>direccionpimi@uttn.mx</p>
+        }
+    </div>
+
+</body>
+</html>

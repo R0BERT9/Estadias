@@ -1,0 +1,26 @@
+﻿@model EstadiasUTTN.ViewModel.MAN
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Detalles del estudiante</h2>
+<hr />
+<div class="row col-lg-12" style="background-color:#f2f2f2;">
+    <div class="col-lg-4">
+        <h4><b>@Html.DisplayNameFor(model => model.Nombre)</b></h4>
+        <p>@Html.DisplayFor(model => model.Nombre)</p>
+    </div>
+    <div class="col-lg-4">
+        <h4><b>@Html.DisplayNameFor(model => model.IdUsuario)</b></h4>
+        <p>@Html.DisplayFor(model => model.IdUsuario)</p>
+    </div>
+    <div class="col-lg-4">
+        <h4><b>@Html.DisplayName("Contraseña")</b></h4>
+        <p>@ViewBag.Password</p>
+    </div>
+</div>
+<img src="../../EstadiasUTTN/images/seprador.png" />
+<p>
+    @Html.ActionLink("Regresar", "Index", new { id = Model.IdCPA }, new { @class = "btn btn-primary btn-md" })
+</p>

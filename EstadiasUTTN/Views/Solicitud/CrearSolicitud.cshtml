@@ -1,0 +1,1129 @@
+﻿@{
+    ViewBag.Title = "CrearSolicitud";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    var currentTab = 0; // Current tab is set to be the first tab (0)
+    showTab(currentTab); // Display the current tab
+
+    function showTab(n) {
+        var x = document.getElementsByClassName("tab");
+        x[n].style.display = "block";
+
+        if (n == 0) {
+            document.getElementById("prevBtn").style.display = "none";
+        } else {
+            document.getElementById("prevBtn").style.display = "inline";
+            document.getElementById("nextBtn").type = "button";
+            document.getElementById("nextBtn").classList.remove("btn-login-form");
+        }
+
+        // Solo mostrar el botón Registrar en el último tab
+        if (n == (x.length - 1)) {
+            document.getElementById("nextBtn").style.display = "none";
+            document.getElementById("submitBtn").style.display = "inline";
+        } else {
+            document.getElementById("nextBtn").style.display = "inline";
+            document.getElementById("submitBtn").style.display = "none";
+        }
+
+    }
+
+    function nextPrev(n) {
+        var x = document.getElementsByClassName("tab");
+        if (n == 1 && !validateForm()) return false;
+        x[currentTab].style.display = "none";
+        currentTab = currentTab + n;
+
+        // Display the previous button regardless of the current tab
+        document.getElementById("prevBtn").style.display = "inline";
+
+        if (currentTab >= x.length) {
+            // Perform form submission or handle failure
+            // For now, just simulate a successful submission
+            currentTab = currentTab - 1;
+            showTab(currentTab);
+            return false;
+        }
+        showTab(currentTab);
+    }
+
+
+    function validateForm() {
+        var x, y, z, i, valid = true;
+        x = document.getElementsByClassName("tab");
+        y = x[currentTab].getElementsByTagName("input");
+        z = x[currentTab].getElementsByTagName("select");
+
+        // Check input fields
+        for (i = 0; i < y.length; i++) {
+            if (y[i].value == "" && y[i].required) {
+                y[i].classList.add("invalid");
+                valid = false;
+            }
+        }
+        for (i = 0; i < z.length; i++) {
+            if (z[i].value == "" || z[i].value == "Carreer" || z[i].value == "Area") {
+                z[i].classList.add("invalid");
+                valid = false;
+            }
+        }
+        return valid;
+    }
+</script>
+<style>
+
+    .drop-zone {
+        max-width: 200px;
+        height: 200px;
+        padding: 25px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-family: "Quicksand", sans-serif;
+        font-weight: 500;
+        font-size: 35px;
+        cursor: pointer;
+        color: #cccccc;
+        border: 4px dashed #009578;
+        border-radius: 10px;
+    }
+
+    .drop-zone--over {
+        border-style: solid;
+    }
+
+    .drop-zone__input {
+        display: none;
+    }
+
+    .drop-zone__thumb {
+        width: 100%;
+        height: 100%;
+        border-radius: 10px;
+        overflow: hidden;
+        background-color: #cccccc;
+        background-size: cover;
+        position: relative;
+    }
+
+    .selected {
+        border: 5px solid #72faff; /* Initial border color */
+        animation: colorChange 3s infinite; /* 5s animation duration, infinite loop */
+    }
+
+    select.invalid {
+        background-color: #ffdddd;
+    }
+
+    .btn-login-form {
+        background-color: #5cb85c !important;
+    }
+
+    #prevBtn {
+        background-color: grey;
+        font-weight: bold !important;
+        color: white;
+    }
+
+    .drop-zone__thumb::after {
+        content: attr(data-label);
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        padding: 5px 0;
+        color: #ffffff;
+        background: rgba(0, 0, 0, 0.75);
+        font-size: 14px;
+        text-align: center;
+    }
+
+
+    #section1 {
+        height: 30em;
+    }
+
+    .green {
+        background-color: rgb(93, 226, 93);
+    }
+
+    .orange {
+        background-color: rgb(255, 184, 52);
+    }
+
+    .red {
+        background-color: rgb(216 41 41);
+    }
+
+    .btn-select {
+        text-align: left;
+        border-radius: 25px;
+        font-weight: 400;
+        margin-block: 5px;
+        width: 40vw;
+    }
+
+    .btn-select-o {
+        text-align: left;
+        border-radius: 25px;
+        font-weight: 400;
+        margin-block: 5px;
+        width: 40vw;
+    }
+
+
+    /* Multi-Step Form */
+    * {
+        box-sizing: border-box;
+    }
+
+    h1 {
+        text-align: center;
+    }
+
+    .step-title {
+        font-weight: bold;
+    }
+
+    .line-dec {
+        width: 140px;
+        margin-top: 10px;
+        margin-bottom: 20px;
+        height: 5px;
+        background: rgb(255, 217, 0);
+    }
+
+    .step-question {
+        font-weight: bold;
+    }
+
+    .step-number {
+        background-color: black;
+        color: white;
+        font-weight: bold;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        text-align: center;
+        align-content: center;
+        margin: 0 10px 0px 0px;
+    }
+
+    /* Mark input boxes that get errors during validation: */
+    input.invalid {
+        background-color: #ffdddd;
+    }
+
+    /* Hide all steps by default: */
+    .tab {
+        display: none;
+    }
+
+    button {
+        background-color: #4CAF50;
+        color: #ffffff;
+        border: none;
+        padding: 10px 20px;
+        font-size: 17px;
+        cursor: pointer;
+    }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+    #nextBtn {
+        background-color: black;
+        font-weight: bold !important;
+        color: white;
+    }
+
+    /* Estilos para el layout con imagen */
+    .question-container {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        margin: 20px 0;
+    }
+
+    .question-image {
+        flex: 0 0 auto;
+        width: 200px;
+        height: 200px;
+    }
+
+        .question-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+    .question-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    /* Estilos para las cards de opciones */
+    .option-card {
+        background-color: white;
+        border: 2px solid #d3d3d3;
+        border-radius: 12px;
+        padding: 20px;
+        margin: 10px 0;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+        .option-card:hover {
+            border-color: #1ab192;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .option-card.selected {
+            border-color: #1ab192;
+            background-color: #f8fffe;
+            box-shadow: 0 4px 12px rgba(26, 177, 146, 0.2);
+        }
+
+    .option-card-title {
+        font-weight: bold;
+        font-size: 16px;
+        color: #333;
+        margin-bottom: 8px;
+    }
+
+    .option-card-description {
+        font-size: 14px;
+        color: #666;
+        line-height: 1.4;
+    }
+
+    .option-cards-container {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    /* Responsive design */
+    @@media (max-width: 768px) {
+        .question-container {
+            flex-direction: column;
+            text-align: center;
+            gap: 20px;
+        }
+
+        .question-image {
+            width: 150px;
+            height: 150px;
+        }
+    }
+
+    /* Estilos para selección de parques industriales */
+    .parques-container {
+        max-height: 400px;
+        overflow-y: auto;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 15px;
+        margin-top: 15px;
+    }
+
+    .parque-item {
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background-color: white;
+    }
+
+        .parque-item:hover {
+            border-color: #1ab192;
+            box-shadow: 0 2px 8px rgba(26, 177, 146, 0.1);
+        }
+
+        .parque-item.selected {
+            border-color: #1ab192;
+            background-color: #f8fffe;
+            box-shadow: 0 2px 8px rgba(26, 177, 146, 0.2);
+        }
+
+            .parque-item.selected::before {
+                content: "✓";
+                position: absolute;
+                top: 10px;
+                right: 15px;
+                color: #1ab192;
+                font-weight: bold;
+                font-size: 18px;
+            }
+
+    .parque-item {
+        position: relative;
+    }
+
+    .parque-nombre {
+        font-weight: bold;
+        font-size: 16px;
+        color: #333;
+        margin-bottom: 5px;
+    }
+
+    .parque-ubicacion {
+        color: #666;
+        font-size: 14px;
+    }
+
+    .selected-parques-container {
+        margin-top: 20px;
+        padding: 15px;
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        border: 1px solid #dee2e6;
+    }
+
+    .selected-parques-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 10px;
+    }
+
+    .selected-parque-item {
+        display: flex;
+        align-items: center;
+        padding: 8px 12px;
+        background-color: white;
+        border: 1px solid #1ab192;
+        border-radius: 6px;
+        font-size: 14px;
+    }
+
+    .selected-parque-priority {
+        background-color: #1ab192;
+        color: white;
+        border-radius: 50%;
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 12px;
+        margin-right: 10px;
+    }
+
+    .loading-parques {
+        text-align: center;
+        padding: 40px;
+        color: #666;
+    }
+
+    .text-muted {
+        color: #6c757d;
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+
+    .grado-grupo-selects {
+        margin-top: 30px;
+        display: flex;
+        gap: 30px;
+    }
+
+        .grado-grupo-selects .form-group {
+            flex: 1;
+        }
+
+    select.form-control:hover, select.form-control:focus {
+        border-color: #1ab192 !important;
+        box-shadow: 0 0 0 2px rgba(26, 177, 146, 0.15);
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    #IdGrupo.form-control {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+</style>
+
+<div class="row" style="margin-top: 30px">
+    <div class="col-sm-12">
+        <div class="panel">
+            <h3 class="step-title">Solicitud</h3>
+        </div>
+        <div class="panel-body">
+            <form action="@Url.Action("CrearSolicitud","Solicitud")" method="post" enctype="multipart/form-data">
+                <div class="tab" style="display: block;">
+                    <div class="form-group">
+                        <div>
+                            <div class="step-pro" style="display: flex; flex-wrap: wrap; align-items: center;">
+                                <p class="step-number">1</p>
+                                <h4 class="step-title" style="margin: 0;">Vinculación</h4>
+                            </div>
+                            <div class="line-dec"></div>
+                        </div>
+
+                        <div class="question-container">
+                            <div class="question-image">
+                                <img src="~/images/VinculacionAssets/question.png" alt="Pregunta" />
+                            </div>
+                            <div class="question-content">
+                                <h4 class="step-question">¿Te gustaría recibir apoyo de vinculación para encontrar una empresa?</h4>
+                                <select style="display: none" class="form-control" name="RequiereAyuda" required id="selectVinculacion">
+                                    <option value="" selected>¿Te gustaría recibir apoyo de vinculación?</option>
+                                    <option value="1">Sí, requiero apoyo</option>
+                                    <option value="2">No, lo haré por mi cuenta</option>
+                                </select>
+                                <div class="option-cards-container">
+                                    <div class="option-card" onclick="selectOptionCard(1, this)">
+                                        <div class="option-card-title">Sí, requiero apoyo</div>
+                                        <div class="option-card-description">Vinculación buscará y te asignará una empresa que encaje con tu perfil.</div>
+                                    </div>
+                                    <div class="option-card" onclick="selectOptionCard(2, this)">
+                                        <div class="option-card-title">No, lo haré por mi cuenta</div>
+                                        <div class="option-card-description">Ya cuentas con una empresa o la buscarás por tu cuenta.</div>
+                                    </div>
+                                </div>
+                                <div class="grado-grupo-selects">
+                                    <div class="form-group">
+                                        <label for="IdGrupo">Grupo</label>
+                                        <select class="form-control" name="IdGrupo" id="IdGrupo" required>
+                                            <option value="">Selecciona un grupo</option>
+                                            @if (ViewBag.Grupos != null)
+                                            {
+                                                foreach (var grupo in ViewBag.Grupos)
+                                                {
+                                                    <option value="@grupo.IdGrupo">@grupo.grupo</option>
+                                                }
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                                @if (ViewBag.MostrarEstadosDocumentos == true)
+                                {
+                                    <div class="document-status-panel" style="margin-top:32px;">
+                                        <h4 style="font-weight:bold; margin-bottom:10px;">Estado de tus documentos</h4>
+                                        <div style="max-width:400px;">
+                                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                                                <span style="font-weight:600;">CV Español</span>
+                                                @{
+                                                    var estadoCV = ViewBag.EstadoCVEspañol as bool?;
+                                                    string textoCV = estadoCV == true ? "Aceptado" : estadoCV == false ? "Rechazado" : "Espera";
+                                                    string colorCV = estadoCV == true ? "#28a745" : estadoCV == false ? "#dc3545" : "#ffc107";
+                                                    string textColorCV = estadoCV == null ? "#222" : "#fff";
+                                                }
+                                                <span class="badge" style="background:@colorCV; color:@textColorCV; border-radius:8px; padding:6px 18px; font-weight:600; font-size:17px;">@textoCV</span>
+                                            </div>
+                                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                                                <span style="font-weight:600;">CV Inglés</span>
+                                                @{
+                                                    var estadoCVIng = ViewBag.EstadoCVIngles as bool?;
+                                                    string textoCVIng = estadoCVIng == true ? "Aceptado" : estadoCVIng == false ? "Rechazado" : "Espera";
+                                                    string colorCVIng = estadoCVIng == true ? "#28a745" : estadoCVIng == false ? "#dc3545" : "#ffc107";
+                                                    string textColorCVIng = estadoCVIng == null ? "#222" : "#fff";
+                                                }
+                                                <span class="badge" style="background:@colorCVIng; color:@textColorCVIng; border-radius:8px; padding:6px 18px; font-weight:600; font-size:17px;">@textoCVIng</span>
+                                            </div>
+                                            <div style="display:flex;justify-content:space-between;align-items:center;">
+                                                <span style="font-weight:600;">Constancia IMSS</span>
+                                                @{
+                                                    var estadoIMSS = ViewBag.EstadoSeguroFacultativo as bool?;
+                                                    string textoIMSS = estadoIMSS == true ? "Aceptado" : estadoIMSS == false ? "Rechazado" : "Espera";
+                                                    string colorIMSS = estadoIMSS == true ? "#28a745" : estadoIMSS == false ? "#dc3545" : "#ffc107";
+                                                    string textColorIMSS = estadoIMSS == null ? "#222" : "#fff";
+                                                }
+                                                <span class="badge" style="background:@colorIMSS; color:@textColorIMSS; border-radius:8px; padding:6px 18px; font-weight:600; font-size:17px;">@textoIMSS</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    if ((ViewBag.EstadoCVEspañol as bool?) == false || (ViewBag.EstadoCVIngles as bool?) == false || (ViewBag.EstadoSeguroFacultativo as bool?) == false)
+                                    {
+                                        <div class="alert alert-danger" style="margin-top:18px;">
+                                            <b>¡Atención!</b> Alguno de tus documentos fue <b>rechazado</b>. Por favor revisa el archivo, corrige los errores y vuelve a enviar la solicitud.
+                                        </div>
+                                    }
+                                }
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+                <div class="tab" style="display: none;">
+                    <div class="form-group">
+                        <div>
+                            <div class="step-pro" style="display: flex; flex-wrap: wrap; align-items: center;">
+                                <p class="step-number">2</p>
+                                <h4 class="step-title" style="margin: 0;">Preferencias de Parques Industriales</h4>
+                            </div>
+                            <div class="line-dec"></div>
+                            <h4 class="step-question">Selecciona los parques industriales de tu preferencia (en orden de prioridad)</h4>
+                            <p class="text-muted">Puedes seleccionar múltiples parques. El orden de selección determinará tu prioridad.</p>
+                        </div>
+
+                        <!-- Campo oculto para enviar los parques seleccionados -->
+                        <input type="hidden" name="parquesSeleccionados" id="parquesSeleccionados" />
+
+                        <!-- Contenedor de parques industriales -->
+                        <div id="parquesContainer" class="parques-container">
+                            <div class="loading-parques">
+                                <i class="fa fa-spinner fa-spin"></i> Cargando parques industriales...
+                            </div>
+                        </div>
+
+
+                        <!-- Lista de parques seleccionados -->
+                        <div id="parquesSeleccionadosContainer" class="selected-parques-container" style="display: none;">
+                            <h5>Parques seleccionados (en orden de prioridad):</h5>
+                            <div id="parquesSeleccionadosList" class="selected-parques-list"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab" style="display: none;">
+                    <div class="form-group">
+                        <div>
+                            <div class="step-pro" style="display: flex; flex-wrap: wrap; align-items: center;">
+                                <p class="step-number">3</p>
+                                <h4 class="step-title" style="margin: 0;">Curriculums</h4>
+                            </div>
+                            <div class="line-dec"></div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <h4 class="step-question">Curriculum Español</h4>
+                                <div class="drop-zone">
+                                    <i class="drop-zone__prompt fas fa-file-pdf"></i>
+                                    <input style="display:none" type="file" name="cvEspañol" id="cvEspañol" class="form-control drop-zone__input" accept=".pdf" required />
+                                </div>
+                            </div>
+                            <script>
+
+                                document.querySelectorAll(".drop-zone__input").forEach((inputElement) => {
+                                    const dropZoneElement = inputElement.closest(".drop-zone");
+
+                                    dropZoneElement.addEventListener("click", (e) => {
+                                        inputElement.click();
+                                    });
+
+                                    inputElement.addEventListener("change", (e) => {
+                                        if (inputElement.files.length) {
+                                            updateThumbnail(dropZoneElement, inputElement.files[0]);
+                                        }
+                                    });
+
+                                    dropZoneElement.addEventListener("dragover", (e) => {
+                                        e.preventDefault();
+                                        dropZoneElement.classList.add("drop-zone--over");
+                                    });
+
+                                    ["dragleave", "dragend"].forEach((type) => {
+                                        dropZoneElement.addEventListener(type, (e) => {
+                                            dropZoneElement.classList.remove("drop-zone--over");
+                                        });
+                                    });
+
+                                    dropZoneElement.addEventListener("drop", (e) => {
+                                        e.preventDefault();
+
+                                        if (e.dataTransfer.files.length) {
+                                            inputElement.files = e.dataTransfer.files;
+                                            updateThumbnail(dropZoneElement, e.dataTransfer.files[0]);
+                                        }
+
+                                        dropZoneElement.classList.remove("drop-zone--over");
+                                    });
+                                });
+                                function updateThumbnail(dropZoneElement, file) {
+                                    let thumbnailElement = dropZoneElement.querySelector(".drop-zone__thumb");
+
+                                    if (dropZoneElement.querySelector(".drop-zone__prompt")) {
+                                        dropZoneElement.querySelector(".drop-zone__prompt").remove();
+                                    }
+
+                                    if (!thumbnailElement) {
+                                        thumbnailElement = document.createElement("div");
+                                        thumbnailElement.classList.add("drop-zone__thumb");
+                                        dropZoneElement.appendChild(thumbnailElement);
+                                    }
+
+                                    thumbnailElement.dataset.label = file.name;
+
+                                    if (file.type.startsWith("image/")) {
+                                        const reader = new FileReader();
+
+                                        reader.readAsDataURL(file);
+                                        reader.onload = () => {
+                                            thumbnailElement.style.backgroundImage = `url('${reader.result}')`;
+                                        };
+                                    } else {
+                                        thumbnailElement.style.backgroundImage = null;
+                                    }
+                                }
+
+                            </script>
+                            <div class="col-sm-3">
+                                <h4 class="step-question">Curriculum Inglés</h4>
+                                <div class="drop-zone">
+                                    <i class="drop-zone__prompt fas fa-file-pdf"></i>
+                                    <input style="display:none" type="file" name="cvIngles" id="cvIngles" class="form-control drop-zone__input-CVI" accept=".pdf" required />
+                                </div>
+                            </div>
+                            <script>
+
+                                document.querySelectorAll(".drop-zone__input-CVI").forEach((inputElement) => {
+                                    const dropZoneElement = inputElement.closest(".drop-zone");
+
+                                    dropZoneElement.addEventListener("click", (e) => {
+                                        inputElement.click();
+                                    });
+
+                                    inputElement.addEventListener("change", (e) => {
+                                        if (inputElement.files.length) {
+                                            updateThumbnail(dropZoneElement, inputElement.files[0]);
+                                        }
+                                    });
+
+                                    dropZoneElement.addEventListener("dragover", (e) => {
+                                        e.preventDefault();
+                                        dropZoneElement.classList.add("drop-zone--over");
+                                    });
+
+                                    ["dragleave", "dragend"].forEach((type) => {
+                                        dropZoneElement.addEventListener(type, (e) => {
+                                            dropZoneElement.classList.remove("drop-zone--over");
+                                        });
+                                    });
+
+                                    dropZoneElement.addEventListener("drop", (e) => {
+                                        e.preventDefault();
+
+                                        if (e.dataTransfer.files.length) {
+                                            inputElement.files = e.dataTransfer.files;
+                                            updateThumbnail(dropZoneElement, e.dataTransfer.files[0]);
+                                        }
+
+                                        dropZoneElement.classList.remove("drop-zone--over");
+                                    });
+                                });
+                                function updateThumbnail(dropZoneElement, file) {
+                                    let thumbnailElement = dropZoneElement.querySelector(".drop-zone__thumb");
+
+                                    if (dropZoneElement.querySelector(".drop-zone__prompt")) {
+                                        dropZoneElement.querySelector(".drop-zone__prompt").remove();
+                                    }
+
+                                    if (!thumbnailElement) {
+                                        thumbnailElement = document.createElement("div");
+                                        thumbnailElement.classList.add("drop-zone__thumb");
+                                        dropZoneElement.appendChild(thumbnailElement);
+                                    }
+
+                                    thumbnailElement.dataset.label = file.name;
+
+                                    thumbnailElement.style.backgroundImage = null;
+                                }
+
+                            </script>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab" style="display: none;">
+                    <div class="form-group">
+                        <div>
+                            <div class="step-pro" style="display: flex; flex-wrap: wrap; align-items: center;">
+                                <p class="step-number">7</p>
+                                <h4 class="step-title" style="margin: 0;">Constancia de Vigencia de Derechos de IMSS</h4>
+                            </div>
+                            <div class="line-dec"></div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <h4 class="step-question"></h4>
+                                <div class="drop-zone">
+                                    <i class="drop-zone__prompt fas fa-file-pdf"></i>
+                                    <input style="display:none" type="file" name="contancia_imss" id="contancia_imss" class=" drop-zone__input-IMSS" accept=".pdf" required />
+                                </div>
+                            </div>
+                            <script>
+
+                                document.querySelectorAll(".drop-zone__input-IMSS").forEach((inputElement) => {
+                                    const dropZoneElement = inputElement.closest(".drop-zone");
+
+                                    dropZoneElement.addEventListener("click", (e) => {
+                                        inputElement.click();
+                                    });
+
+                                    inputElement.addEventListener("change", (e) => {
+                                        if (inputElement.files.length) {
+                                            updateThumbnail(dropZoneElement, inputElement.files[0]);
+                                        }
+                                    });
+
+                                    dropZoneElement.addEventListener("dragover", (e) => {
+                                        e.preventDefault();
+                                        dropZoneElement.classList.add("drop-zone--over");
+                                    });
+
+                                    ["dragleave", "dragend"].forEach((type) => {
+                                        dropZoneElement.addEventListener(type, (e) => {
+                                            dropZoneElement.classList.remove("drop-zone--over");
+                                        });
+                                    });
+
+                                    dropZoneElement.addEventListener("drop", (e) => {
+                                        e.preventDefault();
+
+                                        if (e.dataTransfer.files.length) {
+                                            inputElement.files = e.dataTransfer.files;
+                                            updateThumbnail(dropZoneElement, e.dataTransfer.files[0]);
+                                        }
+
+                                        dropZoneElement.classList.remove("drop-zone--over");
+                                    });
+                                });
+                                function updateThumbnail(dropZoneElement, file) {
+                                    let thumbnailElement = dropZoneElement.querySelector(".drop-zone__thumb");
+
+                                    if (dropZoneElement.querySelector(".drop-zone__prompt")) {
+                                        dropZoneElement.querySelector(".drop-zone__prompt").remove();
+                                    }
+
+                                    if (!thumbnailElement) {
+                                        thumbnailElement = document.createElement("div");
+                                        thumbnailElement.classList.add("drop-zone__thumb");
+                                        dropZoneElement.appendChild(thumbnailElement);
+                                    }
+
+                                    thumbnailElement.dataset.label = file.name;
+
+                                    if (file.type.startsWith("image/")) {
+                                        const reader = new FileReader();
+
+                                        reader.readAsDataURL(file);
+                                        reader.onload = () => {
+                                            thumbnailElement.style.backgroundImage = `url('${reader.result}')`;
+                                        };
+                                    } else {
+                                        thumbnailElement.style.backgroundImage = null;
+                                    }
+                                }
+
+                            </script>
+
+
+                        </div>
+                    </div>
+                </div>
+
+                <div style="float:right;">
+                    <button type="button" id="prevBtn" onclick="nextPrev(-1)" class="btn btn-prev" style="display: none;">Regresar</button>
+                    <button type="button" id="nextBtn" onclick="nextPrev(1)" class="btn btn-next">Siguiente</button>
+                    <button type="submit" id="submitBtn" class="btn btn-login-form" style="display: none;">Registrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Función de prueba de conectividad básica
+    function testBasicConnectivity() {
+        console.log('Probando conectividad básica...');
+        var container = document.getElementById('parquesContainer');
+        container.innerHTML = '<div class="alert alert-info">🌐 Probando conectividad básica...</div>';
+
+        // Verificar si jQuery está disponible
+        if (typeof $ === 'undefined') {
+            container.innerHTML = '<div class="alert alert-danger">❌ jQuery no está disponible</div>';
+            return;
+        }
+
+        // Hacer una llamada simple al home para verificar conectividad
+        $.ajax({
+            url: '@Url.Action("Index", "Home")',
+            type: 'GET',
+            timeout: 10000,
+            success: function(data) {
+                console.log('Conectividad básica exitosa');
+                container.innerHTML = '<div class="alert alert-success">✅ Conectividad básica OK. Ahora probando controlador específico...</div>';
+                setTimeout(testConnection, 1000);
+            },
+            error: function(xhr, status, error) {
+                console.error('Error de conectividad básica:', {xhr: xhr, status: status, error: error});
+                container.innerHTML = '<div class="alert alert-danger">❌ Error de conectividad básica: ' + error + '</div>';
+            }
+        });
+    }
+
+    // Función de prueba de conexión
+    function testConnection() {
+        console.log('Probando conexión a la base de datos...');
+        document.getElementById('parquesContainer').innerHTML = '<div class="alert alert-info">🔍 Probando conexión a la base de datos...</div>';
+
+        // Verificar si jQuery está disponible
+        if (typeof $ === 'undefined') {
+            console.error('jQuery no está disponible');
+            document.getElementById('parquesContainer').innerHTML = '<div class="alert alert-danger">Error: jQuery no está cargado</div>';
+            return;
+        }
+
+        $.ajax({
+            url: '@Url.Action("TestParquesConnection", "Solicitud")',
+            type: 'GET',
+            dataType: 'json',
+            success: function(data) {
+                console.log('Resultado de prueba:', data);
+                if (data.success) {
+                    document.getElementById('parquesContainer').innerHTML = '<div class="alert alert-success">✅ ' + data.message + ': ' + data.data + '</div>';
+                } else {
+                    document.getElementById('parquesContainer').innerHTML = '<div class="alert alert-danger">❌ Error: ' + data.error + '</div>';
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error('Error en prueba de conexión:', {xhr: xhr, status: status, error: error});
+                document.getElementById('parquesContainer').innerHTML = '<div class="alert alert-danger">❌ Error de conexión: ' + error + '</div>';
+            }
+        });
+    }
+
+    // Variables para manejo de parques industriales
+    let parquesIndustriales = [];
+    let parquesSeleccionados = [];
+
+    // Cargar parques industriales cuando se muestre el paso 2
+    function cargarParquesIndustriales() {
+        console.log('Iniciando carga de parques industriales...');
+
+        var container = document.getElementById('parquesContainer');
+        if (!container) {
+            console.error('No se encontró el contenedor de parques');
+            return;
+        }
+
+        container.innerHTML = '<div class="alert alert-info">⏳ Cargando parques industriales...</div>';
+
+        // Verificar si jQuery está disponible
+        if (typeof $ === 'undefined') {
+            console.error('jQuery no está disponible');
+            container.innerHTML = '<div class="alert alert-danger">❌ Error: jQuery no está cargado. <button onclick="testConnection()" class="btn btn-sm btn-secondary">Probar Conexión</button></div>';
+            return;
+        }
+
+        console.log('jQuery disponible, iniciando AJAX...');
+
+        $.ajax({
+            url: '@Url.Action("GetParquesIndustriales", "Solicitud")',
+            type: 'GET',
+            dataType: 'json',
+            timeout: 30000,
+            beforeSend: function(xhr) {
+                console.log('Enviando solicitud AJAX...');
+            },
+            success: function(data) {
+                console.log('Respuesta recibida:', data);
+
+                if (data && data.error) {
+                    console.error('Error en la respuesta:', data.error);
+                    container.innerHTML = '<div class="alert alert-danger">❌ Error al cargar parques: ' + data.error +
+                        (data.stackTrace ? '<br><small>' + data.stackTrace + '</small>' : '') +
+                        '<br><button onclick="testConnection()" class="btn btn-sm btn-secondary mt-2">Probar Conexión</button></div>';
+                    return;
+                }
+
+                if (!data || data.length === 0) {
+                    container.innerHTML = '<div class="alert alert-warning">⚠️ No se encontraron parques industriales disponibles. <button onclick="testConnection()" class="btn btn-sm btn-secondary">Probar Conexión</button></div>';
+                    return;
+                }
+
+                parquesIndustriales = data;
+                console.log('Parques cargados:', parquesIndustriales.length);
+                mostrarParques();
+            },
+            error: function(xhr, status, error) {
+                console.error('Error detallado en AJAX:', {
+                    xhr: xhr,
+                    status: status,
+                    error: error,
+                    responseText: xhr.responseText,
+                    readyState: xhr.readyState,
+                    statusCode: xhr.status
+                });
+
+                let errorMessage = 'Error al cargar los parques industriales';
+                if (xhr.responseText) {
+                    try {
+                        let errorData = JSON.parse(xhr.responseText);
+                        errorMessage += ': ' + (errorData.error || errorData.Message || xhr.responseText);
+                    } catch (e) {
+                        errorMessage += ': ' + xhr.responseText;
+                    }
+                }
+
+                container.innerHTML = '<div class="alert alert-danger">❌ ' + errorMessage +
+                    '<br><small>Status: ' + status + ', Error: ' + error + '</small>' +
+                    '<br><button onclick="testConnection()" class="btn btn-sm btn-secondary mt-2">Probar Conexión</button></div>';
+            }
+        });
+    }
+
+    // Mostrar la lista de parques industriales
+    function mostrarParques() {
+        const container = $('#parquesContainer');
+        container.empty();
+
+        if (parquesIndustriales.length === 0) {
+            container.html('<div class="text-center text-muted">No se encontraron parques industriales disponibles</div>');
+            return;
+        }
+
+        parquesIndustriales.forEach(function(parque) {
+            const isSelected = parquesSeleccionados.some(p => p.IdParque === parque.IdParque);
+            const parqueElement = $(`
+                <div class="parque-item ${isSelected ? 'selected' : ''}" data-id="${parque.IdParque}">
+                    <div class="parque-nombre">${parque.NombreParque}</div>
+                    <div class="parque-ubicacion">${parque.UbicacionCompleta}</div>
+                </div>
+            `);
+
+            parqueElement.click(function() {
+                toggleParqueSeleccion(parque);
+            });
+
+            container.append(parqueElement);
+        });
+    }
+
+    // Alternar selección de parque
+    function toggleParqueSeleccion(parque) {
+        const index = parquesSeleccionados.findIndex(p => p.IdParque === parque.IdParque);
+
+        if (index === -1) {
+            // Agregar parque
+            parquesSeleccionados.push(parque);
+        } else {
+            // Quitar parque
+            parquesSeleccionados.splice(index, 1);
+        }
+
+        actualizarVistaParques();
+        actualizarCampoOculto();
+    }
+
+    // Actualizar la vista de parques seleccionados
+    function actualizarVistaParques() {
+        mostrarParques(); // Re-renderizar la lista principal
+
+        const container = $('#parquesSeleccionadosContainer');
+        const lista = $('#parquesSeleccionadosList');
+
+        if (parquesSeleccionados.length === 0) {
+            container.hide();
+            return;
+        }
+
+        container.show();
+        lista.empty();
+
+        parquesSeleccionados.forEach(function(parque, index) {
+            const item = $(`
+                <div class="selected-parque-item">
+                    <div class="selected-parque-priority">${index + 1}</div>
+                    <div>${parque.NombreParque} - ${parque.UbicacionCompleta}</div>
+                </div>
+            `);
+            lista.append(item);
+        });
+    }
+
+    // Actualizar el campo oculto con los IDs seleccionados
+    function actualizarCampoOculto() {
+        const ids = parquesSeleccionados.map(p => p.IdParque).join(',');
+        $('#parquesSeleccionados').val(ids);
+    }
+
+    // Modificar la función showTab para cargar parques cuando sea necesario
+    const originalShowTab = showTab;
+    showTab = function (n) {
+        originalShowTab(n);
+
+        if (n === 1) {
+            const requiereAyuda = document.getElementById('selectVinculacion').value;
+            const container = document.getElementById('parquesContainer');
+            const seleccionadosContainer = document.getElementById('parquesSeleccionadosContainer');
+
+            if (requiereAyuda == 1) {
+                // Sí requiere apoyo: cargar y/o mostrar parques
+                if (parquesIndustriales.length === 0) {
+                    cargarParquesIndustriales();
+                } else {
+                    mostrarParques();
+                }
+
+                if (parquesSeleccionados.length === 0) {
+                    if (seleccionadosContainer) seleccionadosContainer.style.display = 'none';
+                } else {
+                    if (seleccionadosContainer) seleccionadosContainer.style.display = 'block';
+                }
+            } else {
+                // No requiere apoyo: solo muestra el mensaje, pero permite avanzar
+                if (container) {
+                    container.innerHTML = '<div class="alert alert-info">No necesitas seleccionar parques porque elegiste "No, lo haré por mi cuenta". Dale clic al botón de siguiente.</div>';
+                }
+                if (seleccionadosContainer) seleccionadosContainer.style.display = 'none';
+            }
+        }
+    };
+
+    // Validación personalizada para parques (solo si requiere ayuda)
+    function validarParques() {
+        const requiereAyuda = document.getElementById('selectVinculacion').value;
+        if (requiereAyuda == 1 && parquesSeleccionados.length === 0) {
+            alert('Por favor, selecciona al menos un parque industrial de tu preferencia.');
+            return false;
+        }
+        return true;
+    }
+
+    // Modificar la función validateForm para incluir validación de parques
+    const originalValidateForm = validateForm;
+    validateForm = function() {
+        const basicValidation = originalValidateForm();
+        if (!basicValidation) return false;
+
+        // Validar parques solo en el paso 2 si requiere ayuda
+        if (currentTab === 1) {
+            return validarParques();
+        }
+
+        return true;
+    };
+
+
+    function selectOptionCard(value, cardElement) {
+        var cards = document.getElementsByClassName('option-card');
+        for (var i = 0; i < cards.length; i++) {
+            cards[i].classList.remove('selected');
+        }
+        cardElement.classList.add('selected');
+        document.getElementById('selectVinculacion').value = value;
+        // Ya no avanza automáticamente de tab, solo selecciona la opción
+    }
+    // Quitar la clase 'invalid' al cambiar el grupo
+    var grupoSelect = document.getElementById('IdGrupo');
+    if (grupoSelect) {
+        grupoSelect.addEventListener('change', function() {
+            this.classList.remove('invalid');
+        });
+    }
+</script>

@@ -1,0 +1,194 @@
+﻿@model EstadiasUTTN.Models.CPA
+
+@{
+    ViewBag.Title = "Crear CPA";
+    Response.Redirect("~/CPAAlumno/Create");
+
+}
+
+<h2>Información General.</h2>
+<br />
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    if (Convert.ToInt32(Session["IdCPA"]) > 0)
+    {
+        Response.Redirect("~/CPAAlumno/EditSinCPA");
+    }
+
+    <div class="form-horizontal">
+        <h4>Ingrese los datos solicitados</h4>
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        <div class="form-group">
+            @Html.LabelFor(model => model.Nombre, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+
+                @Html.EditorFor(model => model.Nombre, new { htmlAttributes = new { @Value = ViewBag.NombreCom, @class = "form-control", @style = "text-transform:uppercase" } })
+                @Html.ValidationMessageFor(model => model.Nombre, "", new { @class = "text-danger" })
+                <h6 style="color:#a94442;"><i>Iniciar por apellido paterno, materno y nombre.</i> </h6>
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.IdArea, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-7">
+                @Html.DropDownListFor(model => model.IdArea,
+                new SelectList(ViewBag.Area, "IdArea", "nombre"),
+                new { @class = "form-control" })
+                @*@Html.EditorFor(model => model.IdArea, new { htmlAttributes = new { @class = "form-control" } })*@
+                @Html.ValidationMessageFor(model => model.IdArea, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        @*<div class="form-group">
+            @Html.LabelFor(model => model.NombreEmpresa, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.EditorFor(model => model.NombreEmpresa, new { htmlAttributes = new { @class = "form-control", @style = "text-transform:uppercase" } })
+                @Html.ValidationMessageFor(model => model.NombreEmpresa, "", new { @class = "text-danger" })
+            </div>
+        </div>*@
+
+        @*<div class="form-group">
+            @Html.LabelFor(model => model.NombreEmpresario, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.EditorFor(model => model.NombreEmpresario, new { htmlAttributes = new { @class = "form-control", @style = "text-transform:uppercase" } })
+                @Html.ValidationMessageFor(model => model.NombreEmpresario, "", new { @class = "text-danger" })
+                <h6 style="color:#a94442;"><i>Iniciar con la abreviatura correcta Lic ó Ing.</i></h6>
+            </div>
+        </div>*@
+
+        @*<div class="form-group">
+            @Html.LabelFor(model => model.PuestoEmpresario, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.EditorFor(model => model.PuestoEmpresario, new { htmlAttributes = new { @class = "form-control", @style = "text-transform:uppercase" } })
+                @Html.ValidationMessageFor(model => model.PuestoEmpresario, "", new { @class = "text-danger" })
+            </div>
+        </div>*@
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.IdGrado, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.DropDownListFor(model => model.IdGrado,
+                new SelectList(ViewBag.Grado, "IdGrado", "grado"),
+                new { @class = "form-control" })
+                @*@Html.EditorFor(model => model.IdGrado, new { htmlAttributes = new { @class = "form-control" } })*@
+                @Html.ValidationMessageFor(model => model.IdGrado, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.IdGrupo, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.DropDownListFor(model => model.IdGrupo,
+                new SelectList(ViewBag.Grupo, "IdGrupo", "grupo"),
+                new { @class = "form-control" })
+                @*@Html.EditorFor(model => model.IdGrupo, new { htmlAttributes = new { @class = "form-control" } })*@
+                @Html.ValidationMessageFor(model => model.IdGrupo, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.IdTurno, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.DropDownListFor(model => model.IdTurno,
+                new SelectList(ViewBag.Turno, "IdTurno", "turno"),
+                new { @class = "form-control" })
+                @*@Html.EditorFor(model => model.IdTurno, new { htmlAttributes = new { @class = "form-control" } })*@
+                @Html.ValidationMessageFor(model => model.IdTurno, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.IdUsuario, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.EditorFor(model => model.IdUsuario, new { htmlAttributes = new { @Value = ViewBag.Usuario, @class = "form-control" } })
+                @*@Html.EditorFor(model => model.IdUsuario, new { htmlAttributes = new { @class = "form-control", @style="text-transform:uppercase"} })*@
+                @Html.ValidationMessageFor(model => model.IdUsuario, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Celular, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.EditorFor(model => model.Celular, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Celular, "", new { @class = "text-danger" })
+                <h6 style="color:#a94442;"><i>10 digitos ejemplo 8991002030</i></h6>
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Telefono, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.EditorFor(model => model.Telefono, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Telefono, "", new { @class = "text-danger" })
+                <h6 style="color:#a94442;"><i>10 digitos ejemplo 8991002030, en caso de no tener colocar N/A</i></h6>
+            </div>
+        </div>
+
+        @*<div class="form-group">
+            @Html.LabelFor(model => model.NSS, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.EditorFor(model => model.NSS, new { htmlAttributes = new { @class = "form-control", @style = "text-transform:uppercase" } })
+                @Html.ValidationMessageFor(model => model.NSS, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.CURP, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.EditorFor(model => model.CURP, new { htmlAttributes = new { @class = "form-control", @style = "text-transform:uppercase" } })
+                @Html.ValidationMessageFor(model => model.CURP, "", new { @class = "text-danger" })
+            </div>
+        </div>*@
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.CorreoElectronico, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.EditorFor(model => model.CorreoElectronico, new { htmlAttributes = new { @Value = ViewBag.Usuario2, @class = "form-control" } })
+                @*@Html.EditorFor(model => model.CorreoElectronico, new { htmlAttributes = new { @class = "form-control" } })*@
+                @Html.ValidationMessageFor(model => model.CorreoElectronico, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+         <div class="form-group">
+            @Html.LabelFor(model => model.IdPeriodo, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.DropDownListFor(model => model.IdPeriodo,
+                new SelectList(ViewBag.Periodo, "IdPeriodo", "Periodo", (DateTime.Now.Month < 5 ? 1 : (DateTime.Now.Month < 9 ? 2 : 3))),
+                new { @class = "form-control" })
+                @*@Html.EditorFor(model => model.IdTurno, new { htmlAttributes = new { @class = "form-control" } })*@
+                @Html.ValidationMessageFor(model => model.IdPeriodo, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+         <div class="form-group">
+            @Html.LabelFor(model => model.IdAño, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @*@Html.DropDownListFor(model => model.IdAño,
+                new SelectList(ViewBag.Año, "IdAño", "Año"),
+                new { @class = "form-control" })*@
+                @Html.DropDownListFor(model => model.IdAño,
+                new SelectList(ViewBag.Año, "IdAño", "Año",  (DateTime.Now.Year - 2020)),
+                new { @class = "form-control" })
+                @*@Html.EditorFor(model => model.IdTurno, new { htmlAttributes = new { @class = "form-control" } })*@
+                @Html.ValidationMessageFor(model => model.IdAño, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Guardar" class="btn btn-default" style="background-color:#1ab192; color:fff;  border-color:transparent; color:white;" />
+            </div>
+        </div>
+    </div>
+}
+
+<p>
+    @Html.ActionLink("Regresar", "IndexMenu", null, new { @class = "btn btn-primary btn-md" })
+</p>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

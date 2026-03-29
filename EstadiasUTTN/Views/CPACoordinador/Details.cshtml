@@ -1,0 +1,84 @@
+﻿@model EstadiasUTTN.Models.CPA
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Detalles del estudiante</h2>
+<hr />
+<div class="row col-xs-12" style="background-color:#f2f2f2;">
+    <div class="col-sm-2">
+        <h4><b>@Html.DisplayNameFor(model => model.IdCPA)</b></h4>
+        <p>@Html.DisplayFor(model => model.IdCPA)</p>
+    </div>
+    <div class="col-sm-2">
+        <h4><b>Nombre del Alumno</b></h4>
+        <p>@Html.DisplayFor(model => model.Nombre)</p>
+    </div>
+    <div class="col-sm-3">
+        <h4><b>@Html.DisplayNameFor(model => model.Area)</b></h4>
+        <p>@Html.DisplayFor(model => model.Area.nombre)</p>
+    </div>
+    <div class="col-sm-2">
+        <h4><b>@Html.DisplayNameFor(model => model.IdUsuario)</b></h4>
+        <p>@Html.DisplayFor(model => model.IdUsuario)</p>
+    </div>
+    <div class="col-sm-3">
+        <h4><b>@Html.DisplayNameFor(model => model.NombreEmpresario)</b></h4>
+        <p>@Html.DisplayFor(model => model.NombreEmpresario)</p>
+    </div>
+</div>
+<img src="../../EstadiasUTTN/images/seprador.png" />
+
+<div class="row col-xs-12" style="background-color:#f2f2f2;">
+    <div class="col-sm-2">
+        <h4><b>@Html.DisplayNameFor(model => model.Grado)</b></h4>
+        <p>@Html.DisplayFor(model => model.Grado.grado)</p>
+    </div>
+    <div class="col-sm-2">
+        <h4><b>@Html.DisplayNameFor(model => model.Grupo)</b></h4>
+        <p>@Html.DisplayFor(model => model.Grupo.grupo)</p>
+    </div>
+    <div class="col-sm-3">
+        <h4><b>@Html.DisplayNameFor(model => model.PuestoEmpresario)</b></h4>
+        <p>@Html.DisplayFor(model => model.PuestoEmpresario)</p>
+    </div>
+    <div class="col-sm-2">
+        <h4><b>@Html.DisplayNameFor(model => model.Turno)</b></h4>
+        <p>@Html.DisplayFor(model => model.Turno.turno)</p>
+    </div>
+    <div class="col-sm-3">
+        <h4><b>@Html.DisplayNameFor(model => model.NombreEmpresa)</b></h4>
+        <p>@Html.DisplayFor(model => model.NombreEmpresa)</p>
+    </div>
+
+</div>
+<img src="../../EstadiasUTTN/images/seprador.png" />
+<div class="row col-xs-12" style="background-color:#f2f2f2;">
+
+    <div class="col-sm-2">
+        <h4><b>@Html.DisplayNameFor(model => model.Celular)</b></h4>
+        <p>@Html.DisplayFor(model => model.Celular)</p>
+    </div>
+    <div class="col-sm-2">
+        <h4><b>@Html.DisplayNameFor(model => model.Telefono)</b></h4>
+        <p>@Html.DisplayFor(model => model.Telefono)</p>
+    </div>
+    <div class="col-sm-3">
+        <h4><b>@Html.DisplayNameFor(model => model.NSS)</b></h4>
+        <p>@Html.DisplayFor(model => model.NSS)</p>
+    </div>
+    <div class="col-sm-2">
+        <h4><b>@Html.DisplayNameFor(model => model.CURP)</b></h4>
+        <p>@Html.DisplayFor(model => model.CURP)</p>
+    </div>
+    <div class="col-sm-3">
+        <h4><b>@Html.DisplayNameFor(model => model.CorreoElectronico)</b></h4>
+        <p>@Html.DisplayFor(model => model.CorreoElectronico)</p>
+    </div>
+</div>
+<img src="../../EstadiasUTTN/images/seprador.png" />
+<p>
+    @Html.ActionLink("Regresar", "Index", new { id = Model.IdCPA }, new { @class = "btn btn-primary btn-md" })
+</p>
+

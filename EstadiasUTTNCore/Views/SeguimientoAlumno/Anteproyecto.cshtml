@@ -1,0 +1,182 @@
+﻿@model EstadiasUTTNCore.Models.Seguimiento
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+    var session = HttpContextAccessor.HttpContext.Session;
+}
+
+<h2>Solicitud de Anteproyecto</h2>
+
+@*Esta cosa no jala como debe*@
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @* Corrección de Redirecciones y Sesión *@
+    if ((session.GetInt32("IdCPA") ?? 0) == 0)
+    {
+        Context.Response.Redirect(Url.Action("Index", "CPAAlumno"));
+    }
+    if ((session.GetInt32("IdSeguimiento") ?? 0) > 0)
+    {
+        Context.Response.Redirect(Url.Action("Registro", "SeguimientoAlumno"));
+    }
+    <div class="form-horizontal">
+        <h4>Ingrese los datos solicitados</h4>
+        <br />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.IdUsuario, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.EditorFor(model => model.IdUsuario, new { htmlAttributes = new { @Value = ViewBag.Usuario2, @class = "form-control" } })
+
+                @*@Html.EditorFor(model => model.IdUsuario, new { htmlAttributes = new { @Value = ViewBag.Usuario2, @class = "form-control" } })*@
+                @Html.ValidationMessageFor(model => model.IdUsuario, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Nombre, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.EditorFor(model => model.Nombre, new { htmlAttributes = new { @Value = ViewBag.NombreCompleto, @class = "form-control", @style = "text-transform:uppercase" } })
+                @Html.ValidationMessageFor(model => model.Nombre, "", new { @class = "text-danger" })
+                <h6 style="color:#a94442;"><i>Iniciar por apellido paterno, materno y nombre.</i> </h6>
+            </div>
+        </div>
+
+        <br />
+        <h4><strong style="color:#1ab192">Ingresa la siguiente información sobre tu Asesor Acádemico. </strong></h4>
+        <br>
+
+        <div class="col-md-4">
+            @*<label>@Html.LabelFor(model => model.IdAsesor, htmlAttributes: new { @class = "control-label col-md-4" })</label>*@
+            <label class="col-md-4">Nombre Completo</label>
+            <select id="IdAsesor" name="IdAsesor" class="form-control">
+                <option value="">Selecciona tu asesor acádemico</option>
+                @foreach (var p in ViewBag.Asesores)
+                {
+                    <option value="@p.IdAsesor" data-telefono="@p.Telefono" data-correo="@p.CorreoElectronico">@p.Nombre @p.Paterno @p.Materno</option>
+                }
+            </select>
+        </div>
+
+
+        <div class="col-md-4">
+            <label class="col-md-4">Correo Electrónico</label>
+            @Html.EditorFor(model => model.CorreoElectronicoAsesor, new { htmlAttributes = new { @class = "form-control", @placeholder = "Enter email" } })
+            @Html.ValidationMessageFor(model => model.CorreoElectronicoAsesor, "", new { @class = "text-danger" })
+        </div>
+
+
+        <div class="col-md-4">
+            <label class="col-md-4">Teléfono Celular</label>
+            @Html.EditorFor(model => model.TelefonoAsesor, new { htmlAttributes = new { @class = "form-control", @placeholder = "Max. 10 Digitos" } })
+            @Html.ValidationMessageFor(model => model.TelefonoAsesor, "", new { @class = "text-danger" })
+            <h6 style="color:#a94442;"><i>10 digitos ejemplo 8991002030</i></h6>
+        </div>
+
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <h4><strong style="color:#1ab192">Ingresa la siguiente información sobre tu Asesor Empresarial. </strong></h4>
+        <br />
+        <div class="col-md-4">
+            <label>@Html.LabelFor(model => model.AsesorEmpresarial, htmlAttributes: new { @class = "control-label col-md-2" }) </label>
+            @Html.EditorFor(model => model.AsesorEmpresarial, new { htmlAttributes = new { @class = "form-control", @style = "text-transform:uppercase" } })
+            @Html.ValidationMessageFor(model => model.AsesorEmpresarial, "", new { @class = "text-danger" })
+
+        </div>
+
+        <div class="col-md-4">
+            <label>@Html.LabelFor(model => model.CorreoElectronicoEmpresario, htmlAttributes: new { @class = "control-label col-md-2" })</label>
+            @Html.EditorFor(model => model.CorreoElectronicoEmpresario, new { htmlAttributes = new { @class = "form-control", @placeholder = "Enter Email" } })
+            @Html.ValidationMessageFor(model => model.CorreoElectronicoEmpresario, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="col-md-4">
+            <label> @Html.LabelFor(model => model.TelefonoEmpresario, htmlAttributes: new { @class = "control-label col-md-2" })</label>
+            @Html.EditorFor(model => model.TelefonoEmpresario, new { htmlAttributes = new { @class = "form-control", @placeholder = "Max. 10 Digitos" } })
+            @Html.ValidationMessageFor(model => model.TelefonoEmpresario, "", new { @class = "text-danger" })
+            <h6 style="color:#a94442;"><i>10 digitos ejemplo 8991002030</i></h6>
+
+        </div>
+
+
+
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <h4><strong style="color:#1ab192" ;">Ingresa la siguiente información sobre tu proyecto. </strong></h4>
+        <br />
+        <div class="form-group">
+            @Html.LabelFor(model => model.Proyecto, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Proyecto, new { htmlAttributes = new { @class = "form-control", rows = "2" } })
+                @Html.ValidationMessageFor(model => model.Proyecto, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Objetivo, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Objetivo, new { htmlAttributes = new { @class = "form-control", rows = "5" } })
+                @Html.ValidationMessageFor(model => model.Objetivo, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Descripcion, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Descripcion, new { htmlAttributes = new { @class = "form-control ", rows = "7" } })
+                @Html.ValidationMessageFor(model => model.Descripcion, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Guardar" class="btn btn-default" style="background-color:#1ab192; color:fff;  border-color:transparent; color:white;" />
+            </div>
+        </div>
+
+    </div>
+}
+
+<p>
+    @Html.ActionLink("Regresar", "Index", null, new { @class = "btn btn-primary btn-md" })
+</p>
+
+<script>
+    $(document).ready(function () {
+        $('#IdAsesor').change(function () {
+            var telefono = $('#IdAsesor option:selected').data('telefono')
+            $('#TelefonoAsesor').val(telefono);
+            var correo = $('#IdAsesor option:selected').data('correo')
+            $('#CorreoElectronicoAsesor').val(correo);
+        });
+    });
+</script>
+
+@section Scripts {
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#IdAsesor').change(function () {
+                var telefono = $('#IdAsesor option:selected').data('telefono');
+                $('#TelefonoAsesor').val(telefono);
+                var correo = $('#IdAsesor option:selected').data('correo');
+                $('#CorreoElectronicoAsesor').val(correo);
+            });
+        });
+    </script>
+}
